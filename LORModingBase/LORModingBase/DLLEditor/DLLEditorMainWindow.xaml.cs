@@ -69,7 +69,7 @@ namespace LORModingBase.DLLEditor
 
         private void UpdateCompileButton()
         {
-            if(!string.IsNullOrEmpty(targetSourceFilePath))
+            if (!string.IsNullOrEmpty(targetSourceFilePath))
             {
                 string OUTPUT_DLL_PATH = $"{DM.Config.CurrentWorkingDirectory}\\{targetSourceFilePath.Split('\\').Last().Split('.')[0]}.dll";
                 if (File.Exists(OUTPUT_DLL_PATH))
@@ -155,8 +155,8 @@ namespace LORModingBase.DLLEditor
             string CODE_TO_USE = codeBlockToUse.codes;
             for (int paraIndex = 0; paraIndex < codeBlockToUse.inputtedParameterList.Count; paraIndex++)
                 CODE_TO_USE = CODE_TO_USE.Replace("{{" + paraIndex.ToString() + "}}", codeBlockToUse.inputtedParameterList[paraIndex]);
-            
-            for (int varIndex = 0; varIndex < 10; varIndex++ )
+
+            for (int varIndex = 0; varIndex < 10; varIndex++)
             {
                 if (CODE_TO_USE.Contains($"<<{varIndex}>>"))
                 {
@@ -176,7 +176,7 @@ namespace LORModingBase.DLLEditor
             });
 
             int END_INDEX = CODE_TO_USE.IndexOf('}');
-            if(END_INDEX != -1)
+            if (END_INDEX != -1)
                 CODE_TO_USE = CODE_TO_USE.Insert(CODE_TO_USE.IndexOf('}'), subCodes);
 
             return CODE_TO_USE;
@@ -290,7 +290,7 @@ namespace LORModingBase.DLLEditor
         private void SbrCodeBlockStack_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
         {
             if (SqlCodeBlocks_ScaleTransForm == null) return;
-            if(SbrCodeBlockStack.Value > 0.25)
+            if (SbrCodeBlockStack.Value > 0.25)
             {
                 SqlCodeBlocks_ScaleTransForm.ScaleX = SbrCodeBlockStack.Value;
                 SqlCodeBlocks_ScaleTransForm.ScaleY = SbrCodeBlockStack.Value;

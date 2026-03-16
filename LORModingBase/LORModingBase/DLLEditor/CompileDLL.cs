@@ -51,9 +51,21 @@ namespace LORModingBase.DLLEditor
                 string output = p.StandardOutput.ReadToEnd();
                 p.WaitForExit();
 
-                if(output.Contains("error"))
+                if (output.Contains("error"))
                 {
-                    string ERROR_MESSAGE = output.Substring(output.IndexOf("output.cs"));
+                    int index = output.IndexOf("output.cs");
+
+                    string ERROR_MESSAGE;
+
+                    if (index >= 0)
+                        ERROR_MESSAGE = output.Substring(index);
+                    else
+                        ERROR_MESSAGE = output;
+
+                    Tools.MessageBoxTools.ShowErrorMessageBox(
+                        DM.LocalizeCore.GetLanguageData(
+                            DM.LANGUAGE_FILE_NAME.DLL_EDITOR_INFO,
+                            $"ERROR_COMPILE") + $"\n{ERROR_MESSAGE}");
                     Tools.MessageBoxTools.ShowErrorMessageBox(DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.DLL_EDITOR_INFO, $"ERROR_COMPILE") + $"\n{ERROR_MESSAGE}");
                 }
                 else
@@ -61,7 +73,7 @@ namespace LORModingBase.DLLEditor
 
                 return output;
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 Tools.MessageBoxTools.ShowErrorMessageBox(ex);
                 return "";
