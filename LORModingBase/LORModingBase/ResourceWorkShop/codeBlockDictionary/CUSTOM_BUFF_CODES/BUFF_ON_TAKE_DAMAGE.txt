@@ -1,0 +1,5 @@
+public override void OnTakeDamageByAttack(BattleDiceBehavior atkDice, int dmg)
+{
+    if (atkDice.owner != null)
+        atkDice.owner.TakeDamage({{0}}, DamageType.Passive, this._owner, KeywordBuf.None);
+}

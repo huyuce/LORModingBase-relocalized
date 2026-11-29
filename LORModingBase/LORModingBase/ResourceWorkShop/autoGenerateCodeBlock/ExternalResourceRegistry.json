@@ -1,0 +1,22 @@
+{
+    "cn":[
+        "注册外部自定义资源",
+        "生成一个统一注册 DLL：将管理外部自定义资源导入的图片注册为 BookIcon、Buff 图标、卡牌附加 UI 图标、战斗书页立绘，并加载音频供其它 DLL 调用。",
+        "命名空间@NAME_SPACE,Harmony ID@MAMONY_ID,Mod ID@MODE_NAME"
+    ],
+    "en":[
+        "Register external custom resources",
+        "Generate one registry DLL for custom BookIcon story icons, buff icons, card-added UI icons, combat page artworks, and reusable audio dictionaries.",
+        "Namespace@NAME_SPACE,Harmony ID@MAMONY_ID,Mod ID@MODE_NAME"
+    ],
+    "jp":[
+        "Register external custom resources",
+        "Generate one registry DLL for custom BookIcon story icons, buff icons, card-added UI icons, combat page artworks, and reusable audio dictionaries.",
+        "Namespace@NAME_SPACE,Harmony ID@MAMONY_ID,Mod ID@MODE_NAME"
+    ],
+    "kr":[
+        "Register external custom resources",
+        "Generate one registry DLL for custom BookIcon story icons, buff icons, card-added UI icons, combat page artworks, and reusable audio dictionaries.",
+        "Namespace@NAME_SPACE,Harmony ID@MAMONY_ID,Mod ID@MODE_NAME"
+    ]
+}

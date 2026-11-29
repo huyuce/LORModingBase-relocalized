@@ -1,0 +1,8 @@
+public override int paramInBufDesc
+{
+    get
+    {
+        {{children}}
+        return base.paramInBufDesc;
+    }
+}

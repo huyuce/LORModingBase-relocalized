@@ -1,0 +1,19 @@
+{
+    "usings": [],
+    "type": [
+        "BASE"
+    ],
+    "inputtedParameter": [
+        "1"
+    ],
+    "subBlockWhiteFilter": [],
+    "parameterTypes": [
+        "nonnegative"
+    ],
+    "requiredContext": [],
+    "cn": [
+        "被动：体力下限",
+        "设置游戏伤害流程参考的体力下限；不等于无敌，特殊死亡/离场仍需单独处理。",
+        "体力下限"
+    ]
+}

@@ -1,0 +1,24 @@
+{
+    "usings": [],
+    "type": [
+        "BASE"
+    ],
+    "inputtedParameter": [],
+    "subBlockWhiteFilter": [
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],
+    "parameterTypes": [],
+    "requiredContext": [],
+    "cn": [
+        "使目标陷入混乱时",
+        "提供target参数，可选择回调目标。",
+        ""
+    ]
+}

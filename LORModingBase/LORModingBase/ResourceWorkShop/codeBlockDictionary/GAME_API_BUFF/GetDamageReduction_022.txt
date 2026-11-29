@@ -1,0 +1,5 @@
+public override int GetDamageReduction(global::BattleDiceBehavior behavior)
+{
+    {{children}}
+    return base.GetDamageReduction(behavior);
+}

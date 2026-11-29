@@ -46,7 +46,9 @@ namespace LORModingBase.UC
             {
                 unitNodes.ForEach((DM.XmlDataNode unitNode) =>
                 {
-                    unitStr += $" {DM.LocalizedGameDescriptions.GetDescriptionForEnemy(unitNode.innerText)}:{unitNode.innerText} /";
+                    string name = DM.ExternalModWorkspace.Describe("敌方单位", unitNode.innerText, unitNode.GetAttributesSafe("Pid"))
+                        ?? DM.LocalizedGameDescriptions.GetDescriptionForEnemy(unitNode.innerText);
+                    unitStr += $" {name}:{unitNode.innerText} /";
                 });
                 unitStr = unitStr.Trim('/');
                 if(!string.IsNullOrEmpty(unitStr.Trim()))
@@ -136,6 +138,7 @@ namespace LORModingBase.UC
 
         private void ReflectTextChangeInTextBox(object sender, TextChangedEventArgs e)
         {
+            if (DM.Config.IsLoadingWorkspace) return;
             if (waveNode == null)
                 return;
 

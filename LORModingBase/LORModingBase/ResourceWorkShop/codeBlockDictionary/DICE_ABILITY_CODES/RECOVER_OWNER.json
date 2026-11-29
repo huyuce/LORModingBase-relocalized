@@ -1,0 +1,31 @@
+{
+    "usings":[],
+    "type":["DICE_ABILITY"],
+    "inputtedParameter": [
+        "1"
+    ],
+    "subBlockWhiteFilter":[],
+    "kr":[
+        "[명중시]체력 회복",
+        "[명중시]자신의 체력을 회복합니다",
+        "회복양-recoverAmount,회복양"
+    ],
+    "en":[
+        "[On Hit]Recover HP",
+        "[On Hit]Recover owner's HP",
+        "Amount-recoverAmount,Amount"
+    ],
+    "jp":[
+        "[命中時]体力回復",
+        "[命中時]自身の体力を回復します",
+        "回復量-recoverAmount,回復量"
+    ],
+    "parameterTypes": [
+        "nonnegative"
+    ],
+    "cn": [
+        "[命中时]恢复体力",
+        "[命中时]恢复自身指定数值的体力 这是完整时机块，直接连接到对应基础块；同一个时机通常只连接一个，多个效果请用细分时机与动作组合。",
+        "恢复体力"
+    ]
+}

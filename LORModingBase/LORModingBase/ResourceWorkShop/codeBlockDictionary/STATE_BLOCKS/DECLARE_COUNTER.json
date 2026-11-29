@@ -1,0 +1,21 @@
+{
+    "usings": [],
+    "type": [
+        "BASE"
+    ],
+    "inputtedParameter": [
+        "次数",
+        "0"
+    ],
+    "subBlockWhiteFilter": [],
+    "parameterTypes": [
+        "identifier",
+        "int"
+    ],
+    "requiredContext": [],
+    "cn": [
+        "声明一个可保存的计数器",
+        "放在基础块下声明，条件/动作通过同一名称使用。计数器跟随脚本实例；若需每幕或每波重置，在对应时机连接“设置计数器”。",
+        "计数器名称,初始值"
+    ]
+}

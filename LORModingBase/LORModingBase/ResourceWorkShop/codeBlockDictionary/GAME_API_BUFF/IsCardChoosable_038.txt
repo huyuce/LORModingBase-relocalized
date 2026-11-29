@@ -1,0 +1,5 @@
+public override bool IsCardChoosable(global::BattleDiceCardModel card)
+{
+    {{children}}
+    return base.IsCardChoosable(card);
+}

@@ -1,0 +1,24 @@
+{
+    "usings": [],
+    "type": [
+        "BASE"
+    ],
+    "inputtedParameter": [],
+    "subBlockWhiteFilter": [
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],
+    "parameterTypes": [],
+    "requiredContext": [],
+    "cn": [
+        "战斗结束且自身存活时",
+        "区别于每张书页的战斗动作结束。",
+        ""
+    ]
+}

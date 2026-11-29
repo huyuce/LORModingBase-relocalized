@@ -1,0 +1,5 @@
+string <<0>> = "{{0}}";
+if (<<0>> == "MAX")
+    behavior.ApplyDiceStatBonus(new DiceStatBonus { min = behavior.GetDiceVanillaMax() - behavior.GetDiceVanillaMin() });
+else if (<<0>> == "MIN")
+    behavior.ApplyDiceStatBonus(new DiceStatBonus { max = behavior.GetDiceVanillaMin() - behavior.GetDiceVanillaMax() });

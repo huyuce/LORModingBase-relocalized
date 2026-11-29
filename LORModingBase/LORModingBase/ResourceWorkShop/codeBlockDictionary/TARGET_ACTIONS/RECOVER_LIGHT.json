@@ -1,0 +1,21 @@
+{
+    "usings": [],
+    "type": [
+        "ACTION"
+    ],
+    "inputtedParameter": [
+        "1"
+    ],
+    "subBlockWhiteFilter": [],
+    "parameterTypes": [
+        "nonnegative"
+    ],
+    "requiredContext": [
+        "effectTarget"
+    ],
+    "cn": [
+        "恢复对象光芒",
+        "恢复选中对象的光芒，最高不超过其最大光芒。",
+        "数值"
+    ]
+}

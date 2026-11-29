@@ -1,14 +1,14 @@
 {
-    "DIV_KEY_PAGE_LIBRARIAN":"[Librarian Key Page]",
-    "DIV_KEY_PAGE_ENEMY":"[Enemy Key Paage]",
-    "DIV_KEY_PAGE_USER":"[User Key Page]",
-    "DIV_KEY_PAGE_CREATURE":"[Creature Key Page]",
-    "DIV_ETC":"[Etc]",
+    "DIV_KEY_PAGE_LIBRARIAN":"[司书核心书页]",
+    "DIV_KEY_PAGE_ENEMY":"[敌方核心书页]",
+    "DIV_KEY_PAGE_USER":"[用户核心书页]",
+    "DIV_KEY_PAGE_CREATURE":"[异想体核心书页]",
+    "DIV_ETC":"[其他]",
 
-    "DIV_CARD_BASIC":"[Basic Card]",
-    "DIV_CARD_NOMAL":"[Nomal Card]",
-    "DIV_CARD_CREATURE":"[Creature Card]",
-    "DIV_CARD_FINAL":"[Final Story Card]",
-    "DIV_CARD_EGO":"[EGO Card]",
-    "DIV_CARD_SPECIAL":"[Special Card]"
+    "DIV_CARD_BASIC":"[基础书页]",
+    "DIV_CARD_NOMAL":"[普通书页]",
+    "DIV_CARD_CREATURE":"[异想体书页]",
+    "DIV_CARD_FINAL":"[终章剧情书页]",
+    "DIV_CARD_EGO":"[EGO 书页]",
+    "DIV_CARD_SPECIAL":"[特殊书页]"
 }

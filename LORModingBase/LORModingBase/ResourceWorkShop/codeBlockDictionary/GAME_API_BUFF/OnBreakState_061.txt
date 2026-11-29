@@ -1,0 +1,5 @@
+public override void OnBreakState()
+{
+    base.OnBreakState();
+    {{children}}
+}

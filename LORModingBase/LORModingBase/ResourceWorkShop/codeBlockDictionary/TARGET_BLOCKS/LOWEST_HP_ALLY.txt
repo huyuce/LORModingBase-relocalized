@@ -1,0 +1,4 @@
+foreach (BattleUnitModel <<0>> in BattleObjectManager.instance.GetAliveList({{unit}}.faction).OrderBy(x => x.hp / Math.Max(1f, x.MaxHp)).Take(1))
+{
+    {{children}}
+}

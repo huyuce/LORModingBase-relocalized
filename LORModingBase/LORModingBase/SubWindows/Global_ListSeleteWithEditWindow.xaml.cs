@@ -23,6 +23,7 @@ namespace LORModingBase.SubWindows
             List<string> itemToLoad, string windowTitle = "항목 선택 메뉴")
         {
             InitializeComponent();
+            this.Owner = Application.Current.MainWindow;
             Tools.WindowControls.LocalizeWindowControls(this, DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW);
             this.afterSelect = afterSelect;
             this.afterAdd = afterAdd;
@@ -39,6 +40,7 @@ namespace LORModingBase.SubWindows
         public Global_ListSeleteWithEditWindow(Action<string> afterSelect, Action afterAdd, Action<string> afterEdit, Action<string> afterDelete, Global_ListSeleteWithEditWindow_PRESET PRESET)
         {
             InitializeComponent();
+            this.Owner = Application.Current.MainWindow;
             Tools.WindowControls.LocalizeWindowControls(this, DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW);
             this.afterSelect = afterSelect;
             this.afterAdd = afterAdd;
@@ -51,9 +53,10 @@ namespace LORModingBase.SubWindows
                     this.Title = DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW, $"WORKING_SPACE_TITLE");
                     string DirToSearch = "";
                     if (DM.Config.config.isDirectBaseModeExport)
-                        DirToSearch = $"{DM.Config.config.LORFolderPath}\\LibraryOfRuina_Data\\BaseMods";
+                        DirToSearch = $"{DM.Config.config.LORFolderPath}\\LibraryOfRuina_Data\\Mods";
                     else
                         DirToSearch = $"{DS.PROGRAM_PATHS.DIC_EXPORT_DATAS}";
+                    Directory.CreateDirectory(DirToSearch);
                     Directory.GetDirectories(DirToSearch).ForEachSafe((string eachDir) =>
                     {
                         itemToLoad.Add(eachDir.Split('\\').Last());
@@ -63,91 +66,8 @@ namespace LORModingBase.SubWindows
                     {
                         DM.Config.ChangeWorkingDirectory(selectedDirName);
 
-                        if (File.Exists(DM.Config.GetStaticPathToSave(DM.EditGameData_BookInfos.StaticEquipPage, DM.Config.CurrentWorkingDirectory)))
-                            DM.EditGameData_BookInfos.StaticEquipPage = new DM.XmlData(DM.Config.GetStaticPathToSave(DM.EditGameData_BookInfos.StaticEquipPage, DM.Config.CurrentWorkingDirectory));
-                        else
-                            DM.EditGameData_BookInfos.StaticEquipPage = new DM.XmlData(DM.GameInfos.staticInfos["EquipPage"]);
 
-                        if (File.Exists(DM.Config.GetStaticPathToSave(DM.EditGameData_BookInfos.StaticDropBook, DM.Config.CurrentWorkingDirectory)))
-                            DM.EditGameData_BookInfos.StaticDropBook = new DM.XmlData(DM.Config.GetStaticPathToSave(DM.EditGameData_BookInfos.StaticDropBook, DM.Config.CurrentWorkingDirectory));
-                        else
-                            DM.EditGameData_BookInfos.StaticDropBook = new DM.XmlData(DM.GameInfos.staticInfos["DropBook"]);
-                        if (File.Exists(DM.Config.GetLocalizePathToSave(DM.EditGameData_BookInfos.LocalizedBooks, DM.Config.CurrentWorkingDirectory)))
-                            DM.EditGameData_BookInfos.LocalizedBooks = new DM.XmlData(DM.Config.GetLocalizePathToSave(DM.EditGameData_BookInfos.LocalizedBooks, DM.Config.CurrentWorkingDirectory));
-                        else
-                            DM.EditGameData_BookInfos.LocalizedBooks = new DM.XmlData(DM.GameInfos.localizeInfos["Books"]);
-
-                        if (File.Exists(DM.Config.GetStaticPathToSave(DM.EditGameData_CardInfos.StaticCard, DM.Config.CurrentWorkingDirectory)))
-                            DM.EditGameData_CardInfos.StaticCard = new DM.XmlData(DM.Config.GetStaticPathToSave(DM.EditGameData_CardInfos.StaticCard, DM.Config.CurrentWorkingDirectory));
-                        else
-                            DM.EditGameData_CardInfos.StaticCard = new DM.XmlData(DM.GameInfos.staticInfos["Card"]);
-                        if (File.Exists(DM.Config.GetStaticPathToSave(DM.EditGameData_CardInfos.StaticCardDropTable, DM.Config.CurrentWorkingDirectory)))
-                            DM.EditGameData_CardInfos.StaticCardDropTable = new DM.XmlData(DM.Config.GetStaticPathToSave(DM.EditGameData_CardInfos.StaticCardDropTable, DM.Config.CurrentWorkingDirectory));
-                        else
-                            DM.EditGameData_CardInfos.StaticCardDropTable = new DM.XmlData(DM.GameInfos.staticInfos["CardDropTable"]);
-                        if (File.Exists(DM.Config.GetLocalizePathToSave(DM.EditGameData_CardInfos.LocalizedBattleCards, DM.Config.CurrentWorkingDirectory)))
-                            DM.EditGameData_CardInfos.LocalizedBattleCards = new DM.XmlData(DM.Config.GetLocalizePathToSave(DM.EditGameData_CardInfos.LocalizedBattleCards, DM.Config.CurrentWorkingDirectory));
-                        else
-                            DM.EditGameData_CardInfos.LocalizedBattleCards = new DM.XmlData(DM.GameInfos.localizeInfos["BattlesCards"]);
-
-                        if (File.Exists(DM.Config.GetStaticPathToSave(DM.EditGameData_StageInfo.StaticStageInfo, DM.Config.CurrentWorkingDirectory)))
-                            DM.EditGameData_StageInfo.StaticStageInfo = new DM.XmlData(DM.Config.GetStaticPathToSave(DM.EditGameData_StageInfo.StaticStageInfo, DM.Config.CurrentWorkingDirectory));
-                        else
-                            DM.EditGameData_StageInfo.StaticStageInfo = new DM.XmlData(DM.GameInfos.staticInfos["StageInfo"]);
-                        if (File.Exists(DM.Config.GetLocalizePathToSave(DM.EditGameData_StageInfo.LocalizedStageName, DM.Config.CurrentWorkingDirectory)))
-                            DM.EditGameData_StageInfo.LocalizedStageName = new DM.XmlData(DM.Config.GetLocalizePathToSave(DM.EditGameData_StageInfo.LocalizedStageName, DM.Config.CurrentWorkingDirectory));
-                        else
-                            DM.EditGameData_StageInfo.LocalizedStageName = new DM.XmlData(DM.GameInfos.localizeInfos["StageName"]);
-
-                        if (File.Exists(DM.Config.GetStaticPathToSave(DM.EditGameData_EnemyInfo.StaticEnemyUnitInfo, DM.Config.CurrentWorkingDirectory)))
-                            DM.EditGameData_EnemyInfo.StaticEnemyUnitInfo = new DM.XmlData(DM.Config.GetStaticPathToSave(DM.EditGameData_EnemyInfo.StaticEnemyUnitInfo, DM.Config.CurrentWorkingDirectory));
-                        else
-                            DM.EditGameData_EnemyInfo.StaticEnemyUnitInfo = new DM.XmlData(DM.GameInfos.staticInfos["EnemyUnitInfo"]);
-                        if (File.Exists(DM.Config.GetLocalizePathToSave(DM.EditGameData_EnemyInfo.LocalizedCharactersName, DM.Config.CurrentWorkingDirectory)))
-                            DM.EditGameData_EnemyInfo.LocalizedCharactersName = new DM.XmlData(DM.Config.GetLocalizePathToSave(DM.EditGameData_EnemyInfo.LocalizedCharactersName, DM.Config.CurrentWorkingDirectory));
-                        else
-                            DM.EditGameData_EnemyInfo.LocalizedCharactersName = new DM.XmlData(DM.GameInfos.localizeInfos["CharactersName"]);
-
-                        if (File.Exists(DM.Config.GetStaticPathToSave(DM.EditGameData_DeckInfo.StaticDeckInfo, DM.Config.CurrentWorkingDirectory)))
-                            DM.EditGameData_DeckInfo.StaticDeckInfo = new DM.XmlData(DM.Config.GetStaticPathToSave(DM.EditGameData_DeckInfo.StaticDeckInfo, DM.Config.CurrentWorkingDirectory));
-                        else
-                            DM.EditGameData_DeckInfo.StaticDeckInfo = new DM.XmlData(DM.GameInfos.staticInfos["Deck"]);
-
-                        if (File.Exists(DM.Config.GetStaticPathToSave(DM.EditGameData_DropBookInfo.StaticDropBookInfo, DM.Config.CurrentWorkingDirectory)))
-                            DM.EditGameData_DropBookInfo.StaticDropBookInfo = new DM.XmlData(DM.Config.GetStaticPathToSave(DM.EditGameData_DropBookInfo.StaticDropBookInfo, DM.Config.CurrentWorkingDirectory));
-                        else
-                            DM.EditGameData_DropBookInfo.StaticDropBookInfo = new DM.XmlData(DM.GameInfos.staticInfos["DropBook"]);
-                        if (File.Exists(DM.Config.GetStaticPathToSave(DM.EditGameData_DropBookInfo.StaticCardDropTableInfo, DM.Config.CurrentWorkingDirectory)))
-                            DM.EditGameData_DropBookInfo.StaticCardDropTableInfo = new DM.XmlData(DM.Config.GetStaticPathToSave(DM.EditGameData_DropBookInfo.StaticCardDropTableInfo, DM.Config.CurrentWorkingDirectory));
-                        else
-                            DM.EditGameData_DropBookInfo.StaticCardDropTableInfo = new DM.XmlData(DM.GameInfos.staticInfos["CardDropTable"]);
-                        if (File.Exists(DM.Config.GetLocalizePathToSave(DM.EditGameData_DropBookInfo.LocalizedDropBookName, DM.Config.CurrentWorkingDirectory)))
-                            DM.EditGameData_DropBookInfo.LocalizedDropBookName = new DM.XmlData(DM.Config.GetLocalizePathToSave(DM.EditGameData_DropBookInfo.LocalizedDropBookName, DM.Config.CurrentWorkingDirectory));
-                        else
-                            DM.EditGameData_DropBookInfo.LocalizedDropBookName = new DM.XmlData(DM.GameInfos.localizeInfos["etc"]);
-
-                        if (File.Exists(DM.Config.GetStaticPathToSave(DM.EditGameData_PassiveInfo.StaticPassiveList, DM.Config.CurrentWorkingDirectory)))
-                            DM.EditGameData_PassiveInfo.StaticPassiveList = new DM.XmlData(DM.Config.GetStaticPathToSave(DM.EditGameData_PassiveInfo.StaticPassiveList, DM.Config.CurrentWorkingDirectory));
-                        else
-                            DM.EditGameData_PassiveInfo.StaticPassiveList = new DM.XmlData(DM.GameInfos.staticInfos["PassiveList"]);
-                        if (File.Exists(DM.Config.GetLocalizePathToSave(DM.EditGameData_PassiveInfo.LocalizedPassiveDesc, DM.Config.CurrentWorkingDirectory)))
-                            DM.EditGameData_PassiveInfo.LocalizedPassiveDesc = new DM.XmlData(DM.Config.GetLocalizePathToSave(DM.EditGameData_PassiveInfo.LocalizedPassiveDesc, DM.Config.CurrentWorkingDirectory));
-                        else
-                            DM.EditGameData_PassiveInfo.LocalizedPassiveDesc = new DM.XmlData(DM.GameInfos.localizeInfos["PassiveDesc"]);
-
-                        if (File.Exists(DM.Config.GetLocalizePathToSave(DM.EditGameData_CardAbilityInfo.LocalizedCardAbility, DM.Config.CurrentWorkingDirectory)))
-                            DM.EditGameData_CardAbilityInfo.LocalizedCardAbility = new DM.XmlData(DM.Config.GetLocalizePathToSave(DM.EditGameData_CardAbilityInfo.LocalizedCardAbility, DM.Config.CurrentWorkingDirectory));
-                        else
-                            DM.EditGameData_CardAbilityInfo.LocalizedCardAbility = new DM.XmlData(DM.GameInfos.localizeInfos["BattleCardAbilities"]);
-
-                        if (File.Exists(DM.Config.GetLocalizePathToSave(DM.EditGameData_Buff.LocalizedBuff, DM.Config.CurrentWorkingDirectory)))
-                            DM.EditGameData_Buff.LocalizedBuff = new DM.XmlData(DM.Config.GetLocalizePathToSave(DM.EditGameData_Buff.LocalizedBuff, DM.Config.CurrentWorkingDirectory));
-                        else
-                        {
-                            DM.EditGameData_Buff.LocalizedBuff = new DM.XmlData(DM.GameInfos.localizeInfos["EffectTexts"]);
-                            DM.EditGameData_Buff.LocalizedBuff.rootDataNode.MakeEmptyNodeGivenPathIfNotExist("effectTextList");
-                        }
-
+                        DM.Config.LoadExistingModFilesIntoEditData();
                         this.Close();
                     };
 
@@ -158,6 +78,7 @@ namespace LORModingBase.SubWindows
                             if(!string.IsNullOrEmpty(inputedName) && !Directory.Exists($"{DirToSearch}\\{inputedName}"))
                             {
                                 Directory.CreateDirectory($"{DirToSearch}\\{inputedName}");
+                                DM.Config.CreateModFolderStructure($"{DirToSearch}\\{inputedName}");
                                 LbxItems.Items.Add(inputedName);
                             }
                         }, windowTitle: DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW, $"WORKING_SPACE_TITLE_ADD_TITLE"), 
@@ -174,7 +95,12 @@ namespace LORModingBase.SubWindows
                                 {
                                     if($"{DirToSearch}\\{selectedName}" != $"{DirToSearch}\\{inputedName}")
                                     {
+                                        if (!DM.WorkspaceAccess.ConfirmFolderOperation(this, Path.Combine(DirToSearch, selectedName), "重命名")) return;
+                                        bool wasEditorWorkspace = !DM.WorkspaceAccess.IsExternalFolder(Path.Combine(DirToSearch, selectedName));
                                         Directory.Move($"{DirToSearch}\\{selectedName}", $"{DirToSearch}\\{inputedName}");
+                                        if (wasEditorWorkspace)
+                                            File.WriteAllText(Path.Combine(DirToSearch, inputedName, DM.WorkspaceAccess.MarkerFileName),
+                                                Path.GetFullPath(Path.Combine(DirToSearch, inputedName)).TrimEnd('\\', '/'));
                                         LbxItems.Items[LbxItems.Items.IndexOf(selectedName)] = inputedName;
                                     }
                                 }
@@ -191,6 +117,7 @@ namespace LORModingBase.SubWindows
                     {
                         try
                         {
+                            if (!DM.WorkspaceAccess.ConfirmFolderOperation(this, Path.Combine(DirToSearch, selectedName), "删除")) return;
                             Directory.Delete($"{DirToSearch}\\{selectedName}", true);
                             LbxItems.Items.Remove(selectedName);
                         }
@@ -231,7 +158,6 @@ namespace LORModingBase.SubWindows
                         {
                             if (!string.IsNullOrEmpty(inputedName) && !File.Exists($"{DLL_DIR_SEARCH_PATH}\\{inputedName}.json"))
                             {
-                                File.Create($"{DLL_DIR_SEARCH_PATH}\\{inputedName}.json");
                                 Tools.JsonFile.SaveJsonFile($"{DLL_DIR_SEARCH_PATH}\\{inputedName}.json", new List<DLLEditor.CodeBlock>());
                                 LbxItems.Items.Add($"{inputedName}.dll");
                             }

@@ -1,0 +1,5 @@
+public override int OnGiveKeywordBufByCard(global::BattleUnitBuf cardBuf, int stack, global::BattleUnitModel target)
+{
+    {{children}}
+    return base.OnGiveKeywordBufByCard(cardBuf, stack, target);
+}

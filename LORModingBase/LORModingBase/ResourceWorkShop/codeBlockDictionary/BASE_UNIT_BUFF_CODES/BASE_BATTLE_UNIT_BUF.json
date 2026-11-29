@@ -1,12 +1,23 @@
 {
-    "usings":[],
-    "type":["BASE"],
-    "inputtedParameter":["0"],
-    "subBlockWhiteFilter":[    
+    "usings": [],
+    "type": [
+        "BASE"
+    ],
+    "inputtedParameter": [
+        "0"
+    ],
+    "subBlockWhiteFilter": [
         "BASE_UNIT_BUFF_CODES/BASE_BATTLE_UNIT_BUF_KEYWORD",
         "BASE_UNIT_BUFF_CODES/BASE_BATTLE_UNIT_BUF_POSITIVE_TYPE",
+        "BASE_UNIT_BUFF_CODES/BASE_BEFORE_TAKE_DAMAGE",
+        "BASE_UNIT_BUFF_CODES/BASE_IS_IMMUNE_BUFF_BY_TYPE",
+        "BASE_UNIT_BUFF_CODES/BASE_IS_IMMUNE_KEYWORD_BUFF",
+        "BASE_UNIT_BUFF_CODES/BASE_ON_ADD_BUF",
+        "BASE_UNIT_BUFF_CODES/BASE_ON_AFTER_DICE_ACTION",
         "BASE_UNIT_BUFF_CODES/BASE_ON_BEFORE_GIVE_DAMAGE",
         "BASE_UNIT_BUFF_CODES/BASE_ON_BREAK_STATE",
+        "BASE_UNIT_BUFF_CODES/BASE_ON_DAMAGE_REDUCTION_ALL",
+        "BASE_UNIT_BUFF_CODES/BASE_ON_DIE_OTHER_UNIT",
         "BASE_UNIT_BUFF_CODES/BASE_ON_DIE",
         "BASE_UNIT_BUFF_CODES/BASE_ON_DRAW_CARD",
         "BASE_UNIT_BUFF_CODES/BASE_ON_END_PARRYING",
@@ -17,32 +28,37 @@
         "BASE_UNIT_BUFF_CODES/BASE_ON_LOSE_PARRYING",
         "BASE_UNIT_BUFF_CODES/BASE_ON_ROLL_DICE",
         "BASE_UNIT_BUFF_CODES/BASE_ON_ROLL_SPEED_DICE",
+        "BASE_UNIT_BUFF_CODES/BASE_ON_ROUND_END_THE_LAST_BUF",
         "BASE_UNIT_BUFF_CODES/BASE_ON_ROUND_END",
+        "BASE_UNIT_BUFF_CODES/BASE_ON_ROUND_START_AFTER",
         "BASE_UNIT_BUFF_CODES/BASE_ON_ROUND_START",
+        "BASE_UNIT_BUFF_CODES/BASE_ON_SUCCESS_ATTACK_BUF",
         "BASE_UNIT_BUFF_CODES/BASE_ON_SUCCESS_ATTACK",
         "BASE_UNIT_BUFF_CODES/BASE_ON_USE_CARD",
         "BASE_UNIT_BUFF_CODES/BASE_ON_WIN_PARRYING",
-        "BASE_UNIT_BUFF_CODES/BASE_ON_AFTER_DICE_ACTION",
-        "BASE_UNIT_BUFF_CODES/BASE_ON_DAMAGE_REDUCTION_ALL"
+        "BASE_UNIT_BUFF_CODES/BASE_SPEED_VALUE",
+        "CUSTOM_BUFF_CODES",
+        "STATE_BLOCKS/DECLARE_COUNTER",
+        "GAME_API_BUFF"
     ],
-    "kr":[
+    "kr": [
         "버프 기반 블록",
         "버프를 추가하기 위한 기반 블록입니다",
         "버프 ID#CUSTOM_BUFF"
     ],
-    "en":[
+    "en": [
         "Buff Base Block",
         "Base block for adding Buff",
         "Buff ID#CUSTOM_BUFF"
     ],
-    "jp":[
+    "jp": [
         "Buff Base Block",
         "Base block for adding Buff",
         "Buff ID#CUSTOM_BUFF"
     ],
-    "cn":[
-        "Buff Base Block",
-        "Base block for adding Buff",
-        "Buff ID#CUSTOM_BUFF"
+    "cn": [
+        "自定义状态基础块",
+        "创建带层数的状态类。还需连接关键词ID以对应EffectTexts文本，并通过“添加或叠加自定义状态”动作赋予单位；仅创建类不会自动给任何单位添加状态。",
+        "状态类ID#CUSTOM_BUFF"
     ]
 }

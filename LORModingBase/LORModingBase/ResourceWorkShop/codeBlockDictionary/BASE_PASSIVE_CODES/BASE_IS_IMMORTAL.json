@@ -1,0 +1,15 @@
+{"usings":[],"type":["BASE"],"inputtedParameter":[],"subBlockWhiteFilter": [
+        "&GROUP_GLOBAL_PASSIVE",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],"cn": [
+        "查询是否不死",
+        "体力值不会低于1（常用于Boss）",
+        ""
+    ],"en":["Immortal","HP will not drop below 1",""],"kr":["불사","체력이 1 이하로 떨어지지 않음",""],"jp":["Immortal","HP will not drop below 1",""]}

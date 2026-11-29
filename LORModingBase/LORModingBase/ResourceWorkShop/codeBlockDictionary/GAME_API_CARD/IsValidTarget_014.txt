@@ -1,0 +1,5 @@
+public override bool IsValidTarget(global::BattleUnitModel unit, global::BattleDiceCardModel self, global::BattleUnitModel target)
+{
+    {{children}}
+    return base.IsValidTarget(unit, self, target);
+}

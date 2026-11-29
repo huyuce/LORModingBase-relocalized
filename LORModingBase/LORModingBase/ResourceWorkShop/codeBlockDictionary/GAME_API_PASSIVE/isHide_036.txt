@@ -1,0 +1,8 @@
+public override bool isHide
+{
+    get
+    {
+        {{children}}
+        return base.isHide;
+    }
+}

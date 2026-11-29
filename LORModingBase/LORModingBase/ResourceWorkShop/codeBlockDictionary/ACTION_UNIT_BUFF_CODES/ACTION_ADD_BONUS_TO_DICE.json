@@ -18,9 +18,9 @@
         "Give a bonus ability to dice",
         "Bonus ability$&ENUM_DICE_STAT_BONUS,Degree"
     ],
-    "cn":[
-        "Give a bonus ability to dice",
-        "Give a bonus ability to dice",
-        "Bonus ability$&ENUM_DICE_STAT_BONUS,Degree"
+    "cn": [
+        "调整当前骰子的属性",
+        "调整当前骰子的属性。执行一次动作，没有子链接；数量或数值直接填数字。需要直观选择自身、队友或敌人时，优先连接“作用对象”再使用通用目标效果。",
+        "骰子属性$&ENUM_DICE_STAT_BONUS,数值"
     ]
 }

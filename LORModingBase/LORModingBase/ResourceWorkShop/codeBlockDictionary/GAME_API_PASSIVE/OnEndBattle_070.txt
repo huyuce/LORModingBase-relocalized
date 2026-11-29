@@ -1,0 +1,5 @@
+public override void OnEndBattle(global::BattlePlayingCardDataInUnitModel curCard)
+{
+    base.OnEndBattle(curCard);
+    {{children}}
+}

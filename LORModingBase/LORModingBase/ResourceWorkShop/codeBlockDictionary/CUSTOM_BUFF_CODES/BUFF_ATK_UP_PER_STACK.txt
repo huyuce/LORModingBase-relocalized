@@ -1,0 +1,4 @@
+public override void BeforeGiveDamage(BattleDiceBehavior behavior)
+{
+    behavior.ApplyDiceStatBonus(new DiceStatBonus { dmgRate = Math.Max(0, stack) * {{0}} });
+}

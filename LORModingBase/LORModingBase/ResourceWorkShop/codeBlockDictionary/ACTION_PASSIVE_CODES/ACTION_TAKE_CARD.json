@@ -18,9 +18,9 @@
         "Give the card to the owner",
         "Card ID#ALL_CARDS"
     ],
-    "cn":[
-        "Give the card to the owner",
-        "Give the card to the owner",
-        "Card ID#ALL_CARDS"
+    "cn": [
+        "给自身添加战斗书页",
+        "给自身添加战斗书页。执行一次动作，没有子链接；数量或数值直接填数字。需要直观选择自身、队友或敌人时，优先连接“作用对象”再使用通用目标效果。",
+        "战斗书页ID#ALL_CARDS"
     ]
 }

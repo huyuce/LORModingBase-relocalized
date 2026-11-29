@@ -1,0 +1,5 @@
+public override void OnUseInstance(global::BattleUnitModel unit, global::BattleDiceCardModel self, global::BattleUnitModel target)
+{
+    base.OnUseInstance(unit, self, target);
+    {{children}}
+}

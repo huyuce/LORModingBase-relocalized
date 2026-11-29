@@ -1,0 +1,5 @@
+public override global::AtkResist GetResistHP(global::AtkResist origin, global::LOR_DiceSystem.BehaviourDetail detail)
+{
+    {{children}}
+    return base.GetResistHP(origin, detail);
+}

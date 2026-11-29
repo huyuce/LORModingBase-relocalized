@@ -1,0 +1,39 @@
+<Window x:Class="LORModingBase.SubWindows.Global_MapPositionPicker"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="选择故事线坐标" Height="780" Width="760"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanMinimize" Icon="../Resources/icon.png">
+    <Grid Margin="12">
+        <Grid.Background><ImageBrush ImageSource="../Resources/MainBg.png"/></Grid.Background>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <DockPanel Margin="0,0,0,8">
+            <Button x:Name="BtnImportIcon" DockPanel.Dock="Right" Content="导入自定义图标" Click="BtnImportIcon_Click" Padding="12,5"/>
+            <TextBlock Text="跳转章节：" VerticalAlignment="Center" Foreground="#FFE6C98E"/>
+            <ComboBox x:Name="CbxChapter" Width="160" HorizontalAlignment="Left" SelectionChanged="CbxChapter_SelectionChanged"/>
+        </DockPanel>
+        <TextBlock Grid.Row="1" Margin="0,0,0,8" Foreground="#FFCCCCCC" TextWrapping="Wrap"
+                   Text="原版图标、尺寸和间距按同一比例显示。点击或拖动放置自定义图标；滚动查看全图。"/>
+        <ScrollViewer x:Name="MapScroll" Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                      Background="#DD181411" BorderBrush="#88694F29" BorderThickness="1">
+            <Canvas x:Name="MapCanvas" Background="Transparent" HorizontalAlignment="Left"
+                    MouseLeftButtonDown="MapCanvas_MouseLeftButtonDown" MouseMove="MapCanvas_MouseMove">
+                <Canvas x:Name="ReferenceCanvas" IsHitTestVisible="False"/>
+                <Line x:Name="CrossH" Stroke="#88FFCC00" StrokeThickness="0.5" IsHitTestVisible="False"/>
+                <Line x:Name="CrossV" Stroke="#88FFCC00" StrokeThickness="0.5" IsHitTestVisible="False"/>
+                <Ellipse x:Name="SelectIndicator" Fill="#55FFCC00" Stroke="#FFFFCC00" StrokeThickness="1" IsHitTestVisible="False"/>
+                <Image x:Name="SelectedIcon" Stretch="Uniform" IsHitTestVisible="False"/>
+            </Canvas>
+        </ScrollViewer>
+        <Grid Grid.Row="3" Margin="0,10,0,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock x:Name="LblPos" FontSize="14" Foreground="#FFE6C98E"/>
+                <TextBlock x:Name="LblIcon" Margin="0,4,8,0" Foreground="#FFCCCCCC" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+            <Button x:Name="BtnOK" Grid.Column="1" Content="确认选择" Width="100" Height="36" Click="BtnOK_Click"/>
+        </Grid>
+    </Grid>
+</Window>

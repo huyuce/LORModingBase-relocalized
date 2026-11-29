@@ -1,0 +1,8 @@
+{
+    "usings":[],"type":["ACTION"],"inputtedParameter":["maxDamage"],"subBlockWhiteFilter":[],
+    "cn": [
+        "伤害上限",
+        "将本次受到的伤害限制在指定值以内",
+        "伤害上限"
+    ]
+}

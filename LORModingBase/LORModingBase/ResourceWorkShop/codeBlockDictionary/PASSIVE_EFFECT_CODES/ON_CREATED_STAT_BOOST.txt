@@ -1,0 +1,3 @@
+public override int GetMaxHpBonus() { return {{0}}; }
+public override int GetMaxBpBonus() { return {{1}}; }
+public override int SpeedDiceNumAdder() { return {{2}}; }

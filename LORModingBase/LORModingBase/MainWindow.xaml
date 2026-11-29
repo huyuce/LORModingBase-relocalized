@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:LORModingBase"
         mc:Ignorable="d"
-        Title="LOR Mod 工具 - 狐郁汉化特别版" Height="600" Width="1500" WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize" Icon="Resources/icon.png">
+        Title="LOR Mod 工具 - 汉化特别版" Height="600" Width="1500" WindowStartupLocation="CenterScreen" ResizeMode="CanResize" Icon="Resources/icon.png">
     <Window.Resources>
         <LinearGradientBrush x:Key="NormalBrush" StartPoint="0,0" EndPoint="0,1">
             <GradientBrush.GradientStops>
@@ -110,6 +110,7 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="8*"/>
                 <RowDefinition Height="8*"/>
+                <RowDefinition Height="Auto"/>
                 <RowDefinition Height="84*"/>
             </Grid.RowDefinitions>
             <Grid Grid.Row="0">
@@ -122,7 +123,10 @@
                     <ImageBrush ImageSource="./Resources/MenuBg.png"/>
                 </Grid.Background>
                 <Button x:Name="BtnSetWorkingSpace" Content="[设置工作区]" ToolTip="设置工作区" Style="{StaticResource StyBtnMenu}" Click="MainWindowButtonClickEvents" HorizontalAlignment="Left" Padding="10,1,1,1"/>
-                <Label Grid.Column="1" x:Name="LblSetWorkingSpace" Content="" FontSize="13"  Style="{StaticResource StyLbl}" HorizontalAlignment="Left"/>
+                <DockPanel Grid.Column="1">
+                    <Button x:Name="BtnOpenExternalMod" Content="打开模组目录" ToolTip="创意工坊目录默认只读，游戏 Mods 目录普通编辑" Click="MainWindowButtonClickEvents" Margin="3" Padding="6,2" DockPanel.Dock="Left"/>
+                    <Label x:Name="LblSetWorkingSpace" Content="" FontSize="13" Style="{StaticResource StyLbl}" HorizontalAlignment="Left"/>
+                </DockPanel>
                 <Grid Grid.Column="3">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="16*"/>
@@ -305,53 +309,29 @@
                 <Grid.Background>
                     <ImageBrush ImageSource="./Resources/MenuBg.png"/>
                 </Grid.Background>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="8*"/>
-                    <ColumnDefinition Width="8*"/>
-                    <ColumnDefinition Width="8*"/>
-                    <ColumnDefinition Width="8*"/>
-                    <ColumnDefinition Width="8*"/>
-
-                    <ColumnDefinition Width="8*"/>
-                    <ColumnDefinition Width="8*"/>
-                    <ColumnDefinition Width="8*"/>
-                    <ColumnDefinition Width="8*"/>
-                    <ColumnDefinition Width="8*"/>
-
-                    <ColumnDefinition Width="8*"/>
-                    <ColumnDefinition Width="8*"/>
-                    <ColumnDefinition Width="4*"/>
-                </Grid.ColumnDefinitions>
-                <Viewbox Grid.Column="0" Stretch="Fill" Margin="10">
-                    <Button x:Name="BtnCriticalPage" Content="[编辑核心书页]" ToolTip="编辑核心书页" Style="{StaticResource StyBtnMenu}" Click="MainWindowButtonClickEvents"/>
-                </Viewbox>
-                <Viewbox Grid.Column="1" Stretch="Fill" Margin="10">
-                    <Button x:Name="BtnCards" Content="[编辑战斗书页]" ToolTip="编辑战斗书页" Style="{StaticResource StyBtnMenu}" Click="MainWindowButtonClickEvents"/>
-                </Viewbox>
-                <Viewbox Grid.Column="2" Stretch="Fill" Margin="10">
-                    <Button x:Name="BtnStages" Content="[编辑舞台]" ToolTip="编辑舞台" Style="{StaticResource StyBtnMenu}" Click="MainWindowButtonClickEvents"/>
-                </Viewbox>
-                <Viewbox Grid.Column="3" Stretch="Fill" Margin="10">
-                    <Button x:Name="BtnEnemy" Content="[编辑敌方单位]" ToolTip="编辑敌方单位" Style="{StaticResource StyBtnMenu}" Click="MainWindowButtonClickEvents"/>
-                </Viewbox>
-                <Viewbox Grid.Column="4" Stretch="Fill" Margin="10">
-                    <Button x:Name="BtnDecks" Content="[编辑索引]" ToolTip="转到编辑索引界面" Style="{StaticResource StyBtnMenu}" Click="MainWindowButtonClickEvents"/>
-                </Viewbox>
-                <Viewbox Grid.Column="5" Stretch="Fill" Margin="10">
-                    <Button x:Name="BtnDropBook" Content="[编辑书籍]" ToolTip="转到编辑书籍界面" Style="{StaticResource StyBtnMenu}" Click="MainWindowButtonClickEvents"/>
-                </Viewbox>
-                <Viewbox Grid.Column="6" Stretch="Fill" Margin="10">
-                    <Button x:Name="BtnPassive" Content="[被动编辑]" ToolTip="被动编辑-PassiveAbility" Style="{StaticResource StyBtnMenu}" Click="MainWindowButtonClickEvents"/>
-                </Viewbox>
-                <Viewbox Grid.Column="7" Stretch="Fill" Margin="10">
-                    <Button x:Name="BtnCardAbility" Content="[编辑卡片效果]" ToolTip="编辑卡片效果-DiceCardSelfAbility" Style="{StaticResource StyBtnMenu}" Click="MainWindowButtonClickEvents"/>
-                </Viewbox>
-                <Viewbox Grid.Column="8" Stretch="Fill" Margin="10">
-                    <Button x:Name="BtnBuff" Content="[编辑buff]" ToolTip="编辑自定义buff-BattleUnitBuf" Style="{StaticResource StyBtnMenu}" Click="MainWindowButtonClickEvents"/>
-                </Viewbox>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="8,0,0,0">
+                    <Button x:Name="BtnCriticalPage" Content="[编辑核心书页]" ToolTip="编辑核心书页" Style="{StaticResource StyBtnMenu}" Click="MainWindowButtonClickEvents" FontSize="15" Margin="0,7,10,7" Padding="6,0"/>
+                    <Button x:Name="BtnCards" Content="[编辑战斗书页]" ToolTip="编辑战斗书页" Style="{StaticResource StyBtnMenu}" Click="MainWindowButtonClickEvents" FontSize="15" Margin="0,7,10,7" Padding="6,0"/>
+                    <Button x:Name="BtnStages" Content="[编辑舞台]" ToolTip="编辑舞台" Style="{StaticResource StyBtnMenu}" Click="MainWindowButtonClickEvents" FontSize="15" Margin="0,7,10,7" Padding="6,0"/>
+                    <Button x:Name="BtnEnemy" Content="[编辑敌方单位]" ToolTip="编辑敌方单位" Style="{StaticResource StyBtnMenu}" Click="MainWindowButtonClickEvents" FontSize="15" Margin="0,7,10,7" Padding="6,0"/>
+                    <Button x:Name="BtnDecks" Content="[编辑卡组]" ToolTip="转到编辑卡组界面" Style="{StaticResource StyBtnMenu}" Click="MainWindowButtonClickEvents" FontSize="15" Margin="0,7,10,7" Padding="6,0"/>
+                    <Button x:Name="BtnDropBook" Content="[编辑书籍]" ToolTip="转到编辑书籍(可燃烧的数据)界面" Style="{StaticResource StyBtnMenu}" Click="MainWindowButtonClickEvents" FontSize="15" Margin="0,7,10,7" Padding="6,0"/>
+                    <Button x:Name="BtnPassive" Content="[被动编辑]" ToolTip="被动编辑-PassiveAbility" Style="{StaticResource StyBtnMenu}" Click="MainWindowButtonClickEvents" FontSize="15" Margin="0,7,10,7" Padding="6,0"/>
+                    <Button x:Name="BtnCardAbility" Content="[编辑卡片效果]" ToolTip="编辑卡片效果-DiceCardSelfAbility" Style="{StaticResource StyBtnMenu}" Click="MainWindowButtonClickEvents" FontSize="15" Margin="0,7,10,7" Padding="6,0"/>
+                    <Button x:Name="BtnBuff" Content="[编辑buff]" ToolTip="编辑自定义buff-BattleUnitBuf" Style="{StaticResource StyBtnMenu}" Click="MainWindowButtonClickEvents" FontSize="15" Margin="0,7,0,7" Padding="6,0"/>
+                </StackPanel>
             </Grid>
 
-            <Grid Grid.Row="2" Name="GrdCriticalPage">
+            <Grid Grid.Row="2" Name="GrdExternalMod" Visibility="Collapsed" Background="#FF29241C">
+                <DockPanel Margin="8,4">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button x:Name="BtnEnableWorkspaceEditing" Content="启用修改" Click="MainWindowButtonClickEvents" Margin="5" Padding="10,5"/>
+                        <Button x:Name="BtnBrowseExternalMod" Content="DLL / 未识别内容 / 详情" Click="MainWindowButtonClickEvents" Margin="5" Padding="10,5"/>
+                    </StackPanel>
+                    <TextBlock x:Name="TxtExternalMod" Foreground="#FFFDC61B" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                </DockPanel>
+            </Grid>
+            <Grid Grid.Row="3" Name="GrdCriticalPage">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="5*"/>
                     <ColumnDefinition Width="95*"/>
@@ -383,9 +363,17 @@
                             </StackPanel.Resources>
                         </StackPanel>
                     </ScrollViewer>
+                    <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top" Orientation="Horizontal" Margin="0,8,12,0">
+                        <Label Content="本地化文本模式" FontSize="13" Style="{StaticResource StyLbl}" VerticalAlignment="Center" Padding="8,0"/>
+                        <Button x:Name="BtnCriticalBookModeData" Content="Data" ToolTip="编辑 Data 内游戏直接引用的文本" Width="48" Height="24" FontSize="13" Style="{StaticResource StyBtnMenu}" Click="CriticalPageGridButtonClickEvents"/>
+                        <Button x:Name="BtnCriticalBookModeCn" Content="cn" ToolTip="编辑 Localize/cn/Books" Width="36" Height="24" FontSize="13" Style="{StaticResource StyBtnMenu}" Click="CriticalPageGridButtonClickEvents"/>
+                        <Button x:Name="BtnCriticalBookModeEn" Content="en" ToolTip="编辑 Localize/en/Books" Width="36" Height="24" FontSize="13" Style="{StaticResource StyBtnMenu}" Click="CriticalPageGridButtonClickEvents"/>
+                        <Button x:Name="BtnCriticalBookModeKr" Content="kr" ToolTip="编辑 Localize/kr/Books" Width="36" Height="24" FontSize="13" Style="{StaticResource StyBtnMenu}" Click="CriticalPageGridButtonClickEvents"/>
+                        <Button x:Name="BtnCriticalBookModeJp" Content="jp" ToolTip="编辑 Localize/jp/Books" Width="36" Height="24" FontSize="13" Style="{StaticResource StyBtnMenu}" Click="CriticalPageGridButtonClickEvents"/>
+                    </StackPanel>
                 </Grid>
             </Grid>
-            <Grid Grid.Row="2" Name="GrdCards">
+            <Grid Grid.Row="3" Name="GrdCards">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="5*"/>
                     <ColumnDefinition Width="95*"/>
@@ -417,10 +405,18 @@
                             </StackPanel.Resources>
                         </StackPanel>
                     </ScrollViewer>
+                    <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top" Orientation="Horizontal" Margin="0,8,12,0">
+                        <Label Content="本地化文本模式" FontSize="13" Style="{StaticResource StyLbl}" VerticalAlignment="Center" Padding="8,0"/>
+                        <Button x:Name="BtnCardModeData" Content="Data" ToolTip="编辑 Data/CardInfo.xml 内游戏直接引用的名称" Width="48" Height="24" FontSize="13" Style="{StaticResource StyBtnMenu}" Click="BattleCardGridButtonClickEvents"/>
+                        <Button x:Name="BtnCardModeCn" Content="cn" ToolTip="编辑 Localize/cn/BattlesCards" Width="36" Height="24" FontSize="13" Style="{StaticResource StyBtnMenu}" Click="BattleCardGridButtonClickEvents"/>
+                        <Button x:Name="BtnCardModeEn" Content="en" ToolTip="编辑 Localize/en/BattlesCards" Width="36" Height="24" FontSize="13" Style="{StaticResource StyBtnMenu}" Click="BattleCardGridButtonClickEvents"/>
+                        <Button x:Name="BtnCardModeKr" Content="kr" ToolTip="编辑 Localize/kr/BattlesCards" Width="36" Height="24" FontSize="13" Style="{StaticResource StyBtnMenu}" Click="BattleCardGridButtonClickEvents"/>
+                        <Button x:Name="BtnCardModeJp" Content="jp" ToolTip="编辑 Localize/jp/BattlesCards" Width="36" Height="24" FontSize="13" Style="{StaticResource StyBtnMenu}" Click="BattleCardGridButtonClickEvents"/>
+                    </StackPanel>
                 </Grid>
             </Grid>
 
-            <Grid Grid.Row="2" Name="GrdStages">
+            <Grid Grid.Row="3" Name="GrdStages">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="5*"/>
                     <ColumnDefinition Width="95*"/>
@@ -452,6 +448,14 @@
                             </StackPanel.Resources>
                         </StackPanel>
                     </ScrollViewer>
+                    <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top" Orientation="Horizontal" Margin="0,8,12,0">
+                        <Label Content="本地化文本模式" FontSize="13" Style="{StaticResource StyLbl}" VerticalAlignment="Center" Padding="8,0"/>
+                        <Button x:Name="BtnStageModeData" Content="Data" ToolTip="编辑 Data/StageInfo.xml 内游戏直接引用的名称" Width="48" Height="24" FontSize="13" Style="{StaticResource StyBtnMenu}" Click="StageGridButtonClickEvents"/>
+                        <Button x:Name="BtnStageModeCn" Content="cn" ToolTip="编辑 Localize/cn/StageName" Width="36" Height="24" FontSize="13" Style="{StaticResource StyBtnMenu}" Click="StageGridButtonClickEvents"/>
+                        <Button x:Name="BtnStageModeEn" Content="en" ToolTip="编辑 Localize/en/StageName" Width="36" Height="24" FontSize="13" Style="{StaticResource StyBtnMenu}" Click="StageGridButtonClickEvents"/>
+                        <Button x:Name="BtnStageModeKr" Content="kr" ToolTip="编辑 Localize/kr/StageName" Width="36" Height="24" FontSize="13" Style="{StaticResource StyBtnMenu}" Click="StageGridButtonClickEvents"/>
+                        <Button x:Name="BtnStageModeJp" Content="jp" ToolTip="编辑 Localize/jp/StageName" Width="36" Height="24" FontSize="13" Style="{StaticResource StyBtnMenu}" Click="StageGridButtonClickEvents"/>
+                    </StackPanel>
                 </Grid>
             </Grid>
             <Grid Grid.Row="3" Name="GrdEmemy">
@@ -486,9 +490,17 @@
                             </StackPanel.Resources>
                         </StackPanel>
                     </ScrollViewer>
+                    <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top" Orientation="Horizontal" Margin="0,8,12,0">
+                        <Label Content="本地化文本模式" FontSize="13" Style="{StaticResource StyLbl}" VerticalAlignment="Center" Padding="8,0"/>
+                        <Button x:Name="BtnEnemyModeData" Content="Data" ToolTip="编辑 Data/EnemyUnitInfo.xml 内游戏直接引用的 NameID" Width="48" Height="24" FontSize="13" Style="{StaticResource StyBtnMenu}" Click="EnemyGridButtonClickEvents"/>
+                        <Button x:Name="BtnEnemyModeCn" Content="cn" ToolTip="编辑 Localize/cn/CharactersName" Width="36" Height="24" FontSize="13" Style="{StaticResource StyBtnMenu}" Click="EnemyGridButtonClickEvents"/>
+                        <Button x:Name="BtnEnemyModeEn" Content="en" ToolTip="编辑 Localize/en/CharactersName" Width="36" Height="24" FontSize="13" Style="{StaticResource StyBtnMenu}" Click="EnemyGridButtonClickEvents"/>
+                        <Button x:Name="BtnEnemyModeKr" Content="kr" ToolTip="编辑 Localize/kr/CharactersName" Width="36" Height="24" FontSize="13" Style="{StaticResource StyBtnMenu}" Click="EnemyGridButtonClickEvents"/>
+                        <Button x:Name="BtnEnemyModeJp" Content="jp" ToolTip="编辑 Localize/jp/CharactersName" Width="36" Height="24" FontSize="13" Style="{StaticResource StyBtnMenu}" Click="EnemyGridButtonClickEvents"/>
+                    </StackPanel>
                 </Grid>
             </Grid>
-            <Grid Grid.Row="2" Name="GrdDecks">
+            <Grid Grid.Row="3" Name="GrdDecks">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="5*"/>
                     <ColumnDefinition Width="95*"/>
@@ -523,7 +535,7 @@
                 </Grid>
             </Grid>
 
-            <Grid Grid.Row="2" Name="GrdDropBooks">
+            <Grid Grid.Row="3" Name="GrdDropBooks">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="5*"/>
                     <ColumnDefinition Width="95*"/>
@@ -555,9 +567,17 @@
                             </StackPanel.Resources>
                         </StackPanel>
                     </ScrollViewer>
+                    <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top" Orientation="Horizontal" Margin="0,8,12,0">
+                        <Label Content="本地化文本模式" FontSize="13" Style="{StaticResource StyLbl}" VerticalAlignment="Center" Padding="8,0"/>
+                        <Button x:Name="BtnDropBookModeData" Content="Data" ToolTip="编辑 Data/Dropbook.xml 内游戏直接引用的数据" Width="48" Height="24" FontSize="13" Style="{StaticResource StyBtnMenu}" Click="DropBookGridButtonClickEvents"/>
+                        <Button x:Name="BtnDropBookModeCn" Content="cn" ToolTip="编辑 Localize/cn/etc 或 DropBooks" Width="36" Height="24" FontSize="13" Style="{StaticResource StyBtnMenu}" Click="DropBookGridButtonClickEvents"/>
+                        <Button x:Name="BtnDropBookModeEn" Content="en" ToolTip="编辑 Localize/en/etc 或 DropBooks" Width="36" Height="24" FontSize="13" Style="{StaticResource StyBtnMenu}" Click="DropBookGridButtonClickEvents"/>
+                        <Button x:Name="BtnDropBookModeKr" Content="kr" ToolTip="编辑 Localize/kr/etc 或 DropBooks" Width="36" Height="24" FontSize="13" Style="{StaticResource StyBtnMenu}" Click="DropBookGridButtonClickEvents"/>
+                        <Button x:Name="BtnDropBookModeJp" Content="jp" ToolTip="编辑 Localize/jp/etc 或 DropBooks" Width="36" Height="24" FontSize="13" Style="{StaticResource StyBtnMenu}" Click="DropBookGridButtonClickEvents"/>
+                    </StackPanel>
                 </Grid>
             </Grid>
-            <Grid Grid.Row="2" Name="GrdPassives">
+            <Grid Grid.Row="3" Name="GrdPassives">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="5*"/>
                     <ColumnDefinition Width="95*"/>
@@ -580,7 +600,15 @@
                     </Grid>
                 </Grid>
                 <Grid Grid.Column="1">
-                    <ScrollViewer HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Disabled">
+                    <Grid.RowDefinitions><RowDefinition Height="32"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,3,8,3">
+                        <TextBlock Text="本地化文本模式" VerticalAlignment="Center" Foreground="#FFFDC61B" Margin="0,0,8,0"/>
+                        <Button x:Name="BtnPassiveModeCn" Content="cn" ToolTip="编辑 Localize/cn/PassiveDesc" Width="36" Height="24" Style="{StaticResource StyBtnMenu}" Click="PassiveGridButtonClickEvents"/>
+                        <Button x:Name="BtnPassiveModeEn" Content="en" ToolTip="编辑 Localize/en/PassiveDesc" Width="36" Height="24" Style="{StaticResource StyBtnMenu}" Click="PassiveGridButtonClickEvents"/>
+                        <Button x:Name="BtnPassiveModeKr" Content="kr" ToolTip="编辑 Localize/kr/PassiveDesc" Width="36" Height="24" Style="{StaticResource StyBtnMenu}" Click="PassiveGridButtonClickEvents"/>
+                        <Button x:Name="BtnPassiveModeJp" Content="jp" ToolTip="编辑 Localize/jp/PassiveDesc" Width="36" Height="24" Style="{StaticResource StyBtnMenu}" Click="PassiveGridButtonClickEvents"/>
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Disabled">
                         <StackPanel x:Name="SqlPassives" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
                             <StackPanel.Resources>
                                 <Style TargetType="{x:Type Grid}">
@@ -591,7 +619,7 @@
                     </ScrollViewer>
                 </Grid>
             </Grid>
-            <Grid Grid.Row="2" Name="GrdCardAbilities">
+            <Grid Grid.Row="3" Name="GrdCardAbilities">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="5*"/>
                     <ColumnDefinition Width="95*"/>
@@ -626,7 +654,7 @@
                 </Grid>
             </Grid>
 
-            <Grid Grid.Row="2" Name="GrdBuff">
+            <Grid Grid.Row="3" Name="GrdBuff">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="5*"/>
                     <ColumnDefinition Width="95*"/>

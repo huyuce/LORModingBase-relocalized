@@ -1,0 +1,24 @@
+{
+    "usings": [],
+    "type": [
+        "BASE"
+    ],
+    "inputtedParameter": [],
+    "subBlockWhiteFilter": [
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],
+    "parameterTypes": [],
+    "requiredContext": [],
+    "cn": [
+        "本书页骰子掷出后",
+        "此时可读取实际骰子结果。",
+        ""
+    ]
+}

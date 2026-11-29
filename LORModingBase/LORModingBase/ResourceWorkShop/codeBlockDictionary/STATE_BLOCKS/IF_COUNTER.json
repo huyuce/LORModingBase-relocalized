@@ -1,0 +1,32 @@
+{
+    "usings": [],
+    "type": [
+        "IF"
+    ],
+    "inputtedParameter": [
+        "次数",
+        "<=",
+        "0"
+    ],
+    "subBlockWhiteFilter": [
+        "TARGET_BLOCKS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS"
+    ],
+    "parameterTypes": [
+        "identifier",
+        "",
+        "int"
+    ],
+    "requiredContext": [],
+    "cn": [
+        "计数器满足条件",
+        "先在同一个基础块下声明同名计数器。例如小于1时执行动作并将计数器加1，可限制触发次数。",
+        "计数器名称,比较$&ENUM_COMPARE,数值"
+    ]
+}

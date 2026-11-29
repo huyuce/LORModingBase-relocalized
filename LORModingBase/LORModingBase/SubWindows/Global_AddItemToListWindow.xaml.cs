@@ -22,6 +22,7 @@ namespace LORModingBase.SubWindows
             string ItemHelpMessage="얻어진 내용들", string selectedItemsHelpMessage= "선택된 항목들" )
         {
             InitializeComponent();
+            this.Owner = Application.Current.MainWindow;
             Tools.WindowControls.LocalizeWindowControls(this, DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW);
             this.afterAddItem = afterAddItem;
             this.afterDeleteItem = afterDeleteItem;
@@ -41,6 +42,7 @@ namespace LORModingBase.SubWindows
         public Global_AddItemToListWindow(Action<string> afterAddItem, Action<string> afterDeleteItem, List<string> selectedItems, AddItemToListWindow_PRESET preset)
         {
             InitializeComponent();
+            this.Owner = Application.Current.MainWindow;
             string CUSTOM_ITEM_WORD = DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW, $"CUSTOM_ITEM");
             Tools.WindowControls.LocalizeWindowControls(this, DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW);
             this.afterAddItem = afterAddItem;
@@ -54,27 +56,19 @@ namespace LORModingBase.SubWindows
             {
                 case AddItemToListWindow_PRESET.ONLY_CARD:
                     this.Title = DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW, $"ONLY_CARD_TITLE");
-                    #region Add custom items
-                    DM.EditGameData_CardInfos.StaticCard.rootDataNode.ActionXmlDataNodesByPath("Card", (DM.XmlDataNode cardNode) =>
-                    {
-                        if(cardNode.GetInnerTextByPath("Option") == "OnlyPage")
-                        {
-                            string CARD_ID = cardNode.GetAttributesSafe("ID");
-                            if(!string.IsNullOrEmpty(CARD_ID))
-                                selectItems.Add($"{CUSTOM_ITEM_WORD} {DM.FullyLoclalizedGameDescriptions.GetFullDescriptionForCard(CARD_ID)}");
-                        }
-                    });
-                    searchTypes.Add(CUSTOM_ITEM_WORD);
-                    #endregion
-                    DM.GameInfos.staticInfos["Card"].rootDataNode.ActionXmlDataNodesByPath("Card", (DM.XmlDataNode cardNode) =>
-                    {
-                        if (cardNode.GetInnerTextByPath("Option") == "OnlyPage")
-                        {
-                            string CARD_ID = cardNode.GetAttributesSafe("ID");
-                            if (!string.IsNullOrEmpty(CARD_ID))
-                                selectItems.Add(DM.FullyLoclalizedGameDescriptions.GetFullDescriptionForCard(CARD_ID));
-                        }
-                    });
+                    AddCardsByOption("OnlyPage", CUSTOM_ITEM_WORD, searchTypes, selectItems);
+                    searchTypes.AddRange(DM.GetLocalizedFilterList.GetLocalizedChapters());
+                    break;
+                case AddItemToListWindow_PRESET.PERSONAL_CARD:
+                    this.Title = DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW, $"PERSONAL_CARD_TITLE");
+                    AddCardsByOption("Personal", CUSTOM_ITEM_WORD, searchTypes, selectItems);
+                    searchTypes.AddRange(DM.GetDivideInfo.GetAllDividedCardFilterInfo());
+                    searchTypes.AddRange(DM.GetLocalizedFilterList.GetLocalizedChapters());
+                    break;
+                case AddItemToListWindow_PRESET.PERSONAL_EGO_CARD:
+                    this.Title = DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW, $"PERSONAL_EGO_CARD_TITLE");
+                    AddCardsByOption("EgoPersonal", CUSTOM_ITEM_WORD, searchTypes, selectItems);
+                    searchTypes.AddRange(DM.GetDivideInfo.GetAllDividedCardFilterInfo());
                     searchTypes.AddRange(DM.GetLocalizedFilterList.GetLocalizedChapters());
                     break;
                 case AddItemToListWindow_PRESET.DROP_BOOK:
@@ -189,6 +183,35 @@ namespace LORModingBase.SubWindows
         }
         #endregion
 
+        private void AddCardsByOption(string optionName, string customItemWord, List<string> searchTypes, List<string> selectItems)
+        {
+            DM.EditGameData_CardInfos.StaticCard.rootDataNode.ActionXmlDataNodesByPath("Card", (DM.XmlDataNode cardNode) =>
+            {
+                if (CardHasOption(cardNode, optionName))
+                {
+                    string CARD_ID = cardNode.GetAttributesSafe("ID");
+                    if (!string.IsNullOrEmpty(CARD_ID))
+                        selectItems.Add($"{customItemWord} {DM.FullyLoclalizedGameDescriptions.GetFullDescriptionForCard(CARD_ID)}");
+                }
+            });
+            searchTypes.Add(customItemWord);
+
+            DM.GameInfos.staticInfos["Card"].rootDataNode.ActionXmlDataNodesByPath("Card", (DM.XmlDataNode cardNode) =>
+            {
+                if (CardHasOption(cardNode, optionName))
+                {
+                    string CARD_ID = cardNode.GetAttributesSafe("ID");
+                    if (!string.IsNullOrEmpty(CARD_ID))
+                        selectItems.Add(DM.FullyLoclalizedGameDescriptions.GetFullDescriptionForCard(CARD_ID));
+                }
+            });
+        }
+
+        private bool CardHasOption(DM.XmlDataNode cardNode, string optionName)
+        {
+            return cardNode.GetXmlDataNodesByPath("Option").Any((DM.XmlDataNode optionNode) => optionNode.innerText == optionName);
+        }
+
         #region Init controls
         private void InitLbxSearchType(List<string> searchTypes)
         {
@@ -283,6 +306,8 @@ namespace LORModingBase.SubWindows
     public enum AddItemToListWindow_PRESET
     {
         ONLY_CARD,
+        PERSONAL_CARD,
+        PERSONAL_EGO_CARD,
         DROP_BOOK,
 
         DROP_TABLE,

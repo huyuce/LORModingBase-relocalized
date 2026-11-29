@@ -1,0 +1,15 @@
+{"usings":[],"type":["BASE"],"inputtedParameter":[],"subBlockWhiteFilter": [
+        "&GROUP_GLOBAL_ABILITY",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],"cn": [
+        "作为即时书页使用时",
+        "作为即时书页使用时。把对象、条件或动作连接到此块下；同级时机互不嵌套。",
+        ""
+    ],"en":["OnUseInstance Base Block","Trigger for each instance of card use",""],"kr":["카드 사용 인스턴스 트리거","카드의 각 인스턴스 사용시 발동",""],"jp":["OnUseInstance Base Block","Trigger per card instance",""]}

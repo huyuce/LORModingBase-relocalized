@@ -1,0 +1,31 @@
+[
+    [
+        "BASE_PASSIVE_CODES/BASE_KEY_CARD_PASSIVE",
+        "ROOT",
+        "",
+        "930702"
+    ],
+    [
+        "BASE_PASSIVE_CODES/BASE_ON_ROUND_START",
+        "ROUND",
+        "ROOT"
+    ],
+    [
+        "TARGET_BLOCKS/ALL_ALLIES",
+        "ALLIES",
+        "ROUND"
+    ],
+    [
+        "TARGET_CONDITIONS/HP_PERCENT",
+        "LOW_HP",
+        "ALLIES",
+        "<=",
+        "50"
+    ],
+    [
+        "TARGET_ACTIONS/HEAL_HP",
+        "HEAL",
+        "LOW_HP",
+        "5"
+    ]
+]

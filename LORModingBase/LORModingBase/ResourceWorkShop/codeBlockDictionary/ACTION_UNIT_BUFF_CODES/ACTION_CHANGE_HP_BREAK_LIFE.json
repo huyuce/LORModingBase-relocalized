@@ -18,9 +18,9 @@
         "Change HP or Break Life of owner",
         "Action$-RecoverHP$-LoseHp$-RecoverBreakLife$-TakeBreakDamage,Degree"
     ],
-    "cn":[
-        "Change HP or Break Life of owner",
-        "Change HP or Break Life of owner",
-        "Action$-RecoverHP$-LoseHp$-RecoverBreakLife$-TakeBreakDamage,Degree"
+    "cn": [
+        "修改状态持有者的体力或混乱抗性",
+        "修改状态持有者的体力或混乱抗性。执行一次动作，没有子链接；数量或数值直接填数字。需要直观选择自身、队友或敌人时，优先连接“作用对象”再使用通用目标效果。",
+        "修改方式$恢复体力-RecoverHP$失去体力-LoseHp$恢复混乱抗性-RecoverBreakLife$混乱伤害-TakeBreakDamage,数值"
     ]
 }

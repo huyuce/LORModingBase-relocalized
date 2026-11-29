@@ -1,0 +1,32 @@
+{
+    "usings": [],
+    "type": [
+        "BASE"
+    ],
+    "inputtedParameter": [],
+    "subBlockWhiteFilter": [
+        "TARGET_BLOCKS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS",
+        "FLOW_BLOCKS",
+        "DICE_ACTIONS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "ACTION_PASSIVE_CODES/ACTION_RETURN_TRUE",
+        "ACTION_PASSIVE_CODES/ACTION_RETURN_FALSE",
+        "ACTION_PASSIVE_CODES/ACTION_RETURN_VALUE",
+        "&GROUP_GLOBAL_PASSIVE"
+    ],
+    "apiSignature": [
+        "OnReleaseBreak()"
+    ],
+    "apiBase": [
+        "PassiveAbilityBase"
+    ],
+    "cn": [
+        "解除混乱时 · OnReleaseBreak()",
+        "【被动·完整接口】解除混乱时。原始签名：OnReleaseBreak()。先执行原版默认处理，再执行子链接。",
+        ""
+    ]
+}

@@ -1,0 +1,15 @@
+{"usings":[],"type":["BASE"],"inputtedParameter":[],"subBlockWhiteFilter": [
+        "&GROUP_GLOBAL_PASSIVE",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],"cn": [
+        "单位创建时",
+        "单位创建时。把对象、条件或动作连接到此块下；同级时机互不嵌套。",
+        ""
+    ],"en":["OnCreated Base Block","Trigger when unit is created",""],"kr":["유닛 생성시 트리거","유닛이 생성될 때 발동하는 기반 블록",""],"jp":["OnCreated Base Block","Trigger when unit is created",""]}

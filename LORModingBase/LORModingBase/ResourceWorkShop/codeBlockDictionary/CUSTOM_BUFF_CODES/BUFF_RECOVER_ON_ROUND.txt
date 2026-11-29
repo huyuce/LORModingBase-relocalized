@@ -1,0 +1,4 @@
+public override void OnRoundStart()
+{
+    _owner.RecoverHP(Math.Max(0, stack) * {{0}});
+}

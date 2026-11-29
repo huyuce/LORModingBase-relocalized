@@ -40,7 +40,12 @@ namespace LORModingBase.Tools
         /// <returns>ImageBrush from given image path</returns>
         public static ImageBrush GetImageBrushFromPath(Control baseControl, string imagePath)
         {
-            return new ImageBrush(new BitmapImage(new Uri(BaseUriHelper.GetBaseUri(baseControl), imagePath)));
+            try { return new ImageBrush(new BitmapImage(new Uri(BaseUriHelper.GetBaseUri(baseControl), imagePath))); }
+            catch (Exception) when (DM.ExternalModWorkspace.IsCurrent)
+            {
+                // 外部模组可能使用自定义枚举值，缺少编辑器图标时保留文字字段。
+                return new ImageBrush();
+            }
         }
     }
 }

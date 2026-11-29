@@ -1,0 +1,4 @@
+public override float DmgFactor(int dmg, DamageType type = DamageType.ETC, KeywordBuf keyword = KeywordBuf.None)
+{
+    return 1f + Math.Max(0, stack) * {{0}} / 100f;
+}

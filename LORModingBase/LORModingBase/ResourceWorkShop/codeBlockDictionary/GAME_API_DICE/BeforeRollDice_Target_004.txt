@@ -1,0 +1,5 @@
+public override void BeforeRollDice_Target(global::BattleDiceBehavior behavior)
+{
+    base.BeforeRollDice_Target(behavior);
+    {{children}}
+}

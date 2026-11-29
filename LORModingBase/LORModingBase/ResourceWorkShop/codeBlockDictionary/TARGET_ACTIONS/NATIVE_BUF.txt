@@ -1,0 +1,17 @@
+if ({{1}} > 0)
+{
+    BattleUnitBuf <<0>> = {{effectTarget}}.bufListDetail.GetActivatedBufList().FirstOrDefault(x => x.GetType() == typeof({{0}}) && !x.IsDestroyed());
+    if (<<0>> == null)
+    {
+        <<0>> = new {{0}}();
+        <<0>>.stack = {{1}};
+        {{effectTarget}}.bufListDetail.AddBuf(<<0>>);
+        if ({{effectTarget}}.bufListDetail.GetActivatedBufList().Contains(<<0>>))
+            <<0>>.OnAddBuf({{1}});
+    }
+    else if ({{effectTarget}}.bufListDetail.CanAddBuf(<<0>>))
+    {
+        <<0>>.stack += {{1}};
+        <<0>>.OnAddBuf({{1}});
+    }
+}

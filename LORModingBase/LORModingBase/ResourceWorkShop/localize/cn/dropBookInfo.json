@@ -1,24 +1,24 @@
 {
-    "%LblBookID%":"Book ID :",
-    "%TbxBookID_ToolTip%":"Input unique ID of the Book",
+    "%LblBookID%":"书籍 ID :",
+    "%TbxBookID_ToolTip%":"输入书籍的唯一 ID",
 
-    "%LblNameID%":"Name ID : $1.1,1$-1,0",
-    "%TbxNameID_ToolTip%":"Input unique ID of the name",
-    "%LblBookName%":"Name : $1,1$4,0",
-    "%TbxBookName_ToolTip%":"Input name of the Book",
+    "%LblNameID%":"名称 ID : $1.1,1$-1,0",
+    "%TbxNameID_ToolTip%":"输入名称的唯一 ID",
+    "%LblBookName%":"名称 : $1,1$4,0",
+    "%TbxBookName_ToolTip%":"输入书籍名称",
 
-    "%BtnBookIcon%":"Select Book Icon$0.8,0.6$12,4",
-    "%BtnBookIcon_ToolTip%":"Select Book Icon to use",
+    "%BtnBookIcon%":"选择书籍图标$0.8,0.6$12,4",
+    "%BtnBookIcon_ToolTip%":"选择要使用的书籍图标",
 
-    "%BtnChapter%":"Select Chapter",
-    "%BtnChapter_ToolTip%":"Select Chapter to use",
+    "%BtnChapter%":"选择章节",
+    "%BtnChapter_ToolTip%":"选择要使用的章节",
 
-    "%BtnSelectKeyPage%":"[ Select Key Pages to drop ]$0.6,1$42,0",
-    "%BtnSelectKeyPage_ToolTip%":"Select Key Pages to drop",
+    "%BtnSelectKeyPage%":"[ 选择掉落核心书页 ]$0.6,1$42,0",
+    "%BtnSelectKeyPage_ToolTip%":"选择要掉落的核心书页",
 
-    "%BtnSelectCards%":"[ Select Combat Bookshelf to drop ]$0.8,1$28,0",
-    "%BtnSelectCards_ToolTip%":"Select Combat Bookshelf to drop",
+    "%BtnSelectCards%":"[ 选择掉落战斗书页 ]$0.8,1$28,0",
+    "%BtnSelectCards_ToolTip%":"选择要掉落的战斗书页",
 
-    "%BtnCopyBook_ToolTip%":"Copy the book",
-    "%BtnDelete_ToolTip%":"Delete the book"
+    "%BtnCopyBook_ToolTip%":"复制此书籍",
+    "%BtnDelete_ToolTip%":"删除此书籍"
 }

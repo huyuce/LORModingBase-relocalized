@@ -1,0 +1,5 @@
+public override void OnCheckEndBattle(ref bool librarianExists, ref bool enemyExists)
+{
+    base.OnCheckEndBattle(ref librarianExists, ref enemyExists);
+    {{children}}
+}

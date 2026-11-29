@@ -1,0 +1,11 @@
+for (int i = 0; i < {{0}}; i++)
+{
+    RencounterManager.MovingAction hitAction = new RencounterManager.MovingAction(ActionDetail.{{1}}, CharMoveState.MoveForward, {{3}}f, false, 0.2f, 1f);
+    hitAction.SetEffectTiming(EffectTiming.PRE, EffectTiming.PRE, EffectTiming.PRE);
+    if (!string.IsNullOrEmpty("{{2}}"))
+        hitAction.customEffectRes = "{{2}}";
+    list.Add(hitAction);
+    opponent.infoList.Add(new RencounterManager.MovingAction(ActionDetail.Damaged, CharMoveState.Stop, 1f, false, 0.5f, 1f));
+}
+RencounterManager.MovingAction returnAction = new RencounterManager.MovingAction(ActionDetail.{{1}}, CharMoveState.ReturnToStartPosition, {{3}}f * {{0}}, false, 0.35f, 0.35f);
+list.Add(returnAction);

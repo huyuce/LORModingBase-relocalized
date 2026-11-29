@@ -1,0 +1,5 @@
+public override int GetBreakDamageReduction(global::LOR_DiceSystem.BehaviourDetail behaviourDetail)
+{
+    {{children}}
+    return base.GetBreakDamageReduction(behaviourDetail);
+}

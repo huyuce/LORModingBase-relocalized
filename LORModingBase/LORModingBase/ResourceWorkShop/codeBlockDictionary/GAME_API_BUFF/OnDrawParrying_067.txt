@@ -1,0 +1,5 @@
+public override void OnDrawParrying(global::BattleDiceBehavior behavior)
+{
+    base.OnDrawParrying(behavior);
+    {{children}}
+}

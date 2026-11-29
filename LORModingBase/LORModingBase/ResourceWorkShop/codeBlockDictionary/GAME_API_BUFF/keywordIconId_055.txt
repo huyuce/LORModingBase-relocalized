@@ -1,0 +1,8 @@
+protected override string keywordIconId
+{
+    get
+    {
+        {{children}}
+        return base.keywordIconId;
+    }
+}

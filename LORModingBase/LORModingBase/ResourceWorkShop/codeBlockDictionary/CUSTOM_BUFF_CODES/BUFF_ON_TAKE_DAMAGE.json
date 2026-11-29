@@ -1,0 +1,13 @@
+{
+    "usings":[],"type":["BUFF"],"inputtedParameter": [
+        "1"
+    ],"subBlockWhiteFilter":[],
+    "parameterTypes": [
+        "nonnegative"
+    ],
+    "cn": [
+        "受到攻击时反弹伤害",
+        "受到攻击时反弹固定伤害给攻击者 这是完整时机块，直接连接到对应基础块；同一个时机通常只连接一个，多个效果请用细分时机与动作组合。",
+        "反弹伤害"
+    ]
+}

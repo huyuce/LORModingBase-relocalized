@@ -1,0 +1,21 @@
+{
+    "usings": [],
+    "type": [
+        "ACTION"
+    ],
+    "inputtedParameter": [
+        "1"
+    ],
+    "subBlockWhiteFilter": [],
+    "parameterTypes": [
+        "nonnegative"
+    ],
+    "requiredContext": [
+        "effectTarget"
+    ],
+    "cn": [
+        "让对象抽取书页",
+        "从该单位的战斗卡组抽牌，遵守游戏手牌数量限制。",
+        "数值"
+    ]
+}

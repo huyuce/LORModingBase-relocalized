@@ -11,11 +11,19 @@ namespace LORModingBase.DM
         /// <summary>
         /// Editing data for Drop Book info
         /// </summary>
-        public static XmlData StaticDropBookInfo = null;
+        public static XmlData StaticDropBookInfo
+        {
+            get { return EditGameData_BookInfos.StaticDropBook; }
+            set { EditGameData_BookInfos.StaticDropBook = value; }
+        }
         /// <summary>
         /// Editing data for Card Drop Table info
         /// </summary>
-        public static XmlData StaticCardDropTableInfo = null;
+        public static XmlData StaticCardDropTableInfo
+        {
+            get { return EditGameData_CardInfos.StaticCardDropTable; }
+            set { EditGameData_CardInfos.StaticCardDropTable = value; }
+        }
         /// <summary>
         /// Editing data for Localized Drop Book name
         /// </summary>
@@ -27,13 +35,11 @@ namespace LORModingBase.DM
         /// </summary>
         public static void InitDatas()
         {
-            StaticDropBookInfo = new XmlData(DM.GameInfos.staticInfos["DropBook"]);
-            StaticCardDropTableInfo = new XmlData(DM.GameInfos.staticInfos["CardDropTable"]);
             LocalizedDropBookName = new XmlData(DM.GameInfos.localizeInfos["etc"]);
 
             MainWindow.EDITOR_SELECTION_MENU.Add(DM.Config.GetStaticPathToSave(StaticDropBookInfo, "", returnOnlyRelativePath: true));
             MainWindow.EDITOR_SELECTION_MENU.Add(DM.Config.GetStaticPathToSave(StaticCardDropTableInfo, "", returnOnlyRelativePath: true));
-            MainWindow.EDITOR_SELECTION_MENU.Add(DM.Config.GetLocalizePathToSave(LocalizedDropBookName, "", returnOnlyRelativePath: true));
+            MainWindow.EDITOR_SELECTION_MENU.Add(DM.Config.GetDropBookNameTextPathToSave("", returnOnlyRelativePath: true));
         }
 
 
@@ -49,7 +55,7 @@ namespace LORModingBase.DM
             {
                 XmlDataNode bookUseIdBase = baseBookUseNode[0].Copy();
                 bookUseIdBase.attribute["ID"] = Tools.MathTools.GetRandomNumber(1000000, 9999999).ToString();
-                bookUseIdBase.SetXmlInfoByPath("TextId", "");
+                bookUseIdBase.SetXmlInfoByPath("TextId", "0");
                 bookUseIdBase.SetXmlInfoByPath("BookIcon", "");
                 bookUseIdBase.SetXmlInfoByPath("Chapter", "1");
                 bookUseIdBase.RemoveXmlInfosByPath("DropItem");
@@ -99,6 +105,81 @@ namespace LORModingBase.DM
             }
             else
                 return null;
+        }
+
+        public static string GetLocalizedDropBookName(string dropBookId)
+        {
+            string name = LocalizedDropBookName.rootDataNode.GetInnerTextByAttributeWithPath("text", "id", dropBookId);
+            if (string.IsNullOrEmpty(name))
+                name = LocalizedDropBookName.rootDataNode.GetInnerTextByAttributeWithPath("Name", "ID", dropBookId);
+            return name;
+        }
+
+        public static bool HasLocalizedDropBookName(string dropBookId)
+        {
+            return LocalizedDropBookName.rootDataNode.CheckIfGivenPathWithXmlInfoExists("text",
+                    attributeToCheck: new Dictionary<string, string>() { { "id", dropBookId } })
+                || LocalizedDropBookName.rootDataNode.CheckIfGivenPathWithXmlInfoExists("Name",
+                    attributeToCheck: new Dictionary<string, string>() { { "ID", dropBookId } });
+        }
+
+        public static void SetLocalizedDropBookName(string dropBookId, string name)
+        {
+            bool isUpdated = false;
+            LocalizedDropBookName.rootDataNode.ActionXmlDataNodesByAttributeWithPath("text", "id", dropBookId, (XmlDataNode nameNode) =>
+            {
+                nameNode.innerText = name;
+                isUpdated = true;
+            });
+            LocalizedDropBookName.rootDataNode.ActionXmlDataNodesByAttributeWithPath("Name", "ID", dropBookId, (XmlDataNode nameNode) =>
+            {
+                nameNode.innerText = name;
+                isUpdated = true;
+            });
+
+            if (isUpdated || string.IsNullOrEmpty(dropBookId))
+                return;
+
+            XmlDataNode newNameNode = MakeNewDropBookNameNode(dropBookId, name);
+            if (newNameNode != null)
+                LocalizedDropBookName.rootDataNode.subNodes.Add(newNameNode);
+        }
+
+        public static void RenameLocalizedDropBookNameID(string oldDropBookId, string newDropBookId)
+        {
+            LocalizedDropBookName.rootDataNode.ActionXmlDataNodesByAttributeWithPath("text", "id", oldDropBookId, (XmlDataNode nameNode) =>
+            {
+                nameNode.attribute["id"] = newDropBookId;
+            });
+            LocalizedDropBookName.rootDataNode.ActionXmlDataNodesByAttributeWithPath("Name", "ID", oldDropBookId, (XmlDataNode nameNode) =>
+            {
+                nameNode.attribute["ID"] = newDropBookId;
+            });
+        }
+
+        public static void RemoveLocalizedDropBookName(string dropBookId)
+        {
+            LocalizedDropBookName.rootDataNode.RemoveXmlInfosByPath("text",
+                attributeToCheck: new Dictionary<string, string>() { { "id", dropBookId } });
+            LocalizedDropBookName.rootDataNode.RemoveXmlInfosByPath("Name",
+                attributeToCheck: new Dictionary<string, string>() { { "ID", dropBookId } });
+        }
+
+        public static int GetLocalizedDropBookNameCount()
+        {
+            return LocalizedDropBookName.rootDataNode.GetXmlDataNodesByPath("text").Count
+                + LocalizedDropBookName.rootDataNode.GetXmlDataNodesByPath("Name").Count;
+        }
+
+        private static XmlDataNode MakeNewDropBookNameNode(string dropBookIdToSet, string nameToSet)
+        {
+            bool useNameNode = LocalizedDropBookName.rootDataNode.name == "CharactersNameRoot"
+                || LocalizedDropBookName.rootDataNode.GetXmlDataNodesByPath("Name").Count > 0;
+            if (useNameNode)
+                return new XmlDataNode("Name", nameToSet,
+                    new Dictionary<string, string>() { { "ID", dropBookIdToSet } });
+
+            return MakeNewDropBookNameBase(dropBookIdToSet, nameToSet);
         }
     }
 }

@@ -26,7 +26,7 @@ namespace LORModingBase.DM
             LocalizedCharactersName = new XmlData(DM.GameInfos.localizeInfos["CharactersName"]);
 
             MainWindow.EDITOR_SELECTION_MENU.Add(DM.Config.GetStaticPathToSave(StaticEnemyUnitInfo, "", returnOnlyRelativePath: true));
-            MainWindow.EDITOR_SELECTION_MENU.Add(DM.Config.GetLocalizePathToSave(LocalizedCharactersName, "", returnOnlyRelativePath: true));
+            MainWindow.EDITOR_SELECTION_MENU.Add(DM.Config.GetEnemyCharactersNameTextPathToSave("", returnOnlyRelativePath: true));
         }
 
 
@@ -43,11 +43,11 @@ namespace LORModingBase.DM
                 XmlDataNode bookUseIdBase = baseBookUseNode[0].Copy();
                 bookUseIdBase.attribute["ID"] = Tools.MathTools.GetRandomNumber(100000, 999999).ToString();
                 bookUseIdBase.SetXmlInfoByPath("NameID", "");
-                bookUseIdBase.SetXmlInfoByPath("MinHeight", "");
-                bookUseIdBase.SetXmlInfoByPath("MaxHeight", "");
+                bookUseIdBase.SetXmlInfoByPath("MinHeight", "0");
+                bookUseIdBase.SetXmlInfoByPath("MaxHeight", "0");
 
-                bookUseIdBase.SetXmlInfoByPath("BookId", "");
-                bookUseIdBase.SetXmlInfoByPath("DeckId", "");
+                bookUseIdBase.SetXmlInfoByPath("BookId", "1");
+                bookUseIdBase.SetXmlInfoByPath("DeckId", "1");
 
                 bookUseIdBase.RemoveXmlInfosByPath("DropTable");
                 return bookUseIdBase;

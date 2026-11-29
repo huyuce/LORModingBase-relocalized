@@ -2,7 +2,17 @@
     "usings":[],
     "type":["BASE"],
     "inputtedParameter":[],
-    "subBlockWhiteFilter":["&GROUP_GLOBAL_PASSIVE"],
+    "subBlockWhiteFilter": [
+        "&GROUP_GLOBAL_PASSIVE",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],
     "kr":[
         "배틀 시작 트리거 기반 블록",
         "배틀이 시작할 경우 액션를 발생시키기 위한 기반 블록입니다",
@@ -18,9 +28,9 @@
         "Base block for invoking action when the battle is started",
         ""
     ],
-    "cn":[
-        "Round Start Base Block",
-        "Base block for invoking action when the battle is started",
+    "cn": [
+        "战斗阶段开始时（选牌后）",
+        "战斗阶段开始时（选牌后）。把对象、条件或动作连接到此块下；同级时机互不嵌套。 此时已完成选牌；选牌前抽卡或回光请用“每幕开始”。",
         ""
     ]
 }

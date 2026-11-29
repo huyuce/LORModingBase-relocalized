@@ -1,0 +1,5 @@
+public override void OnDie()
+{
+    foreach (BattleUnitModel ally in BattleObjectManager.instance.GetAliveList(base.owner.faction))
+        ally.bufListDetail.AddKeywordBufThisRoundByEtc(KeywordBuf.{{0}}, {{1}}, base.owner);
+}

@@ -1,12 +1,12 @@
 {
-    "%LblAbilityID%":"Ability ID :$1.05,0.95",
-    "%TbxAbilityID_ToolTip%":"Input the unique ID of Card ability",
+    "%LblAbilityID%":"效果 ID :$1.05,0.95",
+    "%TbxAbilityID_ToolTip%":"输入书页效果的唯一 ID",
 
-    "%LblPassiveDes%":"-- Card Ability Description --",
-    "%TbxAbilityDes_ToolTip%":"Input description of the Card ability",
+    "%LblPassiveDes%":"-- 书页效果描述 --",
+    "%TbxAbilityDes_ToolTip%":"输入书页效果描述",
 
-    "%BtnCopyAbility_ToolTip%":"Copy the card ability",
-    "%BtnDelete_ToolTip%":"Delete card ability",
+    "%BtnCopyAbility_ToolTip%":"复制此书页效果",
+    "%BtnDelete_ToolTip%":"删除此书页效果",
 
-    "%BtnMakeDLL_ToolTip%":"Make DLL for this card ability"
+    "%BtnMakeDLL_ToolTip%":"为此书页效果生成 DLL"
 }

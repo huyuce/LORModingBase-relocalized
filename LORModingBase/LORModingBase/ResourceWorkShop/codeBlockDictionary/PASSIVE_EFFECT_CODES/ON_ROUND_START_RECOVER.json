@@ -1,0 +1,28 @@
+{
+    "usings":[],
+    "type":["PASSIVE"],
+    "inputtedParameter": [
+        "1",
+        "1"
+    ],
+    "subBlockWhiteFilter":[],
+    "kr":[
+        "[라운드 시작]체력/흐트러짐 회복",
+        "[라운드 시작]체력과 흐트러짐을 회복합니다",
+        "체력-hp$흐트러짐-break,체력/흐트러짐"
+    ],
+    "en":[
+        "[Round Start]Recover",
+        "[Round Start]Recover HP and break at round start",
+        "HP-hp$Break-break,HP/Break"
+    ],
+    "parameterTypes": [
+        "nonnegative",
+        "nonnegative"
+    ],
+    "cn": [
+        "[回合开始]恢复",
+        "[回合开始]每回合开始时恢复体力和混乱抗性 这是完整时机块，直接连接到对应基础块；同一个时机通常只连接一个，多个效果请用细分时机与动作组合。",
+        "恢复体力,恢复混乱抗性"
+    ]
+}

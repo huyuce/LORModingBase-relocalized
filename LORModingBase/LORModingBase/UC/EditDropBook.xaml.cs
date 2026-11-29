@@ -23,6 +23,7 @@ namespace LORModingBase.UC
     {
         DM.XmlDataNode innerBookNode = null;
         Action initStack = null;
+        bool isInitializing = false;
 
         #region Init controls
         public EditDropBook(DM.XmlDataNode innerBookNode, Action initStack)
@@ -32,10 +33,17 @@ namespace LORModingBase.UC
             this.innerBookNode = innerBookNode;
             this.initStack = initStack;
 
+            isInitializing = true;
             TbxBookID.Text = innerBookNode.GetAttributesSafe("ID");
 
             TbxNameID.Text = innerBookNode.GetInnerTextByPath("TextId");
-            TbxBookName.Text = DM.EditGameData_DropBookInfo.LocalizedDropBookName.rootDataNode.GetInnerTextByAttributeWithPath("text", "id", innerBookNode.GetInnerTextByPath("TextId"));
+            string bookName = MainWindow.mainWindow.IsDropBookLocalizeTextMode()
+                ? DM.EditGameData_DropBookInfo.GetLocalizedDropBookName(innerBookNode.GetInnerTextByPath("TextId"))
+                : "";
+            if (string.IsNullOrEmpty(bookName))
+                bookName = innerBookNode.GetInnerTextByPath("Name");
+            TbxBookName.Text = bookName;
+            isInitializing = false;
 
 
             innerBookNode.ActionIfInnertTextIsNotNullOrEmpty("BookIcon", (string innerText) =>
@@ -169,7 +177,8 @@ namespace LORModingBase.UC
         /// </summary>
         private void ReflectTextChangeInTextBox(object sender, TextChangedEventArgs e)
         {
-            if (innerBookNode == null)
+            if (DM.Config.IsLoadingWorkspace) return;
+            if (innerBookNode == null || isInitializing)
                 return;
 
             TextBox tbx = sender as TextBox;
@@ -190,37 +199,38 @@ namespace LORModingBase.UC
                 case "TbxNameID":
                     string PREV_TEXT_ID = innerBookNode.GetInnerTextByPath("TextId");
                     innerBookNode.SetXmlInfoByPath("TextId", tbx.Text);
-                    #region Make new name ID
-                    List<DM.XmlDataNode> foundLocalizeBookNamesNameID = DM.EditGameData_DropBookInfo.LocalizedDropBookName.rootDataNode.GetXmlDataNodesByPathWithXmlInfo("text",
-                                attributeToCheck: new Dictionary<string, string>() { { "id", innerBookNode.GetInnerTextByPath("TextId") } });
-                    if (foundLocalizeBookNamesNameID.Count <= 0 && !string.IsNullOrEmpty(tbx.Text))
-                        DM.EditGameData_DropBookInfo.LocalizedDropBookName.rootDataNode.subNodes.Add(DM.EditGameData_DropBookInfo.MakeNewDropBookNameBase(tbx.Text, TbxBookName.Text));
-                    #endregion
-                    #region Remove prev name ID
-                    List<DM.XmlDataNode> foundLocalizeBookNameID = DM.EditGameData_DropBookInfo.StaticDropBookInfo.rootDataNode.GetXmlDataNodesByPathWithXmlInfo("BookUse/TextId",
-                    PREV_TEXT_ID);
-                    if (foundLocalizeBookNameID.Count <= 0 && !string.IsNullOrEmpty(tbx.Text))
-                        DM.EditGameData_DropBookInfo.LocalizedDropBookName.rootDataNode.RemoveXmlInfosByPath("text",
-                            attributeToCheck: new Dictionary<string, string>() { { "id", PREV_TEXT_ID } }); 
-                    else if(string.IsNullOrEmpty(tbx.Text))
-                        DM.EditGameData_DropBookInfo.LocalizedDropBookName.rootDataNode.RemoveXmlInfosByPath("text",
-                            attributeToCheck: new Dictionary<string, string>() { { "id", PREV_TEXT_ID } });
-                    #endregion
-                    MainWindow.mainWindow.UpdateDebugInfo();
-                    MainWindow.mainWindow.ChangeDebugLocation(MainWindow.DEBUG_LOCATION.LOCALIZED_DROP_BOOK_NAME);
-                    break;
-                case "TbxBookName":
-                    if(DM.EditGameData_DropBookInfo.LocalizedDropBookName.rootDataNode.CheckIfGivenPathWithXmlInfoExists("text",
-                       attributeToCheck: new Dictionary<string, string>() { { "id", innerBookNode.GetInnerTextByPath("TextId") } }) &&
-                       !string.IsNullOrEmpty(innerBookNode.GetInnerTextByPath("TextId")))
+                    if (MainWindow.mainWindow.IsDropBookLocalizeTextMode())
                     {
-                        DM.EditGameData_DropBookInfo.LocalizedDropBookName.rootDataNode.ActionXmlDataNodesByAttributeWithPath("text",
-                            "id", innerBookNode.GetInnerTextByPath("TextId"), (DM.XmlDataNode nameNode) => {
-                                nameNode.innerText = tbx.Text;
-                            });
+                        #region Make new name ID
+                        if (!DM.EditGameData_DropBookInfo.HasLocalizedDropBookName(tbx.Text) && !string.IsNullOrEmpty(tbx.Text))
+                            DM.EditGameData_DropBookInfo.SetLocalizedDropBookName(tbx.Text, TbxBookName.Text);
+                        #endregion
+                        #region Remove prev name ID
+                        List<DM.XmlDataNode> foundLocalizeBookNameID = DM.EditGameData_DropBookInfo.StaticDropBookInfo.rootDataNode.GetXmlDataNodesByPathWithXmlInfo("BookUse/TextId",
+                        PREV_TEXT_ID);
+                        if (foundLocalizeBookNameID.Count <= 0 && !string.IsNullOrEmpty(tbx.Text))
+                            DM.EditGameData_DropBookInfo.RemoveLocalizedDropBookName(PREV_TEXT_ID);
+                        else if(string.IsNullOrEmpty(tbx.Text))
+                            DM.EditGameData_DropBookInfo.RemoveLocalizedDropBookName(PREV_TEXT_ID);
+                        #endregion
                     }
                     MainWindow.mainWindow.UpdateDebugInfo();
-                    MainWindow.mainWindow.ChangeDebugLocation(MainWindow.DEBUG_LOCATION.LOCALIZED_DROP_BOOK_NAME);
+                    MainWindow.mainWindow.ChangeDebugLocation(MainWindow.mainWindow.IsDropBookLocalizeTextMode()
+                        ? MainWindow.DEBUG_LOCATION.LOCALIZED_DROP_BOOK_NAME
+                        : MainWindow.DEBUG_LOCATION.STATIC_DROP_BOOK_INFO);
+                    break;
+                case "TbxBookName":
+                    if (MainWindow.mainWindow.IsDropBookLocalizeTextMode())
+                    {
+                        DM.EditGameData_DropBookInfo.SetLocalizedDropBookName(innerBookNode.GetInnerTextByPath("TextId"), tbx.Text);
+                        MainWindow.mainWindow.ChangeDebugLocation(MainWindow.DEBUG_LOCATION.LOCALIZED_DROP_BOOK_NAME);
+                    }
+                    else
+                    {
+                        innerBookNode.SetXmlInfoByPathAndEmptyWillRemove("Name", tbx.Text);
+                        MainWindow.mainWindow.ChangeDebugLocation(MainWindow.DEBUG_LOCATION.STATIC_DROP_BOOK_INFO);
+                    }
+                    MainWindow.mainWindow.UpdateDebugInfo();
                     break;
             }
             MainWindow.mainWindow.UpdateDebugInfo();
@@ -241,13 +251,11 @@ namespace LORModingBase.UC
                     MainWindow.mainWindow.ChangeDebugLocation(MainWindow.DEBUG_LOCATION.STATIC_DROP_BOOK_INFO);
                     break;
                 case "BtnDelete":
-                    if (DM.EditGameData_DropBookInfo.LocalizedDropBookName.rootDataNode.CheckIfGivenPathWithXmlInfoExists("text",
-                         attributeToCheck: new Dictionary<string, string>() { { "id", innerBookNode.GetInnerTextByPath("TextId") } }))
+                    if (DM.EditGameData_DropBookInfo.HasLocalizedDropBookName(innerBookNode.GetInnerTextByPath("TextId")))
                     {
                         if (DM.EditGameData_DropBookInfo.StaticDropBookInfo.rootDataNode.GetXmlDataNodesByPathWithXmlInfo("BookUse/TextId",
                             innerBookNode.GetInnerTextByPath("TextId")).Count == 1)
-                            DM.EditGameData_DropBookInfo.LocalizedDropBookName.rootDataNode.RemoveXmlInfosByPath("text",
-                                attributeToCheck: new Dictionary<string, string>() { { "id", innerBookNode.GetInnerTextByPath("TextId") } });
+                            DM.EditGameData_DropBookInfo.RemoveLocalizedDropBookName(innerBookNode.GetInnerTextByPath("TextId"));
                     }
                     if (DM.EditGameData_DropBookInfo.StaticCardDropTableInfo.rootDataNode.CheckIfGivenPathWithXmlInfoExists("DropTable",
                         attributeToCheck: new Dictionary<string, string>() { { "ID", innerBookNode.GetAttributesSafe("ID") } }))

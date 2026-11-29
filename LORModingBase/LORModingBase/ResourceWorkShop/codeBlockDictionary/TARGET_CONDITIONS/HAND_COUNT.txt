@@ -1,0 +1,4 @@
+if ({{effectTarget}}.allyCardDetail.GetHand().Count {{0}} {{1}})
+{
+    {{children}}
+}

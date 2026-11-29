@@ -1,27 +1,27 @@
 {
-    "%CustomSkinWindowName%":"Custom Skin Editor",
-    "%BtnAddSkin_ToolTip%":"Create new skin info",
-    "%BtnOk%":"[Close]",
-    "%BtnOk_ToolTip%":"Close the window",
+    "%CustomSkinWindowName%":"自定义皮肤编辑器",
+    "%BtnAddSkin_ToolTip%":"创建新的皮肤信息",
+    "%BtnOk%":"[关闭]",
+    "%BtnOk_ToolTip%":"关闭窗口",
 
-    "SKIN_INPUT":"Input skin name to use",
+    "SKIN_INPUT":"输入要使用的皮肤名称",
 
-    "%LblSkinName%":"Skin Name :$0.8,0.8$10,3",
-    "%TbxSkinName_ToolTip%":"Edit skin name",
-    "%LblSkinImages%":"-- Skin images --$0.8,0.8$15,0",
-    "%BtnDelete_ToolTip%":"Delete skin info",
+    "%LblSkinName%":"皮肤名称 :$0.8,0.8$10,3",
+    "%TbxSkinName_ToolTip%":"编辑皮肤名称",
+    "%LblSkinImages%":"-- 皮肤图片 --$0.8,0.8$15,0",
+    "%BtnDelete_ToolTip%":"删除皮肤信息",
 
-    "IMAGE_THUMB_NAIL":"Thumbnail",
+    "IMAGE_THUMB_NAIL":"缩略图",
 
-    "IMAGE_AIM":"Aim Posture",
-    "IMAGE_TAKE_DAMAGE":"Take Damage",
-    "IMAGE_FIRE":"Fire Posture",
-    "IMAGE_DEFAULT_POSTURE":"Default Posture",
-    "IMAGE_EVADE_POSTURE":"Evading Posture",
-    "IMAGE_GUARD_POSTURE":"Guard Posture",
-    "IMAGE_MOVE_POSTURE":"Moving Posture",
+    "IMAGE_AIM":"瞄准姿势",
+    "IMAGE_TAKE_DAMAGE":"受击",
+    "IMAGE_FIRE":"开火姿势",
+    "IMAGE_DEFAULT_POSTURE":"默认姿势",
+    "IMAGE_EVADE_POSTURE":"闪避姿势",
+    "IMAGE_GUARD_POSTURE":"防御姿势",
+    "IMAGE_MOVE_POSTURE":"移动姿势",
 
-    "IMAGE_HIT_ATTACK_POSTURE":"Hit Attack Posture",
-    "IMAGE_PENETRATE_ATTACK_POSTURE":"Penetrate Attack Posture",
-    "IMAGE_SLASH_ATTACK_POSTURE":"Slash Attack Posture"
+    "IMAGE_HIT_ATTACK_POSTURE":"打击攻击姿势",
+    "IMAGE_PENETRATE_ATTACK_POSTURE":"突刺攻击姿势",
+    "IMAGE_SLASH_ATTACK_POSTURE":"斩击攻击姿势"
 }

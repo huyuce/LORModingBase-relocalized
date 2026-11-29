@@ -1,0 +1,1 @@
+{{effectTarget}}.personalEgoDetail.AddCard(new LorId({{0}}, {{1}}));

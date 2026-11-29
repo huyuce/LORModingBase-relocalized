@@ -1,0 +1,6 @@
+{
+    "cn":["[示例]不死被动","被动使单位体力不会低于1（Boss常用）。修改BASE_IS_IMMORTAL子块可添加条件判断。"],
+    "en":["[Example]Immortal Passive","HP never drops below 1. Add conditions to make it conditional."],
+    "kr":["[예제]불사 패시브","체력이 1 이하로 떨어지지 않습니다. 조건 추가 가능."],
+    "jp":["[Example]Immortal Passive","HP never drops below 1."]
+}

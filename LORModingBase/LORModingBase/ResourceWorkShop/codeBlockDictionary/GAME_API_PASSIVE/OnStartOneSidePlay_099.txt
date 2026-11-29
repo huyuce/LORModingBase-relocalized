@@ -1,0 +1,5 @@
+public override void OnStartOneSidePlay(global::BattlePlayingCardDataInUnitModel card)
+{
+    base.OnStartOneSidePlay(card);
+    {{children}}
+}

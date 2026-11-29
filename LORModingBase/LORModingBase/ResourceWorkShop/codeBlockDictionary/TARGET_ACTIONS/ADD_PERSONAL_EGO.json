@@ -1,0 +1,23 @@
+{
+    "usings": [],
+    "type": [
+        "ACTION"
+    ],
+    "inputtedParameter": [
+        "your.mod",
+        "1"
+    ],
+    "subBlockWhiteFilter": [],
+    "parameterTypes": [
+        "string",
+        "nonnegative"
+    ],
+    "requiredContext": [
+        "effectTarget"
+    ],
+    "cn": [
+        "给予对象个人 E.G.O 书页",
+        "加入单位个人E.G.O列表，区别于普通手牌和楼层E.G.O。书页还需采用游戏支持的个人E.G.O配置。",
+        "模组包ID,书页数字ID"
+    ]
+}

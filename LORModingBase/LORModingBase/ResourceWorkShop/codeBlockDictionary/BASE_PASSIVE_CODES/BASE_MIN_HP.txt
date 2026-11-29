@@ -1,0 +1,4 @@
+public override int GetMinHp()
+{
+    return {{0}};
+}

@@ -1,0 +1,8 @@
+public override bool isDamageReductionForEvent
+{
+    get
+    {
+        {{children}}
+        return base.isDamageReductionForEvent;
+    }
+}

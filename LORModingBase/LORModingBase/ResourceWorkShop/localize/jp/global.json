@@ -43,6 +43,8 @@
     "%LblSelectedItemLists%":"Selected items",
 
     "ONLY_CARD_TITLE":"Select Only Cards your Key Book can use",
+    "PERSONAL_CARD_TITLE":"Select equipment pages bound to this Key Page",
+    "PERSONAL_EGO_CARD_TITLE":"Select personal EGO pages bound to this Key Page",
     "DROP_BOOK_TITLE":"Select books that drop Key Book",
     "DROP_TABLE_TITLE":"Select books that drop Combat Bookshelf",
 

@@ -1,0 +1,5 @@
+public override void OnBattleEnd_alive()
+{
+    base.OnBattleEnd_alive();
+    {{children}}
+}

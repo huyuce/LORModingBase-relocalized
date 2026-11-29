@@ -18,9 +18,9 @@
         "Add given Personal EGO card id to owner EGO card list",
         "Personal EGO Card ID#PERSONAL_EGO_CARD"
     ],
-    "cn":[
-        "Personal EGO Card Addition Action Block",
-        "Add given Personal EGO card id to owner EGO card list",
-        "Personal EGO Card ID#PERSONAL_EGO_CARD"
+    "cn": [
+        "给自身添加个人 E.G.O 书页",
+        "给自身添加个人 E.G.O 书页。执行一次动作，没有子链接；数量或数值直接填数字。需要直观选择自身、队友或敌人时，优先连接“作用对象”再使用通用目标效果。",
+        "个人 E.G.O 书页ID#PERSONAL_EGO_CARD"
     ]
 }

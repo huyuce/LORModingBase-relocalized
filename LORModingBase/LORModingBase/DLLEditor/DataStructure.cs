@@ -32,6 +32,9 @@ namespace LORModingBase.DLLEditor
         public List<string> parameterList = new List<string>();
         public List<string> inputtedParameterList = new List<string>();
         public List<string> usings = new List<string>();
+        public List<string> parameterTypes = new List<string>();
+        public List<string> requiredContext = new List<string>();
+        public string targetVariable = "";
 
         public CodeBlock Copy()
         {

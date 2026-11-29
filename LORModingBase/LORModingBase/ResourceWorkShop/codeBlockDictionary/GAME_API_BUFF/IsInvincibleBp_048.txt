@@ -1,0 +1,5 @@
+public override bool IsInvincibleBp(global::BattleUnitModel attacker)
+{
+    {{children}}
+    return base.IsInvincibleBp(attacker);
+}

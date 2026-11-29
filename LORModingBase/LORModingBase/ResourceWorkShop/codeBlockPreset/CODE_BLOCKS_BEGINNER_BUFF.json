@@ -1,0 +1,36 @@
+[
+    [
+        "BASE_UNIT_BUFF_CODES/BASE_BATTLE_UNIT_BUF",
+        "ROOT",
+        "",
+        "CodexSupport"
+    ],
+    [
+        "BASE_UNIT_BUFF_CODES/BASE_BATTLE_UNIT_BUF_KEYWORD",
+        "KEYWORD",
+        "ROOT",
+        "CodexSupport"
+    ],
+    [
+        "BASE_UNIT_BUFF_CODES/BASE_BATTLE_UNIT_BUF_POSITIVE_TYPE",
+        "POSITIVE",
+        "ROOT",
+        "Positive"
+    ],
+    [
+        "CUSTOM_BUFF_CODES/BUFF_RECOVER_ON_ROUND",
+        "HEAL",
+        "ROOT",
+        "2"
+    ],
+    [
+        "BASE_UNIT_BUFF_CODES/BASE_ON_ROUND_END",
+        "END",
+        "ROOT"
+    ],
+    [
+        "ACTION_UNIT_BUFF_CODES/ACTION_DESTROY_BUFF",
+        "DESTROY",
+        "END"
+    ]
+]

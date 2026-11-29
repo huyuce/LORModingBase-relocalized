@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:LORModingBase.DLLEditor"
         mc:Ignorable="d"
-        Title="DLL Editor Search Window" Height="600" Width="1500" WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize" Icon="../Resources/icon.png">
+        Title="选择可连接的代码块" Height="780" Width="1250" MinHeight="580" MinWidth="950" WindowStartupLocation="CenterOwner" ResizeMode="CanResize" Icon="../Resources/icon.png">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="30*"/>
@@ -15,12 +15,15 @@
             <Grid.Background>
                 <ImageBrush ImageSource="../Resources/MenuBg.png"/>
             </Grid.Background>
-            <Label x:Name="LblHelpMessage" Content="※ 사용할 내용을 더블클릭 하세요" FontSize="15"  Style="{StaticResource StyLbl}" HorizontalAlignment="Left"/>
+            <DockPanel>
+                <CheckBox x:Name="ChkAdvancedBlocks" DockPanel.Dock="Right" Content="显示全部接口（高级）" Foreground="#FFFFD9A3" VerticalAlignment="Center" Margin="12,0" Checked="ChkAdvancedBlocks_Changed" Unchecked="ChkAdvancedBlocks_Changed"/>
+                <Label x:Name="LblHelpMessage" Content="双击添加代码块 · 绿色条目可连接到当前父块" FontSize="15" Style="{StaticResource StyLbl}" HorizontalAlignment="Left"/>
+            </DockPanel>
         </Grid>
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="15*"/>
-                <ColumnDefinition Width="85*"/>
+                <ColumnDefinition Width="23*"/>
+                <ColumnDefinition Width="77*"/>
             </Grid.ColumnDefinitions>
             <Grid.Background>
                 <ImageBrush ImageSource="../Resources/MainBg.png"/>
@@ -36,8 +39,8 @@
                         <ColumnDefinition Width="65*"/>
                     </Grid.ColumnDefinitions>
                     <Rectangle Grid.ColumnSpan="2" RadiusX="5" RadiusY="5" Fill="#54C3D1C2" Margin="3"/>
-                    <Label x:Name="LblSearch" Grid.Row="0" Content="검색 : " FontSize="15"  Style="{StaticResource StyLbl}" HorizontalAlignment="Right"/>
-                    <TextBox x:Name="TbxSearch" Grid.Column="1" Text="" ToolTip="특정 단어를 이용해서 검색합니다" FontSize="15" Style="{StaticResource StyTbx}" HorizontalAlignment="Stretch" Margin="0,0,12,0" TextChanged="TbxSearch_TextChanged"/>
+                    <Label x:Name="LblSearch" Grid.Row="0" Content="搜索：" FontSize="15"  Style="{StaticResource StyLbl}" HorizontalAlignment="Right"/>
+                    <TextBox x:Name="TbxSearch" Grid.Column="1" Text="" ToolTip="输入效果、时机或对象关键词" FontSize="15" Style="{StaticResource StyTbx}" HorizontalAlignment="Stretch" Margin="0,0,12,0" TextChanged="TbxSearch_TextChanged"/>
                 </Grid>
                 <Grid Grid.Row="1">
                     <Grid.RowDefinitions>
@@ -45,7 +48,7 @@
                         <RowDefinition Height="90*"/>
                     </Grid.RowDefinitions>
                     <Rectangle Grid.RowSpan="2" RadiusX="5" RadiusY="5" Fill="#54C3D1C2" Margin="3"/>
-                    <Label x:Name="LblSearchType" Grid.Row="0" Content="검색 유형" FontSize="15"  Style="{StaticResource StyLbl}"/>
+                    <Label x:Name="LblSearchType" Grid.Row="0" Content="分类筛选" FontSize="15"  Style="{StaticResource StyLbl}"/>
                     <ListBox x:Name="LbxSearchType" Grid.Row="1"  Style="{StaticResource StyListBox}" SelectionChanged="LbxSearchType_SelectionChanged"/>
                 </Grid>
             </Grid>
@@ -57,17 +60,17 @@
                     <RowDefinition Height="90*"/>
                 </Grid.RowDefinitions>
                 <Rectangle Grid.RowSpan="2" RadiusX="5" RadiusY="5" Fill="#54C3D1C2" Margin="3"/>
-                <Label x:Name="LblSourceCodeBlocks" Grid.Row="0" Content="소스코드 블럭들" FontSize="15"  Style="{StaticResource StyLbl}"/>
+                <Label x:Name="LblSourceCodeBlocks" Grid.Row="0" Content="可用代码块" FontSize="15"  Style="{StaticResource StyLbl}"/>
                 <ListBox x:Name="LbxSourceCodeBlocks" Grid.Row="1"  Style="{StaticResource StyListBox}" PreviewMouseDoubleClick="LbxItems_PreviewMouseDoubleClick" SelectionChanged="LbxSourceCodeBlocks_SelectionChanged"/>
 
-                <Label x:Name="LblSourceCodeDescription" Grid.Row="2" Content="선택된 블럭 관련 설명" FontSize="15"  Style="{StaticResource StyLbl}"/>
+                <Label x:Name="LblSourceCodeDescription" Grid.Row="2" Content="使用说明与生成代码" FontSize="15"  Style="{StaticResource StyLbl}"/>
                 <Grid Grid.Row="3">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition/>
                         <ColumnDefinition/>
                     </Grid.ColumnDefinitions>
-                    <TextBox x:Name="TbxSourceCodeDes" Text="" Grid.Column="0" ToolTip="소스코드와 관련된 설명" FontSize="15" Style="{StaticResource StyTbx}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" AcceptsReturn="True" AcceptsTab="True" VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Visible" TextWrapping="Wrap"/>
-                    <TextBox x:Name="TbxSourceCodeDetail" Text="" Grid.Column="1" ToolTip="소스코드 내용" FontSize="15" Style="{StaticResource StyTbx}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" AcceptsReturn="True" AcceptsTab="True" VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Visible"/>
+                    <TextBox x:Name="TbxSourceCodeDes" IsReadOnly="True" Text="" Grid.Column="0" ToolTip="代码块用途、连接顺序及参数说明" FontSize="15" Style="{StaticResource StyTbx}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" AcceptsReturn="True" AcceptsTab="True" VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Visible" TextWrapping="Wrap"/>
+                    <TextBox x:Name="TbxSourceCodeDetail" IsReadOnly="True" Text="" Grid.Column="1" ToolTip="高级参考：此块的 C# 模板" FontSize="15" Style="{StaticResource StyTbx}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" AcceptsReturn="True" AcceptsTab="True" VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Visible"/>
                 </Grid>
             </Grid>
         </Grid>

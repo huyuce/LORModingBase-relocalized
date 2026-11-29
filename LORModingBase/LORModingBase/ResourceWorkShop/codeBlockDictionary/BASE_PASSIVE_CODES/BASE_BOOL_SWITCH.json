@@ -1,0 +1,31 @@
+{
+    "usings": [],
+    "type": [
+        "BASE"
+    ],
+    "inputtedParameter": [
+        "Audit",
+        "0"
+    ],
+    "subBlockWhiteFilter": [],
+    "cn": [
+        "声明逻辑开关",
+        "创建一个可在被动内使用的bool开关变量",
+        "开关名,默认值"
+    ],
+    "en": [
+        "Bool Switch",
+        "Create a boolean switch variable for passive use",
+        "Name,Initial state (0/1)"
+    ],
+    "kr": [
+        "불 스위치",
+        "패시브 내에서 사용할 불 변수 생성",
+        "Name,Initial state (0/1)"
+    ],
+    "jp": [
+        "Bool Switch",
+        "Create boolean switch for passive",
+        "Name,Initial state (0/1)"
+    ]
+}

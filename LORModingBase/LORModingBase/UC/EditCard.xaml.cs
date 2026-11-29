@@ -23,6 +23,7 @@ namespace LORModingBase.UC
     {
         DM.XmlDataNode innerCardNode = null;
         Action initStack = null;
+        bool isInitializing = false;
 
         #region Init controls
         public EditCard(DM.XmlDataNode innerCardNode, Action initStack)
@@ -52,8 +53,10 @@ namespace LORModingBase.UC
                     break;
             }
 
-            TbxCardName.Text = innerCardNode.GetInnerTextByPath("Name");
+            isInitializing = true;
+            TbxCardName.Text = GetCardNameForCurrentTextMode();
             TbxCardUniqueID.Text = innerCardNode.GetAttributesSafe("ID");
+            isInitializing = false;
 
             innerCardNode.ActionIfInnertTextIsNotNullOrEmpty("Artwork", (string innerText) =>
             {
@@ -91,7 +94,7 @@ namespace LORModingBase.UC
                 BtnUnqueType.Tag = OPTION_NODE.innerText;
                 if (OPTION_LOOP_LIST.Contains(OPTION_NODE.innerText))
                 {
-                    BtnUnqueType.Background = Tools.ColorTools.GetImageBrushFromPath(this, $"../Resources/Type{OPTION_NODE.innerText}.png");
+                    BtnUnqueType.Background = Tools.ColorTools.GetImageBrushFromPath(this, $"../Resources/Type{GetOptionIconName(OPTION_NODE.innerText)}.png");
                     BtnUnqueType.ToolTip = $"{DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.CARD_INFO, $"%BtnUnqueType_ToolTip%")} ({DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.CARD_INFO, $"Current")} : {DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.CARD_INFO, $"Type_{BtnUnqueType.Tag}")})";
                 }
                 else
@@ -171,7 +174,33 @@ namespace LORModingBase.UC
         /// <summary>
         /// Option info name
         /// </summary>
-        private List<string> OPTION_LOOP_LIST = new List<string>() { "", "OnlyPage", "Basic", "EGO", "EgoPersonal" };
+        private List<string> OPTION_LOOP_LIST = new List<string>() { "", "OnlyPage", "Basic", "EGO", "Personal", "EgoPersonal" };
+
+        private string GetOptionIconName(string optionName)
+        {
+            if (string.IsNullOrEmpty(optionName))
+                return "NoOption";
+            if (optionName == "Personal")
+                return "EgoPersonal";
+            return optionName;
+        }
+
+        private string GetCardNameForCurrentTextMode()
+        {
+            string dataName = innerCardNode.GetInnerTextByPath("Name");
+            if (!MainWindow.mainWindow.IsCardLocalizeTextMode()
+                || DM.EditGameData_CardInfos.LocalizedBattleCards == null
+                || DM.EditGameData_CardInfos.LocalizedBattleCards.rootDataNode == null)
+                return dataName;
+
+            List<DM.XmlDataNode> foundXmlDataNode = DM.EditGameData_CardInfos.LocalizedBattleCards.rootDataNode.GetXmlDataNodesByPathWithXmlInfo("cardDescList/BattleCardDesc",
+                attributeToCheck: new Dictionary<string, string>() { { "ID", innerCardNode.GetAttributesSafe("ID") } });
+            if (foundXmlDataNode.Count <= 0)
+                return dataName;
+
+            string localizedName = foundXmlDataNode[0].GetInnerTextByPath("LocalizedName");
+            return string.IsNullOrEmpty(localizedName) ? dataName : localizedName;
+        }
 
         /// <summary>
         /// Type loop button events
@@ -235,9 +264,10 @@ namespace LORModingBase.UC
             }
             else if (loopButton.Name == "BtnUnqueType")
             {
-                string UNIQUE_NAME = (string.IsNullOrEmpty(loopButton.Tag.ToString()) ? "NoOption" : loopButton.Tag.ToString());
+                string UNIQUE_DESC_NAME = string.IsNullOrEmpty(loopButton.Tag.ToString()) ? "NoOption" : loopButton.Tag.ToString();
+                string UNIQUE_NAME = GetOptionIconName(loopButton.Tag.ToString());
                 loopButton.Background = Tools.ColorTools.GetImageBrushFromPath(this, $"../Resources/Type{UNIQUE_NAME}.png");
-                loopButton.ToolTip = $"{DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.CARD_INFO, $"%BtnUnqueType_ToolTip%")} ({DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.CARD_INFO, $"Current")} : {DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.CARD_INFO, $"Type_{UNIQUE_NAME}")})";
+                loopButton.ToolTip = $"{DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.CARD_INFO, $"%BtnUnqueType_ToolTip%")} ({DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.CARD_INFO, $"Current")} : {DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.CARD_INFO, $"Type_{UNIQUE_DESC_NAME}")})";
                 innerCardNode.SetXmlInfoByPathAndEmptyWillRemove("Option", loopButton.Tag.ToString());
                 MainWindow.mainWindow.ChangeDebugLocation(MainWindow.DEBUG_LOCATION.STATIC_CARD);
             }
@@ -560,7 +590,8 @@ namespace LORModingBase.UC
         /// </summary>
         private void ReflectTextChangeInTextBox(object sender, TextChangedEventArgs e)
         {
-            if (innerCardNode == null)
+            if (DM.Config.IsLoadingWorkspace) return;
+            if (innerCardNode == null || isInitializing)
                 return;
 
             TextBox tbx = sender as TextBox;
@@ -574,44 +605,50 @@ namespace LORModingBase.UC
                     MainWindow.mainWindow.ChangeDebugLocation(MainWindow.DEBUG_LOCATION.STATIC_CARD);
                     break;
                 case "TbxCardName":
-                    innerCardNode.SetXmlInfoByPath("Name", tbx.Text);
-
-                    if (DM.EditGameData_CardInfos.LocalizedBattleCards.rootDataNode.CheckIfGivenPathWithXmlInfoExists("cardDescList/BattleCardDesc",
-                        attributeToCheck: new Dictionary<string, string>() { { "ID", innerCardNode.GetAttributesSafe("ID") } }))
+                    if (MainWindow.mainWindow.IsCardLocalizeTextMode())
                     {
-                        List<DM.XmlDataNode> foundXmlDataNode = DM.EditGameData_CardInfos.LocalizedBattleCards.rootDataNode.GetXmlDataNodesByPathWithXmlInfo("cardDescList/BattleCardDesc",
-                            attributeToCheck: new Dictionary<string, string>() { { "ID", innerCardNode.GetAttributesSafe("ID") } });
-
-                        if (foundXmlDataNode.Count > 0)
+                        if (DM.EditGameData_CardInfos.LocalizedBattleCards.rootDataNode.CheckIfGivenPathWithXmlInfoExists("cardDescList/BattleCardDesc",
+                            attributeToCheck: new Dictionary<string, string>() { { "ID", innerCardNode.GetAttributesSafe("ID") } }))
                         {
-                            foundXmlDataNode[0].SetXmlInfoByPath("LocalizedName", tbx.Text);
-                        }
-                    }
-                    else
-                    {
-                        List<DM.XmlDataNode> foundXmlDataNode = DM.EditGameData_CardInfos.LocalizedBattleCards.rootDataNode.GetXmlDataNodesByPath("cardDescList");
+                            List<DM.XmlDataNode> foundXmlDataNode = DM.EditGameData_CardInfos.LocalizedBattleCards.rootDataNode.GetXmlDataNodesByPathWithXmlInfo("cardDescList/BattleCardDesc",
+                                attributeToCheck: new Dictionary<string, string>() { { "ID", innerCardNode.GetAttributesSafe("ID") } });
 
-                        if (foundXmlDataNode.Count > 0)
-                        {
-                            foundXmlDataNode[0].subNodes.Add(DM.EditGameData_CardInfos.MakeNewLocalizedBattleCardsBase(
-                               innerCardNode.GetAttributesSafe("ID"),
-                               innerCardNode.GetInnerTextByPath("Name")));
+                            if (foundXmlDataNode.Count > 0)
+                            {
+                                foundXmlDataNode[0].SetXmlInfoByPath("LocalizedName", tbx.Text);
+                            }
                         }
                         else
                         {
-                            DM.EditGameData_CardInfos.LocalizedBattleCards.rootDataNode.MakeEmptyNodeGivenPathIfNotExist("cardDescList")
-                                .subNodes.Add(DM.EditGameData_CardInfos.MakeNewLocalizedBattleCardsBase(
-                               innerCardNode.GetAttributesSafe("ID"),
-                               innerCardNode.GetInnerTextByPath("Name")));
+                            List<DM.XmlDataNode> foundXmlDataNode = DM.EditGameData_CardInfos.LocalizedBattleCards.rootDataNode.GetXmlDataNodesByPath("cardDescList");
+
+                            if (foundXmlDataNode.Count > 0)
+                            {
+                                foundXmlDataNode[0].subNodes.Add(DM.EditGameData_CardInfos.MakeNewLocalizedBattleCardsBase(
+                                   innerCardNode.GetAttributesSafe("ID"),
+                                   tbx.Text));
+                            }
+                            else
+                            {
+                                DM.EditGameData_CardInfos.LocalizedBattleCards.rootDataNode.MakeEmptyNodeGivenPathIfNotExist("cardDescList")
+                                    .subNodes.Add(DM.EditGameData_CardInfos.MakeNewLocalizedBattleCardsBase(
+                                   innerCardNode.GetAttributesSafe("ID"),
+                                   tbx.Text));
+                            }
+                            MainWindow.mainWindow.UpdateDebugInfo();
                         }
-                        MainWindow.mainWindow.UpdateDebugInfo();
                     }
-                    MainWindow.mainWindow.ChangeDebugLocation(MainWindow.DEBUG_LOCATION.LOCALIZED_BATTLE_CARDS);
+                    else
+                        innerCardNode.SetXmlInfoByPath("Name", tbx.Text);
+                    MainWindow.mainWindow.ChangeDebugLocation(MainWindow.mainWindow.IsCardLocalizeTextMode()
+                        ? MainWindow.DEBUG_LOCATION.LOCALIZED_BATTLE_CARDS
+                        : MainWindow.DEBUG_LOCATION.STATIC_CARD);
                     break;
                 case "TbxCardUniqueID":
                     string PREV_CARD_ID = innerCardNode.GetAttributesSafe("ID");
                     #region Card info locailizing refrect
-                    if (DM.EditGameData_CardInfos.LocalizedBattleCards.rootDataNode.CheckIfGivenPathWithXmlInfoExists("cardDescList/BattleCardDesc",
+                    if (MainWindow.mainWindow.IsCardLocalizeTextMode()
+                        && DM.EditGameData_CardInfos.LocalizedBattleCards.rootDataNode.CheckIfGivenPathWithXmlInfoExists("cardDescList/BattleCardDesc",
                         attributeToCheck: new Dictionary<string, string>() { { "ID", PREV_CARD_ID } }))
                     {
                         List<DM.XmlDataNode> foundXmlDataNode = DM.EditGameData_CardInfos.LocalizedBattleCards.rootDataNode.GetXmlDataNodesByPathWithXmlInfo("cardDescList/BattleCardDesc",

@@ -1,0 +1,24 @@
+{
+    "usings": [],
+    "type": [
+        "BASE"
+    ],
+    "inputtedParameter": [],
+    "subBlockWhiteFilter": [
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],
+    "parameterTypes": [],
+    "requiredContext": [],
+    "cn": [
+        "因能力弃牌时",
+        "提供本次被能力弃掉的书页列表。",
+        ""
+    ]
+}

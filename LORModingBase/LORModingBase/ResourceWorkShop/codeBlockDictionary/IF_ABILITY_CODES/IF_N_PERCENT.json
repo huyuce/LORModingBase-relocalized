@@ -2,7 +2,17 @@
     "usings":[],
     "type":["IF"],
     "inputtedParameter":["50"],
-    "subBlockWhiteFilter":["&GROUP_GLOBAL_ABILITY"],
+    "subBlockWhiteFilter": [
+        "&GROUP_GLOBAL_ABILITY",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],
     "kr":[
         "n% 확률로 조건 블록",
         "n% 확률로 액션을 발생시키기 위한 조건블록 입니다",
@@ -18,9 +28,9 @@
         "Invoke in n%",
         "n%"
     ],
-    "cn":[
-        "Invoke in n%",
-        "Invoke in n%",
-        "n%"
+    "cn": [
+        "按百分比概率执行",
+        "按百分比概率执行时才执行子链接。同级条件分别判断；需要同时满足多个条件时，将条件逐层连接。 百分比阈值按0～100填写。",
+        "概率（%）"
     ]
 }

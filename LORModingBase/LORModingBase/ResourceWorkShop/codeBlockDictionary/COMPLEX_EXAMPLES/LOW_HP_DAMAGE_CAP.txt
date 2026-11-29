@@ -1,0 +1,21 @@
+public class PassiveAbility_{{0}} : PassiveAbilityBase
+{
+    private bool _checkingDamageFactor;
+
+    public override float DmgFactor(int dmg, DamageType type = DamageType.ETC, KeywordBuf keyword = KeywordBuf.None)
+    {
+        if (_checkingDamageFactor || dmg <= 0 || owner.hp > owner.MaxHp * {{1}} / 100f)
+            return 1f;
+        try
+        {
+            _checkingDamageFactor = true;
+            float otherFactors = owner.DmgFactor(dmg, type, keyword);
+            float limitBeforeReduction = Math.Max(0, {{2}} + owner.GetDamageReductionAll());
+            return otherFactors <= 0 ? 1f : Math.Min(1f, limitBeforeReduction / (dmg * otherFactors));
+        }
+        finally
+        {
+            _checkingDamageFactor = false;
+        }
+    }
+}

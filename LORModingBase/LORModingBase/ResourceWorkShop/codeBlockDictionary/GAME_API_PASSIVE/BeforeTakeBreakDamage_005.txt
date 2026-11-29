@@ -1,0 +1,5 @@
+public override bool BeforeTakeBreakDamage(global::BattleUnitModel attacker, int dmg)
+{
+    {{children}}
+    return base.BeforeTakeBreakDamage(attacker, dmg);
+}

@@ -29,9 +29,9 @@ namespace LORModingBase.DLLEditor
                 if (codeBlockPresetFile.Contains("DESCRIPTION_"))
                 {
                     Dictionary<string, List<string>> loadedCodeBlockDes = Tools.JsonFile.LoadJsonFile<Dictionary<string, List<string>>>(codeBlockPresetFile);
-                    if (loadedCodeBlockDes.ContainsKey(DM.Config.config.localizeOption))
+                    List<string> localizedCodeBlockDes = DM.LocalizeCore.GetLocalizedList(loadedCodeBlockDes, 2);
+                    if (localizedCodeBlockDes != null)
                     {
-                        List<string> localizedCodeBlockDes = loadedCodeBlockDes[DM.Config.config.localizeOption];
                         CodeBlockPresets newCodeBlockPreset = new CodeBlockPresets();
                         newCodeBlockPreset.title = localizedCodeBlockDes[0];
                         newCodeBlockPreset.description = localizedCodeBlockDes[1];
@@ -50,6 +50,8 @@ namespace LORModingBase.DLLEditor
                                 string CODE_BLOCK_PERENT_NAME = loadedCodeBlockPresetSyntaxStrList[2];
 
                                 CodeBlock newCodeBlock = CodeBlockDataManagement.GetBaseBlockFromTargetPathOrTitle(CODE_BLOCK_PATH_TO_USE).Copy();
+                                for (int index = 3; index < loadedCodeBlockPresetSyntaxStrList.Count; index++)
+                                    newCodeBlock.inputtedParameterList[index - 3] = loadedCodeBlockPresetSyntaxStrList[index];
                                 codeBlockDics[CODE_BLOCK_UNIQUE_NAME] = newCodeBlock;
                                 if (string.IsNullOrEmpty(CODE_BLOCK_PERENT_NAME))
                                     newCodeBlockLists.Add(newCodeBlock);

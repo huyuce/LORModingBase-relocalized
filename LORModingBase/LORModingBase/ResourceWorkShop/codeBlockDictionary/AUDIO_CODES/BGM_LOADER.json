@@ -1,0 +1,21 @@
+{
+    "usings":["System.Collections.Generic","System.IO","Sound","UnityEngine"],
+    "type":["AUDIO"],
+    "inputtedParameter":["modId"],
+    "subBlockWhiteFilter":[],
+    "kr":[
+        "BGM 로더",
+        "모드 폴더의 BGM 파일을 로드하고 재생합니다",
+        "모드 ID-modId,모드 ID"
+    ],
+    "en":[
+        "BGM Loader",
+        "Load and play BGM files from mod folder",
+        "Mod ID-modId,Mod ID"
+    ],
+    "cn": [
+        "BGM加载器",
+        "从Mod文件夹加载BGM音频文件并支持播放",
+        "Mod ID,Mod ID"
+    ]
+}

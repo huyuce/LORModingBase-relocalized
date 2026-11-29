@@ -1,0 +1,5 @@
+public override void OnFriendTakeDamageByAttack(global::BattleDiceBehavior behavior, int dmg)
+{
+    base.OnFriendTakeDamageByAttack(behavior, dmg);
+    {{children}}
+}

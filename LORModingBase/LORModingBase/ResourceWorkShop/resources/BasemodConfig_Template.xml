@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BasemodConfig>
+  <DefaultLocale>en</DefaultLocale>
+  <IgnoreLocalize>false</IgnoreLocalize>
+  <IgnoreStory>false</IgnoreStory>
+  <IgnoreStaticFiles>false</IgnoreStaticFiles>
+</BasemodConfig>

@@ -1,0 +1,5 @@
+public override int GetMinHp()
+{
+    {{children}}
+    return base.GetMinHp();
+}

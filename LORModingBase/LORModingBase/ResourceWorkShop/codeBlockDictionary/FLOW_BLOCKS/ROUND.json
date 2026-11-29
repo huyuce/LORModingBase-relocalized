@@ -1,0 +1,30 @@
+{
+    "usings": [],
+    "type": [
+        "IF"
+    ],
+    "inputtedParameter": [
+        ">=",
+        "3"
+    ],
+    "subBlockWhiteFilter": [
+        "TARGET_BLOCKS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS"
+    ],
+    "parameterTypes": [
+        "",
+        "nonnegative"
+    ],
+    "requiredContext": [],
+    "cn": [
+        "当前幕数满足条件",
+        "比较游戏StageController.RoundTurn。建议接在回合开始或回合结束时机下。",
+        "比较$&ENUM_COMPARE,幕数"
+    ]
+}

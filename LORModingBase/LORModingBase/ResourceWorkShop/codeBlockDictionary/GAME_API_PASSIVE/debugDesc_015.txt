@@ -1,0 +1,8 @@
+public override string debugDesc
+{
+    get
+    {
+        {{children}}
+        return base.debugDesc;
+    }
+}

@@ -1,0 +1,5 @@
+public override void OnLoseHp(int dmg)
+{
+    base.OnLoseHp(dmg);
+    {{children}}
+}

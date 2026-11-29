@@ -1,22 +1,7 @@
 {
-    "kr":[
-        "새로운 스토리 라인을 생성하는 DLL",
-        "새로운 스토리 라인을 생성하는 DLL입니다",
-        "네임 스페이스명@NAME_SPACE,하모니 ID@MAMONY_ID,모드 이름@MODE_NAME,스토리 타입명@STORY_TYPE_NAME,스토리 아이콘 이름(확장자 포함)@IMAGE_FILE_NAME,위치 X좌표,위치 Y좌표"
-    ],
-    "en":[
-        "This DLL will apply an image to buff",
-        "This DLL will apply an image to buff",
-        "NameSpace name@NAME_SPACE,Hamony ID@MAMONY_ID,Mode name@MODE_NAME,Story type name@STORY_TYPE_NAME,Story Icon File name(Include ext)@IMAGE_FILE_NAME,X Pos,Y Pos"
-    ],
-    "jp":[
-        "Give a bonus ability to dice",
-        "Give a bonus ability to dice",
-        "NameSpace name@NAME_SPACE,Hamony ID@MAMONY_ID,Mode name@MODE_NAME,Story type name@STORY_TYPE_NAME,Story Icon File name(Include ext)@IMAGE_FILE_NAME,X Pos,Y Pos"
-    ],
     "cn":[
-        "Give a bonus ability to dice",
-        "Give a bonus ability to dice",
-        "NameSpace name@NAME_SPACE,Hamony ID@MAMONY_ID,Mode name@MODE_NAME,Story type name@STORY_TYPE_NAME,Story Icon File name(Include ext)@IMAGE_FILE_NAME,X Pos,Y Pos"
+        "自定义故事线入口图标",
+        "在游戏大地图创建故事线入口。同一模组、同一故事类型的1至3个接待按ID升序展开。点击地图坐标可预览原版节点并导入图标；节点沿用原版邀请书籍流程。",
+        "命名空间@NAME_SPACE,Harmony ID@MAMONY_ID,模组包ID@PACKAGE_ID,故事类型名@STORY_TYPE_NAME,图标图片路径@IMAGE_FILE_RELATIVE_PATH,地图坐标@MAP_POSITION"
     ]
 }

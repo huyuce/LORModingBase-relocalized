@@ -1,0 +1,8 @@
+public override global::KeywordBuf bufType
+{
+    get
+    {
+        {{children}}
+        return base.bufType;
+    }
+}

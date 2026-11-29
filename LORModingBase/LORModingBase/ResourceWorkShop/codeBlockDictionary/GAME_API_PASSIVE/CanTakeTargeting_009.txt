@@ -1,0 +1,5 @@
+public override bool CanTakeTargeting()
+{
+    {{children}}
+    return base.CanTakeTargeting();
+}

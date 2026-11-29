@@ -1,0 +1,15 @@
+{"usings":[],"type":["BASE"],"inputtedParameter":[],"subBlockWhiteFilter": [
+        "&GROUP_GLOBAL_PASSIVE",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],"cn": [
+        "其他单位死亡时",
+        "其他单位死亡时。把对象、条件或动作连接到此块下；同级时机互不嵌套。",
+        ""
+    ],"en":["OnDieOtherUnit Base Block","Trigger when another unit dies",""],"kr":["다른 유닛 사망시 트리거","다른 유닛이 사망할 때 발동",""],"jp":["OnDieOtherUnit Base Block","Trigger when another unit dies",""]}

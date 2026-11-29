@@ -1,0 +1,26 @@
+{
+    "usings":[],
+    "type":["CARD_SELF"],
+    "inputtedParameter": [
+        "1"
+    ],
+    "subBlockWhiteFilter":[],
+    "kr":[
+        "[사용시]카드 드로우",
+        "[사용시]카드를 뽑습니다",
+        "드로우 수-count,드로우 수"
+    ],
+    "en":[
+        "[On Use]Draw Card",
+        "[On Use]Draw cards",
+        "Count-count,Count"
+    ],
+    "parameterTypes": [
+        "nonnegative"
+    ],
+    "cn": [
+        "[使用时]抽卡",
+        "[使用时]抽取指定数量的书页 这是完整时机块，直接连接到对应基础块；同一个时机通常只连接一个，多个效果请用细分时机与动作组合。",
+        "抽牌数量"
+    ]
+}

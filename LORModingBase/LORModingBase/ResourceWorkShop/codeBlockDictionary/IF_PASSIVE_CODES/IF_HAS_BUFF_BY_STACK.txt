@@ -1,0 +1,5 @@
+BattleUnitBuf targetBuf = base.owner.bufListDetail.GetActivatedBuf(KeywordBuf.{{0}});
+if (targetBuf != null && targetBuf.stack {{2}} {{1}})
+{
+    {{3}}
+}

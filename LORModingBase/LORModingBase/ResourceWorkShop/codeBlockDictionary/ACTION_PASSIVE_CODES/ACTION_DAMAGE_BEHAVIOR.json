@@ -18,9 +18,9 @@
         "Damage HP/break life of target",
         "HP/Break$HP-TakeDamage$Break-TakeBreakDamage,Degree"
     ],
-    "cn":[
-        "Damage HP/break life of target",
-        "Damage HP/break life of target",
-        "HP/Break$HP-TakeDamage$Break-TakeBreakDamage,Degree"
+    "cn": [
+        "对本次骰子指向单位造成额外伤害",
+        "对本次骰子指向单位造成额外伤害。执行一次动作，没有子链接；数量或数值直接填数字。需要直观选择自身、队友或敌人时，优先连接“作用对象”再使用通用目标效果。",
+        "体力/混乱$体力伤害-TakeDamage$混乱伤害-TakeBreakDamage,数值"
     ]
 }

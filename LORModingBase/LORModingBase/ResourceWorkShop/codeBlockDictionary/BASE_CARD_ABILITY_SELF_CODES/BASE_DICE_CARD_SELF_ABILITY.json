@@ -1,37 +1,55 @@
 {
-    "usings":[],
-    "type":["BASE"],
-    "inputtedParameter":["0"],
-    "subBlockWhiteFilter":[    
+    "usings": [],
+    "type": [
+        "BASE"
+    ],
+    "inputtedParameter": [
+        "0"
+    ],
+    "subBlockWhiteFilter": [
+        "BASE_CARD_ABILITY_SELF_CODES/BASE_BEFORE_GIVE_DAMAGE",
+        "BASE_CARD_ABILITY_SELF_CODES/BASE_BEFORE_ROLL_DICE",
+        "BASE_CARD_ABILITY_SELF_CODES/BASE_IS_VALID_TARGET",
+        "BASE_CARD_ABILITY_SELF_CODES/BASE_ON_ADD_TO_HAND",
         "BASE_CARD_ABILITY_SELF_CODES/BASE_ON_AFTER_GIVE_DAMAGE",
+        "BASE_CARD_ABILITY_SELF_CODES/BASE_ON_APPLY_CARD",
+        "BASE_CARD_ABILITY_SELF_CODES/BASE_ON_DISCARD",
+        "BASE_CARD_ABILITY_SELF_CODES/BASE_ON_END_BATTLE",
         "BASE_CARD_ABILITY_SELF_CODES/BASE_ON_RELEASE_CARD",
+        "BASE_CARD_ABILITY_SELF_CODES/BASE_ON_ROLL_DICE",
+        "BASE_CARD_ABILITY_SELF_CODES/BASE_ON_ROUND_END_IN_HAND",
+        "BASE_CARD_ABILITY_SELF_CODES/BASE_ON_ROUND_START_IN_HAND",
         "BASE_CARD_ABILITY_SELF_CODES/BASE_ON_START_BATTLE",
+        "BASE_CARD_ABILITY_SELF_CODES/BASE_ON_START_PARRYING",
         "BASE_CARD_ABILITY_SELF_CODES/BASE_ON_SUCCEED_AREA_ATTACK",
         "BASE_CARD_ABILITY_SELF_CODES/BASE_ON_SUCCEED_ATTACK",
-        "BASE_CARD_ABILITY_SELF_CODES/BASE_ON_USE_CARD",
-        "BASE_CARD_ABILITY_SELF_CODES/BASE_BEFORE_ROLL_DICE",
-        "BASE_CARD_ABILITY_SELF_CODES/BASE_ON_START_PARRYING",
         "BASE_CARD_ABILITY_SELF_CODES/BASE_ON_SUCCEED_DEFENSE",
-        "BASE_CARD_ABILITY_SELF_CODES/BASE_ON_END_BATTLE"
+        "BASE_CARD_ABILITY_SELF_CODES/BASE_ON_USE_CARD",
+        "BASE_CARD_ABILITY_SELF_CODES/BASE_ON_USE_INSTANCE",
+        "BASE_CARD_ABILITY_SELF_CODES/BASE_ON_USE_OTHER_IN_HAND",
+        "BASE_CARD_ABILITY_SELF_CODES/BASE_ON_WIN_IN_HAND",
+        "CARD_SELF_CODES",
+        "STATE_BLOCKS/DECLARE_COUNTER",
+        "GAME_API_CARD"
     ],
-    "kr":[
+    "kr": [
         "전투 책장 효과 기반 블록2",
         "전투 책장에 효과를 추가하기위한 기반 블록입니다",
         "효과 ID#CUSTOM_ABILITY"
     ],
-    "en":[
+    "en": [
         "Combat Bookshelf Ability Base Block2",
         "Base block for adding Combat Bookshelf Ability",
         "Ability ID#CUSTOM_ABILITY"
     ],
-    "jp":[
+    "jp": [
         "Combat Bookshelf Ability Base Block2",
         "Base block for adding Combat Bookshelf Ability",
         "Ability ID#CUSTOM_ABILITY"
     ],
-    "cn":[
-        "Combat Bookshelf Ability Base Block2",
-        "Base block for adding Combat Bookshelf Ability",
-        "Ability ID#CUSTOM_ABILITY"
+    "cn": [
+        "整张战斗书页效果基础块",
+        "为整张战斗书页创建脚本。填写脚本后缀，并在战斗书页自身Script中使用同名后缀；它区别于单颗骰子的脚本。",
+        "脚本名 / 后缀#CUSTOM_ABILITY"
     ]
 }

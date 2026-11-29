@@ -1,0 +1,34 @@
+{
+  "cn": {
+    "stage": "Codex接待测试",
+    "guest": "测试来宾",
+    "guestCore": "测试来宾之页",
+    "guestStory": "携带三种模块化探针被动的弱小测试目标。",
+    "core": "探针记录员之页",
+    "coreStory": "击败测试来宾后，焚烧其书籍获得的核心书页。",
+    "dropBook": "测试来宾之书",
+    "cards": ["探针轻击", "探针刺击", "探针防御"],
+    "cardDescription": "用于检查接待与战斗书页的本地化。",
+    "passives": [
+      {"name": "供能探针", "description": "每幕开始时恢复1点光芒并抽取1张书页。"},
+      {"name": "训练探针", "description": "所有骰子威力+1。"},
+      {"name": "修复探针", "description": "攻击命中时恢复1点体力。"}
+    ]
+  },
+  "en": {
+    "stage": "Codex Reception Test",
+    "guest": "Probe Guest",
+    "guestCore": "Probe Guest Page",
+    "guestStory": "A weak test guest carrying three modular probe passives.",
+    "core": "Probe Recorder Page",
+    "coreStory": "A key page obtained by burning the defeated test guest's book.",
+    "dropBook": "Book of the Probe Guest",
+    "cards": ["Probe Tap", "Probe Pierce", "Probe Guard"],
+    "cardDescription": "A page used to check reception and combat-page localization.",
+    "passives": [
+      {"name": "Battery Probe", "description": "At the start of each Scene, restore 1 Light and draw 1 page."},
+      {"name": "Training Probe", "description": "All dice gain +1 Power."},
+      {"name": "Repair Probe", "description": "On a successful hit, recover 1 HP."}
+    ]
+  }
+}

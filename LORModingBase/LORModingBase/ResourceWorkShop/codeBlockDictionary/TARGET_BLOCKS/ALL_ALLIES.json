@@ -1,0 +1,27 @@
+{
+    "usings": [],
+    "type": [
+        "WHILE"
+    ],
+    "inputtedParameter": [],
+    "subBlockWhiteFilter": [
+        "TARGET_BLOCKS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS"
+    ],
+    "parameterTypes": [],
+    "requiredContext": [],
+    "targetVariable": [
+        "<<0>>"
+    ],
+    "cn": [
+        "作用对象：全体存活友方（含自身）",
+        "依次对己方每个存活单位执行子链接。不会把同一份效果重复叠给一个单位。",
+        ""
+    ]
+}

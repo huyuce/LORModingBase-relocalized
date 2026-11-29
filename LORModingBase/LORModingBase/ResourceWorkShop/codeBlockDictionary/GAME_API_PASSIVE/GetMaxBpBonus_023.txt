@@ -1,0 +1,5 @@
+public override int GetMaxBpBonus()
+{
+    {{children}}
+    return base.GetMaxBpBonus();
+}

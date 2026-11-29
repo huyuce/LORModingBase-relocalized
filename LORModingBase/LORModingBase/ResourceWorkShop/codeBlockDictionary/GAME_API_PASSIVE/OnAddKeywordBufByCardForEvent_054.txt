@@ -1,0 +1,5 @@
+public override void OnAddKeywordBufByCardForEvent(global::KeywordBuf keywordBuf, int stack, global::BufReadyType readyType)
+{
+    base.OnAddKeywordBufByCardForEvent(keywordBuf, stack, readyType);
+    {{children}}
+}

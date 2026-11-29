@@ -1,0 +1,7 @@
+{
+    BattleUnitModel <<0>> = unit;
+    if (<<0>> != null && !<<0>>.IsDead())
+    {
+        {{children}}
+    }
+}

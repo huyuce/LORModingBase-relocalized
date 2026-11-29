@@ -1,0 +1,4 @@
+public override void OnBattleEnd_alive()
+{
+    {{children}}
+}

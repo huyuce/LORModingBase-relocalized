@@ -60,6 +60,8 @@
     "NotInputted":"미입력",
 
     "%BookUniqueCards_ToolTip%":"이 핵심책장이 사용할 수 있는 고유 책장을 입력합니다",
+    "%BookPersonalCards_ToolTip%":"이 핵심책장과 연결할 장착 책장을 선택합니다(OnlyCard 저장, 전투 추가는 DLL/패시브 필요)",
+    "%BookPersonalEgoCards_ToolTip%":"이 핵심책장과 연결할 개인용 EGO 책장을 선택합니다(OnlyCard 저장, 전투 추가는 DLL/패시브 필요)",
     "%BtnDropBooks_ToolTip%":"이 핵심책장이 어느 책에서 드랍되는지 입력합니다",
 
     "StartPlayPoint":"시작시 빛의 수",

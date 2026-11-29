@@ -1,0 +1,26 @@
+{
+    "usings": [],
+    "type": [
+        "DICE_ABILITY"
+    ],
+    "inputtedParameter": [
+        "MAX"
+    ],
+    "subBlockWhiteFilter": [
+        "DICE_ABILITY_CODES",
+        "COMPLEX_EXAMPLES",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],
+    "cn": [
+        "[骰子]强制结果",
+        "强制骰子掷出最大值或最小值",
+        "强制类型"
+    ]
+}

@@ -1,0 +1,5 @@
+public override int MaxPlayPointAdder()
+{
+    {{children}}
+    return base.MaxPlayPointAdder();
+}

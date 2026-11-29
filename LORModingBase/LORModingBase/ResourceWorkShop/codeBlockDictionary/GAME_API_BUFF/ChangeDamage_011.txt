@@ -1,0 +1,5 @@
+public override double ChangeDamage(global::BattleUnitModel attacker, double dmg)
+{
+    {{children}}
+    return base.ChangeDamage(attacker, dmg);
+}

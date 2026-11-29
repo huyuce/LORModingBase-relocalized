@@ -1,0 +1,6 @@
+{
+    "cn": [
+        "入门7：按层数恢复的自定义状态",
+        "创建BattleUnitBuf_CodexSupport：每幕按层数×2恢复体力，幕末移除。还需在EffectTexts中添加关键词CodexSupport及图标，再用“添加或叠加对象的自定义状态”动作赋予它；仅创建类不会自动添加状态。"
+    ]
+}

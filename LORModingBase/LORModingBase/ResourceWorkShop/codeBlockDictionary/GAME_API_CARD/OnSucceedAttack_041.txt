@@ -1,0 +1,5 @@
+public override void OnSucceedAttack(global::BattleDiceBehavior behavior)
+{
+    base.OnSucceedAttack(behavior);
+    {{children}}
+}

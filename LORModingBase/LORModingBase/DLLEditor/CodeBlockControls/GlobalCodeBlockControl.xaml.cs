@@ -25,6 +25,20 @@ namespace LORModingBase.DLLEditor.CodeBlockControls
         Action updateTextBox = null;
         Action updateStack = null;
         CodeBlock perentCodeBlock = null;
+        public CodeBlock Block { get { return innerCodeBlock; } }
+        public event Action<CodeBlock> BlockSelected;
+
+        public void SetSelected(bool selected)
+        {
+            WindowBg.Stroke = selected ? Tools.ColorTools.GetSolidColorBrushByHexStr("#FF8EE0AC") : null;
+            WindowBg.StrokeThickness = selected ? 3 : 0;
+        }
+
+        protected override void OnPreviewMouseLeftButtonDown(MouseButtonEventArgs e)
+        {
+            base.OnPreviewMouseLeftButtonDown(e);
+            if (innerCodeBlock != null && BlockSelected != null) BlockSelected(innerCodeBlock);
+        }
 
         public GlobalCodeBlockControl()
         {
@@ -54,12 +68,37 @@ namespace LORModingBase.DLLEditor.CodeBlockControls
                 case CODE_BLOCK_TYPE.ACTION_BLOCK:
                     WindowBg.Fill = Tools.ColorTools.GetSolidColorBrushByHexStr("#54D4A754");
                     break;
+                case CODE_BLOCK_TYPE.DICE_ABILITY_BLOCK:
+                    WindowBg.Fill = Tools.ColorTools.GetSolidColorBrushByHexStr("#54D46A6A");
+                    break;
+                case CODE_BLOCK_TYPE.CARD_SELF_BLOCK:
+                    WindowBg.Fill = Tools.ColorTools.GetSolidColorBrushByHexStr("#54D4B86A");
+                    break;
+                case CODE_BLOCK_TYPE.PASSIVE_BLOCK:
+                    WindowBg.Fill = Tools.ColorTools.GetSolidColorBrushByHexStr("#546AD4B8");
+                    break;
+                case CODE_BLOCK_TYPE.BUFF_BLOCK:
+                    WindowBg.Fill = Tools.ColorTools.GetSolidColorBrushByHexStr("#54956AD4");
+                    break;
+                case CODE_BLOCK_TYPE.ANIM_BLOCK:
+                    WindowBg.Fill = Tools.ColorTools.GetSolidColorBrushByHexStr("#54D46AB8");
+                    break;
+                case CODE_BLOCK_TYPE.MAP_BLOCK:
+                    WindowBg.Fill = Tools.ColorTools.GetSolidColorBrushByHexStr("#546AD46A");
+                    break;
+
+                case CODE_BLOCK_TYPE.AUDIO_BLOCK:
+                    WindowBg.Fill = Tools.ColorTools.GetSolidColorBrushByHexStr("#546A95D4");
+                    break;
             }
 
-            LblCodeBlockType.Content = DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.DLL_EDITOR_INFO, $"Type_{innerCodeBlock.type}");
-            LblCodeBlockTitle.Content = innerCodeBlock.title;
+            LblCodeBlockType.Content = CodeBlockGuidance.RoleOf(innerCodeBlock);
+            LblCodeBlockTitle.Content = CodeBlockGuidance.NameOf(innerCodeBlock);
             LblCodeBlockTitle.ToolTip = innerCodeBlock.title;
-            BtnInfo.ToolTip = innerCodeBlock.description;
+            BtnInfo.ToolTip = CodeBlockGuidance.DescriptionOf(innerCodeBlock);
+            TblBlockHint.Text = CodeBlockGuidance.DescriptionOf(innerCodeBlock);
+            TblBlockHint.ToolTip = CodeBlockGuidance.Describe(innerCodeBlock, DLLEditorMainWindow.rootCodeBlocks);
+            BtnAddNode.IsEnabled = CodeBlockGuidance.ChildFilters(innerCodeBlock).Count > 0;
 
             #region Init parameters
             for (int paraIndex = 0; paraIndex < innerCodeBlock.parameterList.Count; paraIndex++)
@@ -109,7 +148,25 @@ namespace LORModingBase.DLLEditor.CodeBlockControls
                             innerCodeBlock.subCodeBlocks.Add(selectedCodeBlock);
                             updateTextBox();
                             updateStack();
-                        }, innerCodeBlock.subBlockWhiteFilter).ShowDialog();
+                            if (BlockSelected != null) BlockSelected(selectedCodeBlock);
+                        }, CodeBlockGuidance.Children(innerCodeBlock, DLLEditorMainWindow.rootCodeBlocks), CodeBlockDataManagement.GetALLLocalizedBlockType()).ShowDialog();
+                        break;
+                    case "BtnInfo":
+                        if (BlockSelected != null) BlockSelected(innerCodeBlock);
+                        else Tools.MessageBoxTools.ShowInfoMessageBox(CodeBlockGuidance.Describe(innerCodeBlock, DLLEditorMainWindow.rootCodeBlocks), "代码块说明");
+                        break;
+                    case "BtnUp":
+                    case "BtnDown":
+                        List<CodeBlock> siblings = perentCodeBlock == null ? DLLEditorMainWindow.rootCodeBlocks : perentCodeBlock.subCodeBlocks;
+                        int index = siblings.IndexOf(innerCodeBlock);
+                        int destination = index + (clickButton.Name == "BtnUp" ? -1 : 1);
+                        if (destination >= 0 && destination < siblings.Count)
+                        {
+                            siblings.RemoveAt(index);
+                            siblings.Insert(destination, innerCodeBlock);
+                            updateTextBox();
+                            updateStack();
+                        }
                         break;
                     case "BtnDelete":
                         if (perentCodeBlock == null)
@@ -118,6 +175,7 @@ namespace LORModingBase.DLLEditor.CodeBlockControls
                             perentCodeBlock.subCodeBlocks.Remove(innerCodeBlock);
                         updateTextBox();
                         updateStack();
+                        if (perentCodeBlock != null && BlockSelected != null) BlockSelected(perentCodeBlock);
                         break;
                 }
             }
@@ -209,7 +267,7 @@ namespace LORModingBase.DLLEditor.CodeBlockControls
         {
             lbl.Content = codeBlock.parameterList[paraIndex].Split('$')[0].Split('#')[0];
             lbl.ToolTip = codeBlock.parameterList[paraIndex].Split('$')[0].Split('#')[0];
-            if (codeBlock.parameterList[paraIndex].Contains('$') && DM.Config.config.localizeOption == "kr")
+            if (codeBlock.parameterList[paraIndex].Contains('$'))
             {
                 foreach (string paraDes in ParseParameterStr(codeBlock.parameterList[paraIndex]))
                 {
@@ -300,8 +358,9 @@ namespace LORModingBase.DLLEditor.CodeBlockControls
                         break;
                     case SubWindows.DLL_EDITOR_SELECT_PRESET.PERSONAL_EGO_CARD:
                     case SubWindows.DLL_EDITOR_SELECT_PRESET.ALL_CARDS:
-                        tbx.Text = DM.FullyLoclalizedGameDescriptions.GetFullDescriptionForCard(inputedValue).Split('/').Last();
-                        tbx.ToolTip = DM.FullyLoclalizedGameDescriptions.GetFullDescriptionForCard(inputedValue);
+                        string CARD_ID_TO_SHOW = GetCardIdForDescription(inputedValue);
+                        tbx.Text = DM.FullyLoclalizedGameDescriptions.GetFullDescriptionForCard(CARD_ID_TO_SHOW).Split('/').Last();
+                        tbx.ToolTip = DM.FullyLoclalizedGameDescriptions.GetFullDescriptionForCard(CARD_ID_TO_SHOW);
                         return;
 
                     case SubWindows.DLL_EDITOR_SELECT_PRESET.CUSTOM_BUFF:
@@ -334,6 +393,19 @@ namespace LORModingBase.DLLEditor.CodeBlockControls
                 }
             }
         } 
+
+        private string GetCardIdForDescription(string inputedValue)
+        {
+            if (string.IsNullOrEmpty(inputedValue) || !inputedValue.Contains("LorId("))
+                return inputedValue;
+
+            int commaIndex = inputedValue.LastIndexOf(',');
+            int endIndex = inputedValue.LastIndexOf(')');
+            if (commaIndex < 0 || endIndex <= commaIndex)
+                return inputedValue;
+
+            return inputedValue.Substring(commaIndex + 1, endIndex - commaIndex - 1).Trim();
+        }
         #endregion
     }
 }

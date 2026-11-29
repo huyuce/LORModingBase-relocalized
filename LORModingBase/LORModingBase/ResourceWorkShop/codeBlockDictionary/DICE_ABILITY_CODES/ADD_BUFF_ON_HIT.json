@@ -1,0 +1,33 @@
+{
+    "usings":["BaseMod"],
+    "type":["DICE_ABILITY"],
+    "inputtedParameter": [
+        "Strength",
+        "1"
+    ],
+    "subBlockWhiteFilter":[],
+    "kr":[
+        "[명중시]버프 부여",
+        "[명중시]대상에게 버프를 부여합니다",
+        "버프 종류-buffType$스택-stack,버프 종류/스택"
+    ],
+    "en":[
+        "[On Hit]Add Buff",
+        "[On Hit]Add buff to target",
+        "Buff Type-buffType$Stack-stack,Buff Type/Stack"
+    ],
+    "jp":[
+        "[命中時]バフ付与",
+        "[命中時]対象にバフを付与します",
+        "バフ種類-buffType$スタック数-stack,バフ種類/スタック数"
+    ],
+    "parameterTypes": [
+        "",
+        "nonnegative"
+    ],
+    "cn": [
+        "[命中时]施加Buff",
+        "[命中时]向目标施加指定类型和层数的Buff 这是完整时机块，直接连接到对应基础块；同一个时机通常只连接一个，多个效果请用细分时机与动作组合。",
+        "状态$&ENUM_KEY_WORD_BUF,层数"
+    ]
+}

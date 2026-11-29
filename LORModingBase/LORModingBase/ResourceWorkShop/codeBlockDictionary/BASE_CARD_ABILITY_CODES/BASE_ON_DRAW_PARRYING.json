@@ -1,0 +1,15 @@
+{"usings":[],"type":["BASE"],"inputtedParameter":[],"subBlockWhiteFilter": [
+        "&GROUP_GLOBAL_ABILITY",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],"cn": [
+        "拼点平局时",
+        "拼点平局时。把对象、条件或动作连接到此块下；同级时机互不嵌套。",
+        ""
+    ],"en":["OnDrawParrying Base Block","Trigger when dice clash results in draw",""],"kr":["주사위 무승부시 트리거","주사위 대결이 무승부일 때 발동",""],"jp":["OnDrawParrying Base Block","Trigger on draw",""]}

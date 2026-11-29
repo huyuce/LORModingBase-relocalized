@@ -1,32 +1,39 @@
 {
-    "%BtnSetDLLWorkingSpace%":"[Set DLL Working Space]",
-    "%BtnSetDLLWorkingSpace_ToolTip%":"Set working space for editing DLL",
-    "%BtnCompileDLL%":"[Compile DLL]$0.6,1",
-    "%BtnCompileDLL_ToolTip%":"Make a new DLL by compile source code",
-    "%BtnClose%":"[Close]",
-    "%BtnClose_ToolTip%":"Close the window",
-    "%TbxTextEditor_ToolTip%":"Check the created source code",
-    "%TbxLogging_ToolTip%":"Check the compile result",
+    "%BtnSetDLLWorkingSpace%":"设置 DLL 工作区",
+    "%BtnSetDLLWorkingSpace_ToolTip%":"设置用于编辑 DLL 的工作区",
+    "%BtnCompileDLL%":"编译 DLL",
+    "%BtnCompileDLL_ToolTip%":"通过编译源代码创建新的 DLL",
+    "%BtnClose%":"关闭",
+    "%BtnClose_ToolTip%":"关闭窗口",
+    "%TbxTextEditor_ToolTip%":"查看生成的源代码",
+    "%TbxLogging_ToolTip%":"查看编译结果",
 
-    "%BtnAddCodeBase%":"▼ Make Code Base ▼",
-    "%BtnAddCodeBase_ToolTip%":"Make a new code base block",
+    "%BtnAddCodeBase%":"添加基础块",
+    "%BtnAddCodeBase_ToolTip%":"创建新的代码基底块",
 
-    "%BtnAddCodeBlockPreset%":"▼ Load From Preset ▼",
-    "%BtnAddCodeBlockPreset_ToolTip%":"Load code blocks from preset",
+    "%BtnAddCodeBlockPreset%":"从示例 / 预设开始",
+    "%BtnAddCodeBlockPreset_ToolTip%":"从预设载入代码块",
 
-    "DLLEditorMainWindow_Error_1":"An error has occurred in the DLL window button event",
+    "DLLEditorMainWindow_Error_1":"DLL 窗口按钮事件中发生错误",
 
-    "Type_BASE":"[Base Block]",
-    "Type_IF":"[If Block]",
-    "Type_WHILE":"[While Block]",
-    "Type_ACTION":"[Action Block]",
+    "Type_BASE":"[基底代码块]",
+    "Type_IF":"[条件代码块]",
+    "Type_WHILE":"[循环代码块]",
+    "Type_ACTION":"[动作代码块]",
+    "Type_DICE_ABILITY":"[骰子效果代码块]",
+    "Type_CARD_SELF":"[书页自身效果代码块]",
+    "Type_PASSIVE":"[被动代码块]",
+    "Type_BUFF":"[Buff 代码块]",
+    "Type_ANIM":"[动画代码块]",
+    "Type_AUDIO":"[音频代码块]",
+    "Type_MAP":"[地图代码块]",
 
-    "%BtnAddNode_ToolTip%":"Add new code block in this node",
-    "%BtnDelete_ToolTip%":"Delete code block",
+    "%BtnAddNode_ToolTip%":"在此节点中添加新的代码块",
+    "%BtnDelete_ToolTip%":"删除代码块",
 
-    "SUCCESS_COMPILE":"Compile was succeeded",
-    "ERROR_COMPILE":"An error has occurred while compiling",
+    "SUCCESS_COMPILE":"编译成功",
+    "ERROR_COMPILE":"编译时发生错误",
 
-    "NO_COMPILE":"Compile is not executed",
-    "YES_COMPILE":"Compiled DLL has existed"
+    "NO_COMPILE":"尚未执行编译",
+    "YES_COMPILE":"已存在编译后的 DLL"
 }

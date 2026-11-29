@@ -1,0 +1,8 @@
+public override void OnTakeDamageByAttack(BattleDiceBehavior atkDice, int dmg)
+{
+    if (atkDice.owner != null)
+    {
+        atkDice.owner.TakeDamage({{0}}, DamageType.Passive, base.owner, KeywordBuf.None);
+        atkDice.owner.bufListDetail.AddKeywordBufThisRoundByEtc(KeywordBuf.{{1}}, {{2}}, base.owner);
+    }
+}

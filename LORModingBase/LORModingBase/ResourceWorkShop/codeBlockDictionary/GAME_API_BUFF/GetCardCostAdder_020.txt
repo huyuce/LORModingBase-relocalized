@@ -1,0 +1,5 @@
+public override int GetCardCostAdder(global::BattleDiceCardModel card)
+{
+    {{children}}
+    return base.GetCardCostAdder(card);
+}

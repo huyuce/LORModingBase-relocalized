@@ -1,10 +1,10 @@
 [
-    "모든 주사위-AllDice",
-    "모든 공격 주사위-AllAttackDice",
-    "모든 방어 주사위-AllDefenseDice",
-    "다음 주사위-NextDice",
-    "마지막 주사위-LastDice",
-    "다음 방어 주사위-NextDefenseDice",
-    "다음 공격 주사위-NextAttackDice",
-    "-MostDiceFace"
+    "全部骰子-AllDice",
+    "全部攻击骰-AllAttackDice",
+    "全部防御骰-AllDefenseDice",
+    "下一颗骰子-NextDice",
+    "最后一颗骰子-LastDice",
+    "下一颗防御骰-NextDefenseDice",
+    "下一颗攻击骰-NextAttackDice",
+    "点数最高的骰子-MostDiceFace"
 ]

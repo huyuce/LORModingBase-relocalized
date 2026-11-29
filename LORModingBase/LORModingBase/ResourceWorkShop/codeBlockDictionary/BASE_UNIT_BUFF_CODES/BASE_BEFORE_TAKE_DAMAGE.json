@@ -1,0 +1,24 @@
+{
+    "usings": [],
+    "type": [
+        "BASE"
+    ],
+    "inputtedParameter": [],
+    "subBlockWhiteFilter": [
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],
+    "parameterTypes": [],
+    "requiredContext": [],
+    "cn": [
+        "状态：承受体力伤害前",
+        "提供attacker，可选择攻击者；此钩子无返回值，不能用返回数值改变伤害。",
+        ""
+    ]
+}

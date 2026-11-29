@@ -1,0 +1,5 @@
+public override void OnWaveStart()
+{
+    base.owner.bufListDetail.AddKeywordBufThisRoundByEtc(KeywordBuf.{{0}}, {{1}}, base.owner);
+    base.owner.allyCardDetail.DrawCards({{2}});
+}

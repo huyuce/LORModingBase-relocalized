@@ -1,0 +1,21 @@
+{
+    "usings": [],
+    "type": [
+        "ACTION"
+    ],
+    "inputtedParameter": [
+        "次数",
+        "0"
+    ],
+    "subBlockWhiteFilter": [],
+    "parameterTypes": [
+        "identifier",
+        "int"
+    ],
+    "requiredContext": [],
+    "cn": [
+        "设置计数器数值",
+        "先声明同名计数器。常用于每幕开始重置，或记录阶段编号。",
+        "计数器名称,设置为"
+    ]
+}

@@ -1,0 +1,3 @@
+public override bool IsValidTarget(BattleUnitModel unit, BattleDiceCardModel self, BattleUnitModel targetUnit)
+{
+}

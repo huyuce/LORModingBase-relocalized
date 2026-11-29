@@ -1,0 +1,5 @@
+public override global::System.Collections.Generic.List<global::BattleUnitModel> ChangeSubTargets(global::BattleDiceCardModel card, global::BattleUnitModel mainTarget)
+{
+    {{children}}
+    return base.ChangeSubTargets(card, mainTarget);
+}

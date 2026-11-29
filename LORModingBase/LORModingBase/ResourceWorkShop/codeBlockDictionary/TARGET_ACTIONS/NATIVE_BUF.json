@@ -1,0 +1,23 @@
+{
+    "usings": [],
+    "type": [
+        "ACTION"
+    ],
+    "inputtedParameter": [
+        "global::BattleUnitBuf_strength",
+        "1"
+    ],
+    "subBlockWhiteFilter": [],
+    "parameterTypes": [
+        "",
+        "nonnegative"
+    ],
+    "requiredContext": [
+        "effectTarget"
+    ],
+    "cn": [
+        "添加或叠加原版状态类（高级）",
+        "按真实类型复用状态并触发OnAddBuf。选项仅含公开且有无参构造的404类；部分原版特殊状态还依赖关卡、被动或图书馆数据，需结合原版说明测试。普通强壮/流血等优先用关键词动作。",
+        "原版状态类$&ENUM_NATIVE_BUFF,增加层数"
+    ]
+}

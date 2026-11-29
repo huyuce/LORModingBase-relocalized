@@ -1,0 +1,4 @@
+public override void OnStartTargetedOneSide(BattlePlayingCardDataInUnitModel attackerCard)
+{
+    {{children}}
+}

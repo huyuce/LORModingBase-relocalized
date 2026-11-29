@@ -39,7 +39,7 @@ namespace LORModingBase.DM
 
             MainWindow.EDITOR_SELECTION_MENU.Add(DM.Config.GetStaticPathToSave(StaticCard, "", returnOnlyRelativePath: true));
             MainWindow.EDITOR_SELECTION_MENU.Add(DM.Config.GetStaticPathToSave(StaticCardDropTable, "", returnOnlyRelativePath: true));
-            MainWindow.EDITOR_SELECTION_MENU.Add(DM.Config.GetLocalizePathToSave(LocalizedBattleCards, "", returnOnlyRelativePath: true));
+            MainWindow.EDITOR_SELECTION_MENU.Add(DM.Config.GetCardBattleCardsTextPathToSave("", returnOnlyRelativePath: true));
         }
 
 

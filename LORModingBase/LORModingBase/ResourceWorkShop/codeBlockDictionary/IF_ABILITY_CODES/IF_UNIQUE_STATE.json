@@ -2,7 +2,17 @@
     "usings":[],
     "type":["IF"],
     "inputtedParameter":[],
-    "subBlockWhiteFilter":["&GROUP_DICE_ACTIONS"],
+    "subBlockWhiteFilter": [
+        "&GROUP_DICE_ACTIONS",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],
     "kr":[
         "유일 상태라면 조건 블록",
         "유일 상태일때 조건을 발생시키기 위한 블록입니다",
@@ -18,9 +28,9 @@
         "If each card is unique in deck",
         ""
     ],
-    "cn":[
-        "If each card is unique in deck",
-        "If each card is unique in deck",
+    "cn": [
+        "牌组没有重复书页（独一）",
+        "牌组没有重复书页（独一）时才执行子链接。同级条件分别判断；需要同时满足多个条件时，将条件逐层连接。",
         ""
     ]
 }

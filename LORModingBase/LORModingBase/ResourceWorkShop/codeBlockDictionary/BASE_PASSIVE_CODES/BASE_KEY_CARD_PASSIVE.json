@@ -1,45 +1,78 @@
 {
-    "usings":[],
-    "type":["BASE"],
-    "inputtedParameter":["0"],
-    "subBlockWhiteFilter":[
-        "BASE_PASSIVE_CODES/BASE_ON_START_BATTLE",
-        "BASE_PASSIVE_CODES/BASE_ON_DIE",
-        "BASE_PASSIVE_CODES/BASE_ON_DRAW_CARD",
-        "BASE_PASSIVE_CODES/BASE_ON_KILL",
-        "BASE_PASSIVE_CODES/BASE_ON_LOSE_HP",
-        "BASE_PASSIVE_CODES/BASE_ON_ROLL_DICE",
-        "BASE_PASSIVE_CODES/BASE_ON_ROUND_END",
-        "BASE_PASSIVE_CODES/BASE_ON_ROUND_START",
-        "BASE_PASSIVE_CODES/BASE_ON_SUCCEEDED_ATTACK",
-        "BASE_PASSIVE_CODES/BASE_ON_USE_CARD",
+    "usings": [],
+    "type": [
+        "BASE"
+    ],
+    "inputtedParameter": [
+        "0"
+    ],
+    "subBlockWhiteFilter": [
+        "BASE_PASSIVE_CODES/BASE_ADD_SPEED_DICE",
+        "BASE_PASSIVE_CODES/BASE_AFTER_TAKE_DAMAGE",
+        "BASE_PASSIVE_CODES/BASE_BOOL_SWITCH",
+        "BASE_PASSIVE_CODES/BASE_BREAK_FACTOR",
+        "BASE_PASSIVE_CODES/BASE_DAMAGE_FACTOR",
+        "BASE_PASSIVE_CODES/BASE_GET_DAMAGE_REDUCTION_ALL",
+        "BASE_PASSIVE_CODES/BASE_IS_IMMORTAL",
+        "BASE_PASSIVE_CODES/BASE_IS_IMMUNE_BUFF",
+        "BASE_PASSIVE_CODES/BASE_IS_TARGETABLE",
+        "BASE_PASSIVE_CODES/BASE_MIN_HP",
+        "BASE_PASSIVE_CODES/BASE_ON_BATTLE_END_ALIVE",
+        "BASE_PASSIVE_CODES/BASE_ON_BEFORE_GIVE_DAMAGE",
         "BASE_PASSIVE_CODES/BASE_ON_BEFORE_ROLL_DICE",
+        "BASE_PASSIVE_CODES/BASE_ON_BEFORE_TAKE_DAMAGE",
         "BASE_PASSIVE_CODES/BASE_ON_BREAK_STATE",
+        "BASE_PASSIVE_CODES/BASE_ON_CREATED",
+        "BASE_PASSIVE_CODES/BASE_ON_DIE_OTHER_UNIT",
+        "BASE_PASSIVE_CODES/BASE_ON_DIE",
+        "BASE_PASSIVE_CODES/BASE_ON_DISCARD_BY_ABILITY",
+        "BASE_PASSIVE_CODES/BASE_ON_DRAW_CARD",
+        "BASE_PASSIVE_CODES/BASE_ON_DRAW_PARRYING",
+        "BASE_PASSIVE_CODES/BASE_ON_KILL",
         "BASE_PASSIVE_CODES/BASE_ON_LEVEL_UP_EMOTION",
+        "BASE_PASSIVE_CODES/BASE_ON_LOSE_HP",
         "BASE_PASSIVE_CODES/BASE_ON_LOSE_PARRYING",
+        "BASE_PASSIVE_CODES/BASE_ON_MAKE_BREAK",
+        "BASE_PASSIVE_CODES/BASE_ON_ONE_SIDE",
         "BASE_PASSIVE_CODES/BASE_ON_RECOVER_HP",
+        "BASE_PASSIVE_CODES/BASE_ON_ROLL_DICE",
+        "BASE_PASSIVE_CODES/BASE_ON_ROLL_SPEED_DICE",
+        "BASE_PASSIVE_CODES/BASE_ON_ROUND_END_THE_LAST",
+        "BASE_PASSIVE_CODES/BASE_ON_ROUND_END",
+        "BASE_PASSIVE_CODES/BASE_ON_ROUND_START_AFTER",
+        "BASE_PASSIVE_CODES/BASE_ON_ROUND_START",
+        "BASE_PASSIVE_CODES/BASE_ON_START_BATTLE",
         "BASE_PASSIVE_CODES/BASE_ON_START_PARRYING",
+        "BASE_PASSIVE_CODES/BASE_ON_SUCCEEDED_ATTACK",
         "BASE_PASSIVE_CODES/BASE_ON_TAKE_DAMAGE",
+        "BASE_PASSIVE_CODES/BASE_ON_TARGETED_ONE_SIDE",
+        "BASE_PASSIVE_CODES/BASE_ON_USE_CARD",
         "BASE_PASSIVE_CODES/BASE_ON_WAVE_START",
-        "BASE_PASSIVE_CODES/BASE_ON_WIN_PARRYING"],
-    "kr":[
+        "BASE_PASSIVE_CODES/BASE_ON_WIN_PARRYING",
+        "BASE_PASSIVE_CODES/BASE_SPEED_DICE_NUM_ADDER",
+        "BASE_PASSIVE_CODES/BASE_SPEED_VALUE",
+        "PASSIVE_EFFECT_CODES",
+        "STATE_BLOCKS/DECLARE_COUNTER",
+        "GAME_API_PASSIVE"
+    ],
+    "kr": [
         "핵심 책장 패시브 기반 블록",
         "핵심 책장에 패시브를 추가하기위한 기반 블록입니다",
         "패시브 ID#CUSTOM_PASSIVE"
     ],
-    "en":[
+    "en": [
         "Key Page Passive Base Block",
         "Base block for adding Key Page passive",
         "Passive ID#CUSTOM_PASSIVE"
     ],
-    "jp":[
+    "jp": [
         "Key Page Passive Base Block",
         "Base block for adding Key Page passive",
         "Passive ID#CUSTOM_PASSIVE"
     ],
-    "cn":[
-        "Key Page Passive Base Block",
-        "Base block for adding Key Page passive",
-        "Passive ID#CUSTOM_PASSIVE"
+    "cn": [
+        "被动能力基础块",
+        "为核心书页创建被动类。先填写被动数字ID，再连接时机或属性查询；还需在被动数据中创建同ID条目，并把它加入核心书页。",
+        "被动ID#CUSTOM_PASSIVE"
     ]
 }

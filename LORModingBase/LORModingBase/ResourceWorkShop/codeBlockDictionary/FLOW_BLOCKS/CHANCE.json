@@ -1,0 +1,28 @@
+{
+    "usings": [],
+    "type": [
+        "IF"
+    ],
+    "inputtedParameter": [
+        "50"
+    ],
+    "subBlockWhiteFilter": [
+        "TARGET_BLOCKS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS"
+    ],
+    "parameterTypes": [
+        "percent"
+    ],
+    "requiredContext": [],
+    "cn": [
+        "按百分比概率执行",
+        "每次触发独立判定。0永不执行，100必定执行；若放在多目标循环内，每个对象会分别判定。",
+        "概率（%）"
+    ]
+}

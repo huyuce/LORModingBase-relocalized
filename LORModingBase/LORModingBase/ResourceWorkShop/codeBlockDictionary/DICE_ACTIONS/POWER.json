@@ -1,0 +1,21 @@
+{
+    "usings": [],
+    "type": [
+        "ACTION"
+    ],
+    "inputtedParameter": [
+        "1"
+    ],
+    "subBlockWhiteFilter": [],
+    "parameterTypes": [
+        "int"
+    ],
+    "requiredContext": [
+        "behavior"
+    ],
+    "cn": [
+        "本次骰子威力增减",
+        "对当前behavior增加威力修正。负数为削弱；通常连接在掷骰前时机。",
+        "威力增减"
+    ]
+}

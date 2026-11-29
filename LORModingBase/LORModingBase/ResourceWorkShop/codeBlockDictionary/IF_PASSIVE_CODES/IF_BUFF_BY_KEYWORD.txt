@@ -1,0 +1,4 @@
+if (buf == KeywordBuf.{{0}})
+{
+    {{1}}
+}

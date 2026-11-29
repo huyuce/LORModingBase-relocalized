@@ -23,17 +23,9 @@ namespace LORModingBase.Tools
         /// <returns>True if successed, False if fail.</returns>
         public static bool SaveJsonFile<TargetClass>(string JSONFileName, TargetClass classToSave)
         {
-            try
-            {
-                string jsonData = JsonConvert.SerializeObject(classToSave);
-                File.WriteAllText(JSONFileName, jsonData);
-
-                return true;
-            }
-            catch
-            {
-                return false;
-            }
+            string jsonData = JsonConvert.SerializeObject(classToSave);
+            AtomicFile.WriteAllBytes(JSONFileName, System.Text.Encoding.UTF8.GetBytes(jsonData));
+            return true;
         }
 
         /// <summary>

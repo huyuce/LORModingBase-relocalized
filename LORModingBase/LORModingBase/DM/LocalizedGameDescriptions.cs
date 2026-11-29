@@ -11,6 +11,38 @@ namespace LORModingBase.DM
     /// </summary>
     class LocalizedGameDescriptions
     {
+        private static List<XmlDataNode> GetNodesByAttribute(XmlData xmlData, string path, string attribute, string value)
+        {
+            if (xmlData == null || xmlData.rootDataNode == null)
+                return new List<XmlDataNode>();
+            return xmlData.rootDataNode.GetXmlDataNodesByPathWithXmlInfo(path,
+                attributeToCheck: new Dictionary<string, string>() { { attribute, value } });
+        }
+
+        private static XmlDataNode GetFirstNodeByAttribute(XmlData gameData, XmlData editData, string path, string attribute, string value)
+        {
+            List<XmlDataNode> nodes = GetNodesByAttribute(gameData, path, attribute, value);
+            if (nodes.Count <= 0)
+                nodes = GetNodesByAttribute(editData, path, attribute, value);
+            return nodes.Count > 0 ? nodes[0] : null;
+        }
+
+        private static string FirstText(params string[] textList)
+        {
+            foreach (string text in textList)
+                if (!string.IsNullOrEmpty(text) && text != "-1")
+                    return text;
+            return "";
+        }
+
+        public static bool IsFallbackText(string text, params string[] prefixes)
+        {
+            if (string.IsNullOrEmpty(text)) return true;
+            foreach (string prefix in prefixes)
+                if (text.StartsWith(prefix)) return true;
+            return false;
+        }
+
         /// <summary>
         /// Get description of Stage
         /// </summary>
@@ -22,6 +54,13 @@ namespace LORModingBase.DM
             string LOC_STAGE_NAME = DM.GameInfos.localizeInfos["StageName"].rootDataNode.GetInnerTextByAttributeWithPath("Name", "ID", stageID);   
             if(string.IsNullOrEmpty(LOC_STAGE_NAME))
                 LOC_STAGE_NAME = DM.EditGameData_StageInfo.LocalizedStageName.rootDataNode.GetInnerTextByAttributeWithPath("Name", "ID", stageID);
+            if (string.IsNullOrEmpty(LOC_STAGE_NAME))
+            {
+                XmlDataNode stageNode = GetFirstNodeByAttribute(DM.GameInfos.staticInfos["StageInfo"], DM.EditGameData_StageInfo.StaticStageInfo,
+                    "Stage", "id", stageID);
+                if (stageNode != null)
+                    LOC_STAGE_NAME = stageNode.GetInnerTextByPath("Name");
+            }
 
             return string.IsNullOrEmpty(LOC_STAGE_NAME) ? $"STAGE ID :{stageID}" : LOC_STAGE_NAME;
         }
@@ -48,7 +87,17 @@ namespace LORModingBase.DM
             if (string.IsNullOrEmpty(etcName)) return "";
             string ETC_NAME = DM.GameInfos.localizeInfos["etc"].rootDataNode.GetInnerTextByAttributeWithPath("text", "id", etcName);
             if (string.IsNullOrEmpty(ETC_NAME))
-                ETC_NAME = DM.EditGameData_DropBookInfo.LocalizedDropBookName.rootDataNode.GetInnerTextByAttributeWithPath("text", "id", etcName);
+                ETC_NAME = DM.EditGameData_DropBookInfo.GetLocalizedDropBookName(etcName);
+            if (string.IsNullOrEmpty(ETC_NAME))
+            {
+                XmlDataNode dropBookNode = GetFirstNodeByAttribute(DM.GameInfos.staticInfos["DropBook"], DM.EditGameData_DropBookInfo.StaticDropBookInfo,
+                    "BookUse", "ID", etcName);
+                if (dropBookNode == null)
+                    dropBookNode = GetFirstNodeByAttribute(DM.GameInfos.staticInfos["DropBook"], DM.EditGameData_DropBookInfo.StaticDropBookInfo,
+                        "BookUse", "TextId", etcName);
+                if (dropBookNode != null)
+                    ETC_NAME = dropBookNode.GetInnerTextByPath("Name");
+            }
             return string.IsNullOrEmpty(ETC_NAME) ? $"ETC NAME :{etcName}" : ETC_NAME;
         }
     
@@ -61,7 +110,8 @@ namespace LORModingBase.DM
         {
             if (string.IsNullOrEmpty(bookID)) return "";
 
-            int KEY_PAGE_ID = Convert.ToInt32(bookID);
+            int KEY_PAGE_ID = 0;
+            int.TryParse(bookID, out KEY_PAGE_ID);
             if (KEY_PAGE_ID > 9000000 && KEY_PAGE_ID < 9999999)
                 return GetDescriptionForCharacter(bookID);
             else
@@ -77,8 +127,20 @@ namespace LORModingBase.DM
                     string BOOK_NAME = BooksNodes[0].GetInnerTextByPath("BookName");
                     return string.IsNullOrEmpty(BOOK_NAME) ? $"Book ID :{bookID}" : BOOK_NAME;
                 }
+                XmlDataNode bookNode = null;
+                if (bookID != "-1")
+                    bookNode = GetFirstNodeByAttribute(DM.GameInfos.staticInfos["EquipPage"], DM.EditGameData_BookInfos.StaticEquipPage,
+                        "Book", "TextId", bookID);
+                if (bookNode == null)
+                    bookNode = GetFirstNodeByAttribute(DM.GameInfos.staticInfos["EquipPage"], DM.EditGameData_BookInfos.StaticEquipPage,
+                        "Book", "ID", bookID);
+                if (bookNode != null)
+                {
+                    string BOOK_NAME = bookNode.GetInnerTextByPath("Name");
+                    return string.IsNullOrEmpty(BOOK_NAME) ? $"Book ID :{bookID}" : BOOK_NAME;
+                }
                 else
-                    return $"Book ID :{BooksNodes}";
+                    return $"Book ID :{bookID}";
             }
         }
         
@@ -90,7 +152,22 @@ namespace LORModingBase.DM
         public static string GetDescriptionForCharacter(string characterID)
         {
             if (string.IsNullOrEmpty(characterID)) return "";
-            return DM.GameInfos.localizeInfos["CharactersName"].rootDataNode.GetInnerTextByAttributeWithPath("Name", "ID", characterID, $"ChID :{characterID}");
+            string characterName = DM.GameInfos.localizeInfos["CharactersName"].rootDataNode.GetInnerTextByAttributeWithPath("Name", "ID", characterID);
+            if (string.IsNullOrEmpty(characterName))
+                characterName = DM.EditGameData_EnemyInfo.LocalizedCharactersName.rootDataNode.GetInnerTextByAttributeWithPath("Name", "ID", characterID);
+            if (string.IsNullOrEmpty(characterName))
+            {
+                XmlDataNode enemyNode = GetFirstNodeByAttribute(DM.GameInfos.staticInfos["EnemyUnitInfo"], DM.EditGameData_EnemyInfo.StaticEnemyUnitInfo,
+                    "Enemy", "ID", characterID);
+                if (enemyNode != null)
+                {
+                    characterName = FirstText(enemyNode.GetInnerTextByPath("Name"));
+                    string bookID = enemyNode.GetInnerTextByPath("BookId");
+                    if (string.IsNullOrEmpty(characterName) && !string.IsNullOrEmpty(bookID) && bookID != characterID)
+                        characterName = GetDescriptionForBooks(bookID);
+                }
+            }
+            return string.IsNullOrEmpty(characterName) ? $"ChID :{characterID}" : characterName;
         }
     
         /// <summary>
@@ -117,8 +194,17 @@ namespace LORModingBase.DM
                 else
                     return $"{PASSIVE_NAME} / {PASSIVE_DESC}";
             }
-            else
-                return $"Passive ID :{passiveID}";
+
+            XmlDataNode passiveNode = GetFirstNodeByAttribute(DM.GameInfos.staticInfos["PassiveList"], DM.EditGameData_PassiveInfo.StaticPassiveList,
+                "Passive", "ID", passiveID);
+            if (passiveNode != null)
+            {
+                string PASSIVE_NAME = passiveNode.GetInnerTextByPath("Name");
+                string PASSIVE_DESC = passiveNode.GetInnerTextByPath("Desc");
+                if (!string.IsNullOrEmpty(PASSIVE_NAME))
+                    return nameOnly ? PASSIVE_NAME : $"{PASSIVE_NAME} / {PASSIVE_DESC}";
+            }
+            return $"Passive ID :{passiveID}";
         }
     
         /// <summary>
@@ -141,8 +227,15 @@ namespace LORModingBase.DM
                 if (string.IsNullOrEmpty(CARD_NAME)) return $"Card ID :{cardID}";
                 else return CARD_NAME;
             }
-            else
-                return $"Card ID :{cardID}";
+
+            XmlDataNode cardNode = GetFirstNodeByAttribute(DM.GameInfos.staticInfos["Card"], DM.EditGameData_CardInfos.StaticCard,
+                "Card", "ID", cardID);
+            if (cardNode != null)
+            {
+                string CARD_NAME = cardNode.GetInnerTextByPath("Name");
+                if (!string.IsNullOrEmpty(CARD_NAME)) return CARD_NAME;
+            }
+            return $"Card ID :{cardID}";
         }
     
         /// <summary>
@@ -204,6 +297,13 @@ namespace LORModingBase.DM
 
                 if (charNameNodes.Count > 0)
                     return charNameNodes[0].innerText;
+                string enemyName = foundEnemyNodes[0].GetInnerTextByPath("Name");
+                if (!string.IsNullOrEmpty(enemyName) && enemyName != "-1")
+                    return enemyName;
+                string bookID = foundEnemyNodes[0].GetInnerTextByPath("BookId");
+                string bookName = bookID == enemyID ? "" : GetDescriptionForBooks(bookID);
+                if (!IsFallbackText(bookName, "Book ID :", "ChID :"))
+                    return bookName;
                 else
                     return $"Enemy ID :{enemyID}";
             }
@@ -248,6 +348,7 @@ namespace LORModingBase.DM
         public static string GetDescriptionForMapInfo(string mapInfoName)
         {
             List<XmlDataNode> stageNodes = DM.GameInfos.staticInfos["StageInfo"].rootDataNode.GetXmlDataNodesByPath("Stage");
+            stageNodes.AddRange(DM.EditGameData_StageInfo.StaticStageInfo.rootDataNode.GetXmlDataNodesByPath("Stage"));
             if (stageNodes.Count > 0)
             {
                 foreach (XmlDataNode staegNode in stageNodes)
@@ -357,6 +458,7 @@ namespace LORModingBase.DM
         public static string GetFullDescriptionForStoryType(string storyTypeName)
         {
             List<XmlDataNode> foundBookNodes = DM.GameInfos.staticInfos["EquipPage"].rootDataNode.GetXmlDataNodesByPathWithXmlInfo("Book");
+            foundBookNodes.AddRange(DM.EditGameData_BookInfos.StaticEquipPage.rootDataNode.GetXmlDataNodesByPathWithXmlInfo("Book"));
             if (foundBookNodes.Count > 0)
             {
                 foreach(XmlDataNode bookNode in foundBookNodes)
@@ -394,8 +496,13 @@ namespace LORModingBase.DM
                 int KEY_PAGE_ID = Convert.ToInt32(bookID);
                 if (KEY_PAGE_ID > 9000000 && KEY_PAGE_ID < 9999999)
                     BOOK_DES = LocalizedGameDescriptions.GetDescriptionForBooks(bookID);
-                else
+                else if (!string.IsNullOrEmpty(TEXT_ID) && TEXT_ID != "-1")
                     BOOK_DES = LocalizedGameDescriptions.GetDescriptionForBooks(TEXT_ID);
+                else
+                    BOOK_DES = STAGE_NODE.GetInnerTextByPath("Name");
+
+                if (LocalizedGameDescriptions.IsFallbackText(BOOK_DES, "Book ID :", "ChID :"))
+                    BOOK_DES = STAGE_NODE.GetInnerTextByPath("Name");
 
                 string CHAPTER_DES = LocalizedGameDescriptions.GetDescriptionForChapter(CHPATER_NUM);
                 string DIV_INFO_DES = GetDivideInfo.GetDividedKeyPageInfo(bookID);
@@ -414,6 +521,7 @@ namespace LORModingBase.DM
         public static string GetFullDescriptionForBooks(string bookID)
         {
             List<XmlDataNode> foundDataNodes = DM.GameInfos.staticInfos["StageInfo"].rootDataNode.GetXmlDataNodesByPath("Stage");
+            foundDataNodes.AddRange(DM.EditGameData_StageInfo.StaticStageInfo.rootDataNode.GetXmlDataNodesByPath("Stage"));
             if (foundDataNodes.Count > 0)
             {
                 foreach(XmlDataNode foundDataNode in foundDataNodes)
@@ -450,7 +558,12 @@ namespace LORModingBase.DM
             if (foundDataNodes.Count > 0)
             {
                 XmlDataNode DROP_BOOK_NODE = foundDataNodes[0];
-                string DROP_BOOK_DES = LocalizedGameDescriptions.GetDescriptionForETC(DROP_BOOK_NODE.GetInnerTextByPath("TextId"));
+                string DROP_BOOK_DES = "";
+                string TEXT_ID = DROP_BOOK_NODE.GetInnerTextByPath("TextId");
+                if (!string.IsNullOrEmpty(TEXT_ID) && TEXT_ID != "-1")
+                    DROP_BOOK_DES = LocalizedGameDescriptions.GetDescriptionForETC(TEXT_ID);
+                if (string.IsNullOrEmpty(DROP_BOOK_DES) || DROP_BOOK_DES.StartsWith("ETC NAME :"))
+                    DROP_BOOK_DES = DROP_BOOK_NODE.GetInnerTextByPath("Name");
                 string CHAPTER_DES = LocalizedGameDescriptions.GetDescriptionForChapter(DROP_BOOK_NODE.GetInnerTextByPath("Chapter"));
 
                 return $"{CHAPTER_DES} / {DROP_BOOK_DES}:{dropBookID}";
@@ -494,10 +607,18 @@ namespace LORModingBase.DM
         {
             List<XmlDataNode> foundDataNodes = DM.GameInfos.staticInfos["DropBook"].rootDataNode.GetXmlDataNodesByPathWithXmlInfo("BookUse",
              attributeToCheck: new Dictionary<string, string>() { { "ID", dropTableID } });
+            if (foundDataNodes.Count <= 0)
+                foundDataNodes = DM.EditGameData_DropBookInfo.StaticDropBookInfo.rootDataNode.GetXmlDataNodesByPathWithXmlInfo("BookUse",
+                 attributeToCheck: new Dictionary<string, string>() { { "ID", dropTableID } });
             if (foundDataNodes.Count > 0)
             {
                 XmlDataNode CARD_NODE = foundDataNodes[0];
-                string DROP_BOOK_DES = LocalizedGameDescriptions.GetDescriptionForETC(CARD_NODE.GetInnerTextByPath("TextId"));
+                string DROP_BOOK_DES = "";
+                string TEXT_ID = CARD_NODE.GetInnerTextByPath("TextId");
+                if (!string.IsNullOrEmpty(TEXT_ID) && TEXT_ID != "-1")
+                    DROP_BOOK_DES = LocalizedGameDescriptions.GetDescriptionForETC(TEXT_ID);
+                if (string.IsNullOrEmpty(DROP_BOOK_DES) || DROP_BOOK_DES.StartsWith("ETC NAME :"))
+                    DROP_BOOK_DES = CARD_NODE.GetInnerTextByPath("Name");
                 string CHAPTER_DES = LocalizedGameDescriptions.GetDescriptionForChapter(CARD_NODE.GetInnerTextByPath("Chapter"));
 
                 return $"{CHAPTER_DES} / {DROP_BOOK_DES}:{dropTableID}";

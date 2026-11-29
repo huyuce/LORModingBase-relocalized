@@ -1,0 +1,23 @@
+{
+    "usings": [],
+    "type": [
+        "ACTION"
+    ],
+    "inputtedParameter": [
+        "1",
+        "2"
+    ],
+    "subBlockWhiteFilter": [],
+    "parameterTypes": [
+        "int",
+        "int"
+    ],
+    "requiredContext": [
+        "behavior"
+    ],
+    "cn": [
+        "本次骰子上下限增减",
+        "增加当前骰子的最小值、最大值，区别于给所有骰子增加威力。",
+        "最小值增减,最大值增减"
+    ]
+}

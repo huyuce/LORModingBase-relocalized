@@ -18,9 +18,9 @@
         "Give buff to owner",
         "Timing$Immediately-AddKeywordBufThisRoundByCard$Next Round-AddKeywordBufByCard,Buf Type$&ENUM_KEY_WORD_BUF,Degree"
     ],
-    "cn":[
-        "Give buff to owner",
-        "Give buff to owner",
-        "Timing$Immediately-AddKeywordBufThisRoundByCard$Next Round-AddKeywordBufByCard,Buf Type$&ENUM_KEY_WORD_BUF,Degree"
+    "cn": [
+        "给自身施加状态",
+        "给自身施加状态。执行一次动作，没有子链接；数量或数值直接填数字。需要直观选择自身、队友或敌人时，优先连接“作用对象”再使用通用目标效果。",
+        "生效时机$本幕生效-AddKeywordBufThisRoundByCard$下幕生效-AddKeywordBufByCard,状态$&ENUM_KEY_WORD_BUF,数值"
     ]
 }

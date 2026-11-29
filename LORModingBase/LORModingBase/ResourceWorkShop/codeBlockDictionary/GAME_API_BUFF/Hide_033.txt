@@ -1,0 +1,8 @@
+public override bool Hide
+{
+    get
+    {
+        {{children}}
+        return base.Hide;
+    }
+}

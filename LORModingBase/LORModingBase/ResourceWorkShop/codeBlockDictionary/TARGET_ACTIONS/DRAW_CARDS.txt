@@ -1,0 +1,1 @@
+{{effectTarget}}.allyCardDetail.DrawCards({{0}});

@@ -18,9 +18,9 @@
         "Add n of speed dice",
         "n"
     ],
-    "cn":[
-        "Add n of speed dice",
-        "Add n of speed dice",
-        "n"
+    "cn": [
+        "增加速度骰子数量",
+        "增加速度骰子数量。这是属性查询，子链接需要返回数值，而不是声明另一个触发时机。",
+        "比例/阈值"
     ]
 }

@@ -18,9 +18,9 @@
         "It can return the ID of Buff. If you define buff in the text editor, You must include it",
         "Buff ID#CUSTOM_BUFF"
     ],
-    "cn":[
-        "Buff ID Return Base Block",
-        "It can return the ID of Buff. If you define buff in the text editor, You must include it",
-        "Buff ID#CUSTOM_BUFF"
+    "cn": [
+        "设置状态文本与图标关键词",
+        "设置状态文本与图标关键词。这是一项类级设置，应放在对应基础块下，不放在动作内部。",
+        "状态类ID#CUSTOM_BUFF"
     ]
 }

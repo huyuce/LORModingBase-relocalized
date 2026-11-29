@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:LORModingBase.SubWindows"
         mc:Ignorable="d"
-        Title="사용할 내용을 더블클릭" Height="510" Width="1500" WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize" Icon="../Resources/icon.png">
+        Title="사용할 내용을 더블클릭" Height="510" Width="1550" WindowStartupLocation="CenterOwner" ResizeMode="CanMinimize" Icon="../Resources/icon.png">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="30*"/>

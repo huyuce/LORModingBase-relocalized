@@ -1,0 +1,21 @@
+{
+    "usings": [],
+    "type": [
+        "ACTION"
+    ],
+    "inputtedParameter": [
+        "1"
+    ],
+    "subBlockWhiteFilter": [],
+    "parameterTypes": [
+        "nonnegative"
+    ],
+    "requiredContext": [
+        "effectTarget"
+    ],
+    "cn": [
+        "恢复对象体力",
+        "恢复选中对象的体力，受游戏的最大体力及恢复规则限制。",
+        "数值"
+    ]
+}

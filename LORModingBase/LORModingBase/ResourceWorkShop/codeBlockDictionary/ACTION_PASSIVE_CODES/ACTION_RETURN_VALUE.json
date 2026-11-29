@@ -1,0 +1,5 @@
+{"usings":[],"type":["ACTION"],"inputtedParameter":["value"],"subBlockWhiteFilter":[],"cn": [
+        "返回数值",
+        "简单返回指定数值（用于伤害减免/速度骰子加成等）",
+        "返回值"
+    ],"en":["Return Value","Simply return a numeric value","Value-value,Value"],"kr":["값 반환","단순히 숫자값 반환","값-value,값"],"jp":["Return Value","Simply return numeric value","Value-value,Value"]}

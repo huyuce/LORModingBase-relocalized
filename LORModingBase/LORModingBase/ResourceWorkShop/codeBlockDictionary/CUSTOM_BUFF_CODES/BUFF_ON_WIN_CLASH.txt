@@ -1,0 +1,5 @@
+public override void OnWinParrying(BattleDiceBehavior behavior)
+{
+    if (behavior.card.target != null)
+        behavior.card.target.bufListDetail.AddKeywordBufThisRoundByCard(KeywordBuf.{{0}}, {{1}}, this._owner);
+}

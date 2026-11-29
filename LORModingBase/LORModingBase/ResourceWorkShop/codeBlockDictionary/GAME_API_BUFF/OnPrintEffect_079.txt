@@ -1,0 +1,5 @@
+public override void OnPrintEffect(global::BattleDiceBehavior behavior)
+{
+    base.OnPrintEffect(behavior);
+    {{children}}
+}

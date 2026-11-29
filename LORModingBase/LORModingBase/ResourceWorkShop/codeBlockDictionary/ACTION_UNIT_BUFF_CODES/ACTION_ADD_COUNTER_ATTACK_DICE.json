@@ -18,9 +18,9 @@
         "Add counter-attack dice to card",
         ""
     ],
-    "cn":[
-        "Add counter-attack dice to card",
-        "Add counter-attack dice to card",
+    "cn": [
+        "添加一组反击骰子",
+        "添加一组反击骰子。执行一次动作，没有子链接；数量或数值直接填数字。需要直观选择自身、队友或敌人时，优先连接“作用对象”再使用通用目标效果。",
         ""
     ]
 }

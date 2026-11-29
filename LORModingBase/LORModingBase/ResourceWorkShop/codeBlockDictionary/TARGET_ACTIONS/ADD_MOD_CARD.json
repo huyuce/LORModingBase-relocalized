@@ -1,0 +1,23 @@
+{
+    "usings": [],
+    "type": [
+        "ACTION"
+    ],
+    "inputtedParameter": [
+        "your.mod",
+        "1"
+    ],
+    "subBlockWhiteFilter": [],
+    "parameterTypes": [
+        "string",
+        "nonnegative"
+    ],
+    "requiredContext": [
+        "effectTarget"
+    ],
+    "cn": [
+        "给予对象一张模组书页",
+        "必须同时填写StageModInfo.xml中的包ID与书页数字ID；不同模组的相同数字ID互不混用。",
+        "模组包ID,书页数字ID"
+    ]
+}

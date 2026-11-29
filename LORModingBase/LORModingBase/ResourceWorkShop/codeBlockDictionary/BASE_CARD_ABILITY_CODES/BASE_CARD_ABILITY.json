@@ -1,35 +1,43 @@
 {
-    "usings":[],
-    "type":["BASE"],
-    "inputtedParameter":["0"],
-    "subBlockWhiteFilter":[
-        "BASE_CARD_ABILITY_CODES/BASE_ON_SUCCESS_ATTACK",
+    "usings": [],
+    "type": [
+        "BASE"
+    ],
+    "inputtedParameter": [
+        "0"
+    ],
+    "subBlockWhiteFilter": [
         "BASE_CARD_ABILITY_CODES/BASE_AFTER_ACTION",
-        "BASE_CARD_ABILITY_CODES/BASE_ON_SUCCEED_AREA_ATTACK",
+        "BASE_CARD_ABILITY_CODES/BASE_BEFORE_GIVE_DAMAGE",
+        "BASE_CARD_ABILITY_CODES/BASE_BEFORE_ROLL_DICE",
+        "BASE_CARD_ABILITY_CODES/BASE_ON_DRAW_PARRYING",
         "BASE_CARD_ABILITY_CODES/BASE_ON_LOSING_PARRYING",
+        "BASE_CARD_ABILITY_CODES/BASE_ON_SUCCEED_AREA_ATTACK",
+        "BASE_CARD_ABILITY_CODES/BASE_ON_SUCCESS_ATTACK",
         "BASE_CARD_ABILITY_CODES/BASE_ON_WIN_PARRING_DEFENSE",
         "BASE_CARD_ABILITY_CODES/BASE_ON_WIN_PARRYING",
-        "BASE_CARD_ABILITY_CODES/BASE_BEFORE_GIVE_DAMAGE",
-        "BASE_CARD_ABILITY_CODES/BASE_BEFORE_ROLL_DICE"
+        "DICE_ABILITY_CODES",
+        "STATE_BLOCKS/DECLARE_COUNTER",
+        "GAME_API_DICE"
     ],
-    "kr":[
+    "kr": [
         "전투 책장 효과 기반 블록",
         "전투 책장에 효과를 추가하기위한 기반 블록입니다",
         "효과 ID#CUSTOM_ABILITY"
     ],
-    "en":[
+    "en": [
         "Combat Bookshelf Ability Base Block",
         "Base block for adding Combat Bookshelf Ability",
         "Ability ID#CUSTOM_ABILITY"
     ],
-    "jp":[
+    "jp": [
         "Combat Bookshelf Ability Base Block",
         "Base block for adding Combat Bookshelf Ability",
         "Ability ID#CUSTOM_ABILITY"
     ],
-    "cn":[
-        "Combat Bookshelf Ability Base Block",
-        "Base block for adding Combat Bookshelf Ability",
-        "Ability ID#CUSTOM_ABILITY"
+    "cn": [
+        "单颗骰子效果基础块",
+        "为单颗骰子创建脚本。填写脚本后缀，并在战斗书页的对应骰子Script中使用同名后缀；命中、拼点、威力等效果接在其下。",
+        "脚本名 / 后缀#CUSTOM_ABILITY"
     ]
 }

@@ -1,0 +1,8 @@
+public override string bufActivatedText
+{
+    get
+    {
+        {{children}}
+        return base.bufActivatedText;
+    }
+}

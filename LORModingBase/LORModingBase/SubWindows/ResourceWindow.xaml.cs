@@ -21,6 +21,7 @@ namespace LORModingBase.SubWindows
         public ResourceWindow()
         {
             InitializeComponent();
+            this.Owner = Application.Current.MainWindow;
             Tools.WindowControls.LocalizeWindowControls(this, DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW);
 
             IMAGE_DIRECTORY = $"{DM.Config.CurrentWorkingDirectory}\\ArtWork";
@@ -38,12 +39,11 @@ namespace LORModingBase.SubWindows
         private void InitLbxImages()
         {
             LbxImages.Items.Clear();
-            Directory.GetFiles(IMAGE_DIRECTORY).ForEachSafe((string imagePath) =>
+            DM.Config.GetModImageResourceFiles().ForEachSafe((string imagePath) =>
             {
-                int FOUND_INDEX = imagePath.IndexOf("ArtWork");
-                if (FOUND_INDEX < 0) return;
-
-                LbxImages.Items.Add(imagePath.Substring(FOUND_INDEX + 8));
+                string relativePath = DM.Config.GetWorkspaceRelativePath(imagePath);
+                if (!string.IsNullOrEmpty(relativePath))
+                    LbxImages.Items.Add(relativePath);
             });
         }
 
@@ -70,9 +70,10 @@ namespace LORModingBase.SubWindows
                 case "BtnDeleteImage":
                     if (LbxImages.SelectedItem != null)
                     {
-                        if (File.Exists($"{IMAGE_DIRECTORY}\\{LbxImages.SelectedItem}"))
+                        string selectedPath = Path.Combine(DM.Config.CurrentWorkingDirectory, LbxImages.SelectedItem.ToString());
+                        if (File.Exists(selectedPath))
                         {
-                            File.Delete($"{IMAGE_DIRECTORY}\\{LbxImages.SelectedItem}");
+                            File.Delete(selectedPath);
                             InitLbxImages();
                         }
                     }
@@ -85,12 +86,11 @@ namespace LORModingBase.SubWindows
         private void InitLbxSounds()
         {
             LbxSounds.Items.Clear();
-            Directory.GetFiles(SOUND_DIRECTORY).ForEachSafe((string soundPath) =>
+            DM.Config.GetModSoundResourceFiles().ForEachSafe((string soundPath) =>
             {
-                int FOUND_INDEX = soundPath.IndexOf("Sounds");
-                if (FOUND_INDEX < 0) return;
-
-                LbxSounds.Items.Add(soundPath.Substring(FOUND_INDEX + 7));
+                string relativePath = DM.Config.GetWorkspaceRelativePath(soundPath);
+                if (!string.IsNullOrEmpty(relativePath))
+                    LbxSounds.Items.Add(relativePath);
             });
         }
 
@@ -117,9 +117,10 @@ namespace LORModingBase.SubWindows
                 case "BtnDeleteSound":
                     if (LbxSounds.SelectedItem != null)
                     {
-                        if (File.Exists($"{SOUND_DIRECTORY}\\{LbxSounds.SelectedItem}"))
+                        string selectedPath = Path.Combine(DM.Config.CurrentWorkingDirectory, LbxSounds.SelectedItem.ToString());
+                        if (File.Exists(selectedPath))
                         {
-                            File.Delete($"{SOUND_DIRECTORY}\\{LbxSounds.SelectedItem}");
+                            File.Delete(selectedPath);
                             InitLbxSounds();
                         }
                     }

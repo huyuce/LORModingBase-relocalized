@@ -20,6 +20,13 @@
     "Type_IF":"[조건 블록]",
     "Type_WHILE":"[반복 블록]",
     "Type_ACTION":"[행위 블록]",
+    "Type_DICE_ABILITY":"[주사위 능력 블록]",
+    "Type_CARD_SELF":"[카드 자체 능력 블록]",
+    "Type_PASSIVE":"[패시브 블록]",
+    "Type_BUFF":"[버프 블록]",
+    "Type_ANIM":"[애니메이션 블록]",
+    "Type_AUDIO":"[오디오 블록]",
+    "Type_MAP":"[맵 블록]",
 
     "%BtnAddNode_ToolTip%":"이 노드에 새로운 코드 블록을 추가하기",
     "%BtnDelete_ToolTip%":"이 블록을 삭제하기",

@@ -1,0 +1,5 @@
+public override void OnLoseParrying(global::BattleDiceBehavior behavior)
+{
+    base.OnLoseParrying(behavior);
+    {{children}}
+}

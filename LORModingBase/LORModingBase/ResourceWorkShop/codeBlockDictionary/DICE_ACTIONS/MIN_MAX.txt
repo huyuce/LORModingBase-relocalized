@@ -1,0 +1,1 @@
+behavior.ApplyDiceStatBonus(new DiceStatBonus { min = {{0}}, max = {{1}} });

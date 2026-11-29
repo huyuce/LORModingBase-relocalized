@@ -1,0 +1,15 @@
+{"usings":[],"type":["BASE"],"inputtedParameter":[],"subBlockWhiteFilter": [
+        "&GROUP_GLOBAL_PASSIVE",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],"cn": [
+        "即将受到体力伤害前",
+        "即将受到体力伤害前。这是属性查询，子链接需要返回是/否，而不是声明另一个触发时机。",
+        ""
+    ],"en":["BeforeTakeDamage Base Block","Trigger before taking damage (return true to prevent)",""],"kr":["피해를 받기 전 트리거","피해를 받기 직전에 발동 (true 반환시 피해 방지)",""],"jp":["BeforeTakeDamage Base Block","Trigger before taking damage",""]}

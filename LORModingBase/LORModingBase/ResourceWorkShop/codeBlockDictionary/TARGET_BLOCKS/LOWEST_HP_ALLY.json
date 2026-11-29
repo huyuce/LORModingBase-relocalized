@@ -1,0 +1,27 @@
+{
+    "usings": [],
+    "type": [
+        "WHILE"
+    ],
+    "inputtedParameter": [],
+    "subBlockWhiteFilter": [
+        "TARGET_BLOCKS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS"
+    ],
+    "parameterTypes": [],
+    "requiredContext": [],
+    "targetVariable": [
+        "<<0>>"
+    ],
+    "cn": [
+        "作用对象：体力比例最低的友方",
+        "从存活友方（含自身）选取当前体力占最大体力比例最低的一个，适合治疗和支援。",
+        ""
+    ]
+}

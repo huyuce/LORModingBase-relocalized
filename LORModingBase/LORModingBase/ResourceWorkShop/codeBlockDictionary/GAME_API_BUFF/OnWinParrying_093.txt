@@ -1,0 +1,5 @@
+public override void OnWinParrying(global::BattleDiceBehavior behavior)
+{
+    base.OnWinParrying(behavior);
+    {{children}}
+}

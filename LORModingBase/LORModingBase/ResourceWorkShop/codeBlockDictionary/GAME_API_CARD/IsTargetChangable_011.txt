@@ -1,0 +1,5 @@
+public override bool IsTargetChangable(global::BattleUnitModel attacker)
+{
+    {{children}}
+    return base.IsTargetChangable(attacker);
+}

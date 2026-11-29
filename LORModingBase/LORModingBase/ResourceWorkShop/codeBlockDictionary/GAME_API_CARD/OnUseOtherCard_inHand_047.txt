@@ -1,0 +1,5 @@
+public override void OnUseOtherCard_inHand(global::BattleUnitModel unit, global::BattleDiceCardModel self, global::BattlePlayingCardDataInUnitModel curCard)
+{
+    base.OnUseOtherCard_inHand(unit, self, curCard);
+    {{children}}
+}

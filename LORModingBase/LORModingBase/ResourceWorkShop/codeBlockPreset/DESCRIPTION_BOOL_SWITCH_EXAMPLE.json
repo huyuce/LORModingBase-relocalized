@@ -1,0 +1,6 @@
+{
+    "cn":["[示例]bool开关控制效果","通过bool开关控制效果是否生效。修改BASE_BOOL_SWITCH和IF_BOOL_IS_TRUE中的开关名保持一致即可。"],
+    "en":["[Example]Bool Switch Control","Control effects via boolean switch. Keep switch names consistent."],
+    "kr":["[예제]불 스위치 효과","불 스위치로 효과 제어. 스위치 이름을 일치시키세요."],
+    "jp":["[Example]Bool Switch Control","Control effects via boolean switch."]
+}

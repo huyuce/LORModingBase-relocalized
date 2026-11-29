@@ -1,0 +1,5 @@
+public override void OnDie()
+{
+    base.OnDie();
+    {{children}}
+}

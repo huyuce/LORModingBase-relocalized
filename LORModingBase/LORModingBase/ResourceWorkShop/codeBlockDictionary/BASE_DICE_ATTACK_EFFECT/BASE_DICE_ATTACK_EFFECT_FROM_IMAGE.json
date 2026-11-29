@@ -18,9 +18,9 @@
         "Base block for adding Key Page passive",
         "Image name#CUSTOM_IMAGE,Image path#CUSTOM_IMAGE_PATH"
     ],
-    "cn":[
-        "Key Page Passive Base Block",
-        "Base block for adding Key Page passive",
-        "Image name#CUSTOM_IMAGE,Image path#CUSTOM_IMAGE_PATH"
+    "cn": [
+        "图片攻击特效基础块",
+        "创建图片形式的骰子攻击特效。需要先导入图片，再将特效名称填入对应攻击效果配置；不是战斗背景或故事线图标。",
+        "图片名称#CUSTOM_IMAGE,图片路径#CUSTOM_IMAGE_PATH"
     ]
 }

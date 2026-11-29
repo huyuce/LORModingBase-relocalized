@@ -1,0 +1,8 @@
+public override bool independentBufIcon
+{
+    get
+    {
+        {{children}}
+        return base.independentBufIcon;
+    }
+}

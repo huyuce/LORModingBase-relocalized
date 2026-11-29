@@ -1,0 +1,36 @@
+[
+    [
+        "BASE_CARD_ABILITY_CODES/BASE_CARD_ABILITY",
+        "ROOT",
+        "",
+        "CodexBleed"
+    ],
+    [
+        "BASE_CARD_ABILITY_CODES/BASE_BEFORE_ROLL_DICE",
+        "ROLL",
+        "ROOT"
+    ],
+    [
+        "DICE_ACTIONS/POWER",
+        "POWER",
+        "ROLL",
+        "1"
+    ],
+    [
+        "BASE_CARD_ABILITY_CODES/BASE_ON_SUCCESS_ATTACK",
+        "HIT",
+        "ROOT"
+    ],
+    [
+        "TARGET_BLOCKS/DICE_TARGET",
+        "TARGET",
+        "HIT"
+    ],
+    [
+        "TARGET_ACTIONS/KEYWORD_NOW",
+        "BLEED",
+        "TARGET",
+        "Bleeding",
+        "2"
+    ]
+]

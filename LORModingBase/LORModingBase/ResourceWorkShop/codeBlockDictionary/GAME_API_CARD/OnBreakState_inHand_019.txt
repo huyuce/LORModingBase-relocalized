@@ -1,0 +1,5 @@
+public override void OnBreakState_inHand(global::BattleUnitModel unit, global::BattleDiceCardModel self)
+{
+    base.OnBreakState_inHand(unit, self);
+    {{children}}
+}

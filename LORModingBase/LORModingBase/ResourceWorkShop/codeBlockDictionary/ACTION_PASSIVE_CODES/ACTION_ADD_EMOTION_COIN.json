@@ -1,0 +1,5 @@
+{"usings":[],"type":["ACTION"],"inputtedParameter":["amount"],"subBlockWhiteFilter":[],"cn": [
+        "增加情感硬币（高级）",
+        "增加自身指定数值的情感硬币",
+        "增加量,数值"
+    ],"en":["Add Emotion Coin","Add emotion coins to self","Amount-amount,Amount"],"kr":["감정 코인 추가","자신에게 감정 코인 추가","증가량-amount,양"],"jp":["Add Emotion Coin","Add emotion coins","Amount-amount,Amount"]}

@@ -60,6 +60,8 @@
     "NotInputted":"Not Inputted",
 
     "%BookUniqueCards_ToolTip%":"Input unique cards that this Key Page can use",
+    "%BookPersonalCards_ToolTip%":"Select equipment pages linked to this Key Page (writes OnlyCard; battle insertion needs DLL/passive)",
+    "%BookPersonalEgoCards_ToolTip%":"Select personal EGO pages linked to this Key Page (writes OnlyCard; battle insertion needs DLL/passive)",
     "%BtnDropBooks_ToolTip%":"Input the books that will drop Key Page",
 
     "StartPlayPoint":"Light count when beginning",

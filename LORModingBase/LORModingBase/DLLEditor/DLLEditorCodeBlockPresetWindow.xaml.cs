@@ -20,6 +20,7 @@ namespace LORModingBase.DLLEditor
         public DLLEditorCodeBlockPresetWindow(Action<CodeBlockPresets> afterSelectCodeBlockPreset)
         {
             InitializeComponent();
+            this.Owner = Application.Current.MainWindow;
             Tools.WindowControls.LocalizeWindowControls(this, DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW);
             this.afterSelectCodeBlockPreset = afterSelectCodeBlockPreset;
             InitLbxSearchType(new List<string>());
@@ -49,7 +50,7 @@ namespace LORModingBase.DLLEditor
             {
                 LbxItems.Items.Clear();
                 searchedCodeBlockPresets.Clear();
-                foreach (CodeBlockPresets codeBlockPresets in CodeBlockPresetDataManagerment.loadedCodeBlockPresets)
+                foreach (CodeBlockPresets codeBlockPresets in CodeBlockPresetDataManagerment.loadedCodeBlockPresets.OrderBy(x => x.title.StartsWith("入门") ? 0 : 1).ThenBy(x => x.title))
                 {
                     string SEARCH_STR = $"{codeBlockPresets.title} - {codeBlockPresets.description}";
                     if (!string.IsNullOrEmpty(TbxSearch.Text) && !SEARCH_STR.ToLower().Replace(" ", "").Contains(TbxSearch.Text.ToLower().Replace(" ", ""))) continue;

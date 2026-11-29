@@ -1,0 +1,5 @@
+public override void AfterDiceAction(global::BattleDiceBehavior behavior)
+{
+    base.AfterDiceAction(behavior);
+    {{children}}
+}

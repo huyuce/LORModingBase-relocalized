@@ -1,0 +1,4 @@
+public override void OnUseOtherCard_inHand(BattleUnitModel unit, BattleDiceCardModel self, BattlePlayingCardDataInUnitModel curCard)
+{
+    {{children}}
+}

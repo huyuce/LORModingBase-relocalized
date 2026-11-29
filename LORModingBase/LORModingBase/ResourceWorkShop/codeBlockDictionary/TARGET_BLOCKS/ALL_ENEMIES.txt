@@ -1,0 +1,4 @@
+foreach (BattleUnitModel <<0>> in BattleObjectManager.instance.GetAliveList_opponent({{unit}}.faction))
+{
+    {{children}}
+}

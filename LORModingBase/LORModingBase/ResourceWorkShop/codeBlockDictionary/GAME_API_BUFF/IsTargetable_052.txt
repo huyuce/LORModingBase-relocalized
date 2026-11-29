@@ -1,0 +1,5 @@
+public override bool IsTargetable()
+{
+    {{children}}
+    return base.IsTargetable();
+}

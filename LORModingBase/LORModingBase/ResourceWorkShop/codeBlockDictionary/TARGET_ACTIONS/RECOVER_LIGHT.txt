@@ -1,0 +1,1 @@
+{{effectTarget}}.cardSlotDetail.RecoverPlayPoint({{0}});

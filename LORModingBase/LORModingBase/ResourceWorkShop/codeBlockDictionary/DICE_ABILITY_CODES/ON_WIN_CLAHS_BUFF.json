@@ -1,0 +1,15 @@
+{
+    "usings":["BaseMod"],"type":["DICE_ABILITY"],"inputtedParameter": [
+        "Strength",
+        "1"
+    ],"subBlockWhiteFilter":[],
+    "parameterTypes": [
+        "",
+        "nonnegative"
+    ],
+    "cn": [
+        "[拼点胜利]施加Buff",
+        "骰子拼点胜利时对目标施加Buff 这是完整时机块，直接连接到对应基础块；同一个时机通常只连接一个，多个效果请用细分时机与动作组合。",
+        "状态$&ENUM_KEY_WORD_BUF,层数"
+    ]
+}

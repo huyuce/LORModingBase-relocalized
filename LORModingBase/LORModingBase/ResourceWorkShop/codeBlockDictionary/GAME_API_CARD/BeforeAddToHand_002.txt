@@ -1,0 +1,5 @@
+public override bool BeforeAddToHand(global::BattleUnitModel unit, global::BattleDiceCardModel self)
+{
+    {{children}}
+    return base.BeforeAddToHand(unit, self);
+}

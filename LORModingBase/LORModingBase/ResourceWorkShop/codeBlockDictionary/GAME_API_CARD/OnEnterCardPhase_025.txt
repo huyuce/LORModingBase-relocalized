@@ -1,0 +1,5 @@
+public override void OnEnterCardPhase(global::BattleUnitModel unit, global::BattleDiceCardModel self)
+{
+    base.OnEnterCardPhase(unit, self);
+    {{children}}
+}

@@ -1,0 +1,6 @@
+{
+    "cn":["[示例]免疫指定Buff","免疫特定关键词的Buff效果。修改IF_BUFF_BY_KEYWORD中的关键词来选择要免疫的Buff。"],
+    "en":["[Example]Immune to Buff","Immune to specific keyword buff. Edit the keyword in IF_BUFF_BY_KEYWORD."],
+    "kr":["[예제]버프 면역","특정 키워드 버프에 면역. IF_BUFF_BY_KEYWORD에서 키워드 수정."],
+    "jp":["[Example]Immune to Buff","Immune to specific keyword buff."]
+}

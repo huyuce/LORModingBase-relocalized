@@ -1,0 +1,15 @@
+{"usings":[],"type":["BASE"],"inputtedParameter":[],"subBlockWhiteFilter": [
+        "&GROUP_GLOBAL_PASSIVE",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],"cn": [
+        "幕结束时（最终处理）",
+        "幕结束时（最终处理）。把对象、条件或动作连接到此块下；同级时机互不嵌套。",
+        ""
+    ],"en":["OnRoundEndTheLast Base Block","Trigger at the very end of round",""],"kr":["라운드 종료(최종) 트리거","라운드가 완전히 종료될 때 발동",""],"jp":["OnRoundEndTheLast Base Block","Trigger at the very end of round",""]}

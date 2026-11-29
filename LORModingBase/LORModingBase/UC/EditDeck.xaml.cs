@@ -41,7 +41,8 @@ namespace LORModingBase.UC
             LbxCards.Items.Clear();
             innerDeckNode.ActionXmlDataNodesByPath("Card", (DM.XmlDataNode cardNode) =>
             {
-                LbxCards.Items.Add(DM.FullyLoclalizedGameDescriptions.GetFullDescriptionForCard(cardNode.innerText));
+                string name = DM.ExternalModWorkspace.Describe("战斗书页", cardNode.innerText, cardNode.GetAttributesSafe("Pid"));
+                LbxCards.Items.Add(name == null ? DM.FullyLoclalizedGameDescriptions.GetFullDescriptionForCard(cardNode.innerText) : name + ":" + cardNode.innerText);
             });
         } 
         #endregion
@@ -51,6 +52,7 @@ namespace LORModingBase.UC
         /// </summary>
         private void ReflectTextChangeInTextBox(object sender, TextChangedEventArgs e)
         {
+            if (DM.Config.IsLoadingWorkspace) return;
             if (innerDeckNode == null)
                 return;
 
@@ -70,18 +72,21 @@ namespace LORModingBase.UC
             switch (btn.Name)
             {
                 case "BtnAddDeck":
-                    new SubWindows.Global_InputInfoWithSearchWindow((string selectedItem) =>
+                    new SubWindows.Global_InputInfoWithSearchWindow(null, SubWindows.InputInfoWithSearchWindow_PRESET.CARDS,
+                        (string selectedItem, string packageId) =>
                     {
-                        innerDeckNode.AddXmlInfoByPath("Card", selectedItem);
+                        innerDeckNode.AddXmlInfoByPath("Card", selectedItem,
+                            new Dictionary<string, string> { { "Pid", packageId } });
                         InitLbxCards();
                         
-                    }, SubWindows.InputInfoWithSearchWindow_PRESET.CARDS).ShowDialog();
+                    }).ShowDialog();
                     MainWindow.mainWindow.ChangeDebugLocation(MainWindow.DEBUG_LOCATION.STATIC_DECKS);
                     break;
                 case "BtnDeleteDeck":
                     if(LbxCards.SelectedItem != null)
                     {
-                        innerDeckNode.RemoveXmlInfosByPath("Card", LbxCards.SelectedItem.ToString().Split(':').Last(), deleteOnce:true);
+                        var cards = innerDeckNode.GetXmlDataNodesByPath("Card");
+                        if (LbxCards.SelectedIndex < cards.Count) innerDeckNode.subNodes.Remove(cards[LbxCards.SelectedIndex]);
                         InitLbxCards();
                     }
                     MainWindow.mainWindow.ChangeDebugLocation(MainWindow.DEBUG_LOCATION.STATIC_DECKS);

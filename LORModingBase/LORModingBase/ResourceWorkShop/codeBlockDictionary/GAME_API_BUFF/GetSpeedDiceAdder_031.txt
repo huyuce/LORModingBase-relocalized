@@ -1,0 +1,5 @@
+public override int GetSpeedDiceAdder(int speedDiceResult)
+{
+    {{children}}
+    return base.GetSpeedDiceAdder(speedDiceResult);
+}

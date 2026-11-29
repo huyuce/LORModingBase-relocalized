@@ -1,0 +1,36 @@
+[
+    [
+        "BASE_CARD_ABILITY_CODES/BASE_CARD_ABILITY",
+        "ROOT",
+        ""
+    ],
+    [
+        "BASE_CARD_ABILITY_CODES/BASE_BEFORE_ROLL_DICE",
+        "ROLL",
+        "ROOT"
+    ],
+    [
+        "COMPLEX_EXAMPLES/DICE_FORCE_RESULT",
+        "FORCE",
+        "ROLL",
+        "MAX"
+    ],
+    [
+        "BASE_CARD_ABILITY_CODES/BASE_ON_SUCCESS_ATTACK",
+        "SUCCESS",
+        "ROOT"
+    ],
+    [
+        "COMPLEX_EXAMPLES/IF_DICE_RESULT_BRANCH",
+        "BRANCH",
+        "SUCCESS",
+        "MAX"
+    ],
+    [
+        "CUSTOM_CODES/ACTION_CUSTOM_CODE",
+        "RECOVER",
+        "BRANCH",
+        "Recover HP",
+        "behavior.owner.RecoverHP(1);"
+    ]
+]

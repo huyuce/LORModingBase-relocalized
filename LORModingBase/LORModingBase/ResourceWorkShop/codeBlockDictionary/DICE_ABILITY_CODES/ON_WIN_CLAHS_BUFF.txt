@@ -1,0 +1,6 @@
+public override void OnWinParrying()
+{
+    BattleUnitModel target = base.card.target;
+    if (target != null)
+        target.bufListDetail.AddKeywordBufThisRoundByCard(KeywordBuf.{{0}}, {{1}}, base.owner);
+}

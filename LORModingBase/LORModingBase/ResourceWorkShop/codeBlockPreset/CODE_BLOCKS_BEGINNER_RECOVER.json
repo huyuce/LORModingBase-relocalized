@@ -1,0 +1,30 @@
+[
+    [
+        "BASE_PASSIVE_CODES/BASE_KEY_CARD_PASSIVE",
+        "ROOT",
+        "",
+        "930701"
+    ],
+    [
+        "BASE_PASSIVE_CODES/BASE_ON_ROUND_START",
+        "ROUND",
+        "ROOT"
+    ],
+    [
+        "TARGET_BLOCKS/SELF",
+        "SELF",
+        "ROUND"
+    ],
+    [
+        "TARGET_ACTIONS/HEAL_HP",
+        "HEAL",
+        "SELF",
+        "3"
+    ],
+    [
+        "TARGET_ACTIONS/DRAW_CARDS",
+        "DRAW",
+        "SELF",
+        "1"
+    ]
+]

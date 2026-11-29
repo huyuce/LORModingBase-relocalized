@@ -1,0 +1,4 @@
+public override void OnKill(BattleUnitModel target)
+{
+    base.owner.bufListDetail.AddKeywordBufThisRoundByEtc(KeywordBuf.{{0}}, {{1}}, base.owner);
+}

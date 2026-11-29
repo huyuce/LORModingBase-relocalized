@@ -40,6 +40,7 @@ namespace LORModingBase.UC
         /// </summary>
         private void ReflectTextChangeInTextBox(object sender, TextChangedEventArgs e)
         {
+            if (DM.Config.IsLoadingWorkspace) return;
             if (innerAbilityNode == null)
                 return;
 

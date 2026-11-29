@@ -1,0 +1,5 @@
+public override void BeforeGiveDamage(global::BattleUnitModel target)
+{
+    base.BeforeGiveDamage(target);
+    {{children}}
+}

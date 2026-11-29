@@ -1,0 +1,5 @@
+public override bool IsNullifiedPower()
+{
+    {{children}}
+    return base.IsNullifiedPower();
+}

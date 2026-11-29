@@ -1,0 +1,16 @@
+{"usings":[],"type":["IF"],"inputtedParameter":["switchName"],"subBlockWhiteFilter": [
+        "ACTION_PASSIVE_CODES",
+        "PASSIVE_EFFECT_CODES",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],"cn": [
+        "逻辑开关开启时",
+        "逻辑开关开启时时才执行子链接。同级条件分别判断；需要同时满足多个条件时，将条件逐层连接。",
+        "开关名"
+    ],"en":["[IF]Bool Is True","Check if boolean switch is true","Name-switchName,Name"],"kr":["[IF]불 스위치 참","지정된 불 스위치가 true일 때","이름-switchName,이름"],"jp":["[IF]Bool Is True","Check if boolean switch is true","Name-switchName,Name"]}

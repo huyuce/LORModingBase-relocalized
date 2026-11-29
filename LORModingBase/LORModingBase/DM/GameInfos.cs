@@ -35,8 +35,12 @@ namespace LORModingBase.DM
             #region Load story dictionary
             storyInfos.Clear();
             storyInfos["EffectInfo"] = new XmlData(DM.Config.GAME_RESOURCE_PATHS.RESOURCE_ROOT_STORY_EFFECT_INFO);
-            storyInfos["Localize"] = new XmlData(Directory.GetFiles(DM.Config.GAME_RESOURCE_PATHS.RESOURCE_ROOT_STORY_LOCALIZE)
-                .FindAll_Contains(DM.Config.config.localizeOption.ToUpper()));
+            string storyDirectory = DM.Config.GAME_RESOURCE_PATHS.RESOURCE_ROOT_STORY_LOCALIZE;
+            storyInfos["Localize"] = new XmlData(Directory.Exists(storyDirectory)
+                ? Directory.GetFiles(storyDirectory).Where(path =>
+                    path.EndsWith(".txt", StringComparison.OrdinalIgnoreCase)
+                    || path.EndsWith(".xml", StringComparison.OrdinalIgnoreCase)).ToList()
+                : new List<string>());
             #endregion
         }
 
@@ -75,9 +79,7 @@ namespace LORModingBase.DM
                 }
                 catch (Exception ex)
                 {
-                    System.Diagnostics.Debug.WriteLine(
-                        $"[LoadForGivenDirectoryRoot] 忽略目录 {dicPath}: {ex.Message}");
-                    // 这个目录数据坏了就算了，不要让整个初始化失败
+                    throw new InvalidDataException("游戏数据读取失败：" + dicPath + "\n" + ex.Message, ex);
                 }
             });
         }

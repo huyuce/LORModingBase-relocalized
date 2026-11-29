@@ -1,0 +1,32 @@
+{
+    "usings": [],
+    "type": [
+        "BASE"
+    ],
+    "inputtedParameter": [],
+    "subBlockWhiteFilter": [
+        "TARGET_BLOCKS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS",
+        "FLOW_BLOCKS",
+        "DICE_ACTIONS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "ACTION_PASSIVE_CODES/ACTION_RETURN_TRUE",
+        "ACTION_PASSIVE_CODES/ACTION_RETURN_FALSE",
+        "ACTION_PASSIVE_CODES/ACTION_RETURN_VALUE",
+        "&GROUP_GLOBAL_ABILITY"
+    ],
+    "apiSignature": [
+        "OnRollDice(global::BattleDiceBehavior)"
+    ],
+    "apiBase": [
+        "DiceCardSelfAbilityBase"
+    ],
+    "cn": [
+        "骰子掷出后 · OnRollDice(global::BattleDiceBehavior)",
+        "【整张书页·完整接口】骰子掷出后。原始签名：OnRollDice(global::BattleDiceBehavior)。先执行原版默认处理，再执行子链接。",
+        ""
+    ]
+}

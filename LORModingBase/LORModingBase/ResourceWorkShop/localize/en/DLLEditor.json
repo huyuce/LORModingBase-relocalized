@@ -20,6 +20,13 @@
     "Type_IF":"[If Block]",
     "Type_WHILE":"[While Block]",
     "Type_ACTION":"[Action Block]",
+    "Type_DICE_ABILITY":"[Dice Ability Block]",
+    "Type_CARD_SELF":"[Card Self Ability Block]",
+    "Type_PASSIVE":"[Passive Block]",
+    "Type_BUFF":"[Buff Block]",
+    "Type_ANIM":"[Animation Block]",
+    "Type_AUDIO":"[Audio Block]",
+    "Type_MAP":"[Map Block]",
 
     "%BtnAddNode_ToolTip%":"Add new code block in this node",
     "%BtnDelete_ToolTip%":"Delete code block",

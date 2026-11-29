@@ -1,0 +1,4 @@
+foreach (BattleUnitModel <<0>> in BattleObjectManager.instance.GetAliveList_random({{unit}}.faction == Faction.Player ? Faction.Enemy : Faction.Player, {{0}}))
+{
+    {{children}}
+}

@@ -1,0 +1,5 @@
+public override void OnDestroyCard(global::BattlePlayingCardDataInUnitModel card)
+{
+    base.OnDestroyCard(card);
+    {{children}}
+}

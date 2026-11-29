@@ -1,5 +1,5 @@
 ﻿using System;
-using System.IO;
+using System.Linq;
 using System.Threading;
 using System.Windows;
 
@@ -15,6 +15,7 @@ namespace LORModingBase.SubWindows
         public ExtraLogWindow()
         {
             InitializeComponent();
+            this.Owner = Application.Current.MainWindow;
             Tools.WindowControls.LocalizeWindowControls(this, DM.LANGUAGE_FILE_NAME.ETC);
 
             Tools.ThreadTools.MakeSTAThreadAndStart(() =>
@@ -23,7 +24,7 @@ namespace LORModingBase.SubWindows
                 {
                     try
                     {
-                        string INFO_LOG = File.ReadAllText($"{DM.Config.config.LORFolderPath}\\LibraryOfRuina_Data\\BaseMods\\debugLogMessage.txt");
+                        string INFO_LOG = Tools.GameLog.ReadTail(Tools.GameLog.PlayerLogPath);
                         Tools.ThreadTools.ExecuteSafeUIUpdate(() =>
                         {
                             TbxLogInfo.Text = INFO_LOG;
@@ -36,7 +37,9 @@ namespace LORModingBase.SubWindows
 
                     try
                     {
-                        string ERROR_LOG = File.ReadAllText($"{DM.Config.config.LORFolderPath}\\LibraryOfRuina_Data\\BaseMods\\debugErrorMessage.txt");
+                        string ERROR_LOG = string.Join("\n", Tools.GameLog.ReadTail(Tools.GameLog.PlayerLogPath).Split('\n')
+                            .Where(line => line.IndexOf("error", StringComparison.OrdinalIgnoreCase) >= 0
+                                || line.IndexOf("exception", StringComparison.OrdinalIgnoreCase) >= 0));
                         Tools.ThreadTools.ExecuteSafeUIUpdate(() =>
                         {
                             TbxLogError.Text = ERROR_LOG;

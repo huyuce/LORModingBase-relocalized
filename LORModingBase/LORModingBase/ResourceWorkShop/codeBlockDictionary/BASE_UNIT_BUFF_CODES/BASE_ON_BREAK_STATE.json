@@ -2,8 +2,16 @@
     "usings":[],
     "type":["BASE"],
     "inputtedParameter":[],
-    "subBlockWhiteFilter":[
-        "&GROUP_GLOBAL_BUFF"
+    "subBlockWhiteFilter": [
+        "&GROUP_GLOBAL_BUFF",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
     ],
     "kr":[
         "흐트러짐 상태면 기반 블록",
@@ -20,9 +28,9 @@
         "Base block for invoking action when entering in a broken state",
         ""
     ],
-    "cn":[
-        "Break State Block",
-        "Base block for invoking action when entering in a broken state",
+    "cn": [
+        "自身陷入混乱时",
+        "自身陷入混乱时。把对象、条件或动作连接到此块下；同级时机互不嵌套。",
         ""
     ]
 }

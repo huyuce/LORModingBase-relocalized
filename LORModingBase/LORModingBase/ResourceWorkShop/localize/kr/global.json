@@ -43,6 +43,8 @@
     "%LblSelectedItemLists%":"선택된 항목들",
 
     "ONLY_CARD_TITLE":"핵심 책장이 사용할 수 있는 유일 책장들을 선택",
+    "PERSONAL_CARD_TITLE":"핵심 책장에 묶을 장착 책장들을 선택",
+    "PERSONAL_EGO_CARD_TITLE":"핵심 책장에 묶을 개인용 EGO 책장들을 선택",
     "DROP_BOOK_TITLE":"핵심 책장을 드롭하는 책들을 선택",
     "DROP_TABLE_TITLE":"전투 책장을 드롭하는 책들을 선택",
 

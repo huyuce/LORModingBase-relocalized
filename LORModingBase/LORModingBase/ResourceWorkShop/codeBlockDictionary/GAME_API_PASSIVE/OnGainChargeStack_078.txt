@@ -1,0 +1,5 @@
+public override void OnGainChargeStack()
+{
+    base.OnGainChargeStack();
+    {{children}}
+}

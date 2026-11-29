@@ -2,9 +2,17 @@
     "usings":[],
     "type":["IF"],
     "inputtedParameter":[">=", "25"],
-    "subBlockWhiteFilter":[
+    "subBlockWhiteFilter": [
         "&GROUP_GLOBAL_PASSIVE",
-        "&GROUP_GLOBAL_PASSIVE_BEHAVIOR"
+        "&GROUP_GLOBAL_PASSIVE_BEHAVIOR",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
     ],
     "kr":[
         "상대방의 흐트러짐을 %로 비교하는 조건 블록 입니다",
@@ -21,9 +29,9 @@
         "Compare Break number with the percentage of target",
         "Compare$&ENUM_COMPARE,n"
     ],
-    "cn":[
-        "Compare Break number with the percentage of target",
-        "Compare Break number with the percentage of target",
-        "Compare$&ENUM_COMPARE,n"
+    "cn": [
+        "本次骰子目标混乱抗性比例满足条件",
+        "本次骰子目标混乱抗性比例满足条件时才执行子链接。同级条件分别判断；需要同时满足多个条件时，将条件逐层连接。 百分比阈值按0～100填写。 需要时机提供本次骰子参数。",
+        "比较$&ENUM_COMPARE,比例/阈值"
     ]
 }

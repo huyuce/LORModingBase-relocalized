@@ -1,0 +1,32 @@
+{
+    "usings": [],
+    "type": [
+        "BASE"
+    ],
+    "inputtedParameter": [],
+    "subBlockWhiteFilter": [
+        "TARGET_BLOCKS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS",
+        "FLOW_BLOCKS",
+        "DICE_ACTIONS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "ACTION_PASSIVE_CODES/ACTION_RETURN_TRUE",
+        "ACTION_PASSIVE_CODES/ACTION_RETURN_FALSE",
+        "ACTION_PASSIVE_CODES/ACTION_RETURN_VALUE",
+        "&GROUP_GLOBAL_BUFF"
+    ],
+    "apiSignature": [
+        "BreakDmgFactor(int,global::DamageType,global::KeywordBuf)"
+    ],
+    "apiBase": [
+        "BattleUnitBuf"
+    ],
+    "cn": [
+        "查询：混乱伤害倍率 · BreakDmgFactor(int,global::DamageType,global::KeywordBuf)",
+        "【状态·完整接口】查询：混乱伤害倍率。原始签名：BreakDmgFactor(int,global::DamageType,global::KeywordBuf)。未通过子链接返回自定义值时，保留原版返回结果。返回类型：float。",
+        ""
+    ]
+}

@@ -1,0 +1,17 @@
+{
+    "usings": [],
+    "type": [
+        "ACTION"
+    ],
+    "inputtedParameter": [],
+    "subBlockWhiteFilter": [],
+    "parameterTypes": [],
+    "requiredContext": [
+        "behavior"
+    ],
+    "cn": [
+        "本次骰子不受威力加减",
+        "设置当前骰子忽略威力修正。它不会自动改变骰子原始范围。",
+        ""
+    ]
+}

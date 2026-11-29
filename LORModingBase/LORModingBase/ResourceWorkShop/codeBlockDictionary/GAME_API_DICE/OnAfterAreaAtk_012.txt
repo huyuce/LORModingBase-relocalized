@@ -1,0 +1,5 @@
+public override void OnAfterAreaAtk(global::System.Collections.Generic.List<global::BattleUnitModel> damagedList, global::System.Collections.Generic.List<global::BattleUnitModel> defensedList)
+{
+    base.OnAfterAreaAtk(damagedList, defensedList);
+    {{children}}
+}

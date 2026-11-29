@@ -2,9 +2,17 @@
     "usings":[],
     "type":["BASE"],
     "inputtedParameter":[],
-    "subBlockWhiteFilter":[
+    "subBlockWhiteFilter": [
         "&GROUP_GLOBAL_BUFF",
-        "ACTION_UNIT_BUFF_CODES/ACTION_DAMAGE_REDUCTION"
+        "ACTION_UNIT_BUFF_CODES/ACTION_DAMAGE_REDUCTION",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
     ],
     "kr":[
         "데미지 경감 기반 블록",
@@ -21,9 +29,9 @@
         "Damage can be reduced by returned value",
         ""
     ],
-    "cn":[
-        "Damage Reduction Block",
-        "Damage can be reduced by returned value",
+    "cn": [
+        "查询固定伤害减免",
+        "查询固定伤害减免。这是属性查询，子链接需要返回数值，而不是声明另一个触发时机。",
         ""
     ]
 }

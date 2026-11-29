@@ -1,0 +1,5 @@
+public override bool AllowTargetChanging(global::BattleUnitModel attacker, int myCardSlotIdx)
+{
+    {{children}}
+    return base.AllowTargetChanging(attacker, myCardSlotIdx);
+}

@@ -18,9 +18,9 @@
         "You can escape the loop. It will be useful if you use it with IF block",
         ""
     ],
-    "cn":[
-        "Loop escape block",
-        "You can escape the loop. It will be useful if you use it with IF block",
+    "cn": [
+        "退出当前循环",
+        "高级功能：需要自己填写C#代码；不熟悉C#时请使用有中文说明的时机、作用对象、条件和动作。",
         ""
     ]
 }

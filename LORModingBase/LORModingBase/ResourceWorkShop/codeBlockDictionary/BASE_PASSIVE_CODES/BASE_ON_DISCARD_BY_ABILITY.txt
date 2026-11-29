@@ -1,0 +1,4 @@
+public override void OnDiscardByAbility(List<BattleDiceCardModel> cards)
+{
+    {{children}}
+}

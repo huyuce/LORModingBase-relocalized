@@ -17,8 +17,18 @@
         public bool isLogPlusMod = false;
 
         public bool isDeveloperMode = false;
+        public bool isFirstLaunch = true;
 
-        public string localizeOption = "kr";
+        public string localizeOption = "cn";
+
+        public bool preferLocalizeText = true;
+
+        public string criticalPageTextMode = "Data";
+        public string cardTextMode = "Data";
+        public string stageTextMode = "Data";
+        public string enemyTextMode = "Data";
+        public string dropBookTextMode = "Data";
+        public string passiveTextMode = "cn";
 
         public string nameSpaceToUse = "LOR_Moding_Base";
     }

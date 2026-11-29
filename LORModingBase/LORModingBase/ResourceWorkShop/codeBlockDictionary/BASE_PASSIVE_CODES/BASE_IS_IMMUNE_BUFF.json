@@ -1,0 +1,15 @@
+{"usings":[],"type":["BASE"],"inputtedParameter":[],"subBlockWhiteFilter": [
+        "&GROUP_GLOBAL_PASSIVE",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],"cn": [
+        "查询是否免疫指定状态",
+        "查询是否免疫指定状态。这是属性查询，子链接需要返回是/否，而不是声明另一个触发时机。",
+        ""
+    ],"en":["Immune to Buff","Check if immune to a keyword buff",""],"kr":["버프 면역 확인","특정 키워드 버프에 면역인지 확인",""],"jp":["Immune to Buff","Check immune to keyword buff",""]}

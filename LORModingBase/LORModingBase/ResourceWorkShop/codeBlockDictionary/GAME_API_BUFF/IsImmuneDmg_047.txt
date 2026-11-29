@@ -1,0 +1,5 @@
+public override bool IsImmuneDmg(global::DamageType type, global::KeywordBuf keyword)
+{
+    {{children}}
+    return base.IsImmuneDmg(type, keyword);
+}

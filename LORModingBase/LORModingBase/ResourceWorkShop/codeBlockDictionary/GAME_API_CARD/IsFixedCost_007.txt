@@ -1,0 +1,5 @@
+public override bool IsFixedCost()
+{
+    {{children}}
+    return base.IsFixedCost();
+}

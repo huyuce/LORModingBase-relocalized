@@ -1,0 +1,29 @@
+[
+    [
+        "BASE_PASSIVE_CODES/BASE_KEY_CARD_PASSIVE",
+        "ROOT",
+        ""
+    ],
+    [
+        "BASE_PASSIVE_CODES/BASE_SPEED_DICE_NUM_ADDER",
+        "SPEED",
+        "ROOT"
+    ],
+    [
+        "COMPLEX_EXAMPLES/IF_ALLY_BREAK_STATE",
+        "CONDITION",
+        "SPEED"
+    ],
+    [
+        "COMPLEX_EXAMPLES/ACTION_SPEED_DICE_ADD",
+        "ADD_SPEED",
+        "CONDITION",
+        "1"
+    ],
+    [
+        "ACTION_PASSIVE_CODES/ACTION_RETURN_VALUE",
+        "OTHERWISE",
+        "SPEED",
+        "0"
+    ]
+]

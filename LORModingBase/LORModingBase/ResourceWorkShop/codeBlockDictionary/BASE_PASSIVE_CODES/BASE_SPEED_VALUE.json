@@ -1,0 +1,19 @@
+{
+    "usings": [],
+    "type": [
+        "BASE"
+    ],
+    "inputtedParameter": [
+        "1"
+    ],
+    "subBlockWhiteFilter": [],
+    "parameterTypes": [
+        "int"
+    ],
+    "requiredContext": [],
+    "cn": [
+        "被动：速度骰子数值加成",
+        "每颗速度骰子返回固定数值加成，区别于增加速度骰子数量。",
+        "速度数值增减"
+    ]
+}

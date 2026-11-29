@@ -1,0 +1,4 @@
+if ({{effectTarget}}.IsBreakLifeZero())
+{
+    {{children}}
+}

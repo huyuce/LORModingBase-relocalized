@@ -1,0 +1,1 @@
+private int _codexCounter_{{0}} = {{1}};

@@ -1,0 +1,8 @@
+public override bool isInvincible
+{
+    get
+    {
+        {{children}}
+        return base.isInvincible;
+    }
+}

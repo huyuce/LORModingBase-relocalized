@@ -1,0 +1,8 @@
+public override bool isStraighten
+{
+    get
+    {
+        {{children}}
+        return base.isStraighten;
+    }
+}

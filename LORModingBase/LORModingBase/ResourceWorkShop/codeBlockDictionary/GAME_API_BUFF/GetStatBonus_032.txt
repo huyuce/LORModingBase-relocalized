@@ -1,0 +1,5 @@
+public override global::StatBonus GetStatBonus()
+{
+    {{children}}
+    return base.GetStatBonus();
+}

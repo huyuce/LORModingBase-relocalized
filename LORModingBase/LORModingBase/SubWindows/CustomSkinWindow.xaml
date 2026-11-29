@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:LORModingBase.SubWindows"
         mc:Ignorable="d"
-        Title="커스텀 스킨 생성 윈도우" Height="600" Width="1500" WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize" Icon="../Resources/icon.png">
+        Title="커스텀 스킨 생성 윈도우" Height="600" Width="1550" WindowStartupLocation="CenterOwner" ResizeMode="CanMinimize" Icon="../Resources/icon.png">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="670*"/>

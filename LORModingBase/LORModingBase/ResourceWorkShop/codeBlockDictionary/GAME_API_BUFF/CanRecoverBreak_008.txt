@@ -1,0 +1,5 @@
+public override bool CanRecoverBreak(int amount)
+{
+    {{children}}
+    return base.CanRecoverBreak(amount);
+}

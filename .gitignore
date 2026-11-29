@@ -336,5 +336,19 @@ ASALocalRun/
 # Local History for Visual Studio
 .localhistory/
 
+# Generated release archives and regression artifacts
+/outputs/
+/发布版本-*/
+/LORModingBase-relocalized-*.zip*
+
+# 本地反编译资料、工坊样例与原始发布，仅用于兼容性研究
+/LOR_Assembly-CSharp/
+/workshop/
+/原始发布/
+/Localize/
+
+# 历史运行目录中的预设副本，正式资源位于 ResourceWorkShop/codeBlockPreset
+/LORModingBase/LORModingBase/codeBlockPreset/
+
 # BeatPulse healthcheck temp database
 healthchecksdb

@@ -1,0 +1,26 @@
+{
+    "usings":["BaseMod"],
+    "type":["BUFF"],
+    "inputtedParameter": [
+        "1"
+    ],
+    "subBlockWhiteFilter":[],
+    "kr":[
+        "중첩당 공격력 증가",
+        "중첩당 공격 위력이 증가하는 버프",
+        "증가율-ratePerStack,스택당 증가율(%)"
+    ],
+    "en":[
+        "ATK Up Per Stack",
+        "Buff that increases attack power per stack",
+        "Rate-ratePerStack,Rate per stack(%)"
+    ],
+    "parameterTypes": [
+        "nonnegative"
+    ],
+    "cn": [
+        "状态：每层增加体力伤害百分比",
+        "在状态的造成伤害前钩子中，按当前层数乘以百分比增加本次骰子伤害，不会清空层数。",
+        "每层百分比"
+    ]
+}

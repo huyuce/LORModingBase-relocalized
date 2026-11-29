@@ -1,0 +1,21 @@
+{
+    "usings": [],
+    "type": [
+        "ACTION"
+    ],
+    "inputtedParameter": [
+        "1"
+    ],
+    "subBlockWhiteFilter": [],
+    "parameterTypes": [
+        "nonnegative"
+    ],
+    "requiredContext": [
+        "effectTarget"
+    ],
+    "cn": [
+        "对对象造成额外体力伤害",
+        "以被动伤害类型结算，不是一次新的骰子攻击。伤害来源为能力持有者。",
+        "数值"
+    ]
+}

@@ -1,0 +1,21 @@
+{
+    "usings":["Battle.DiceAttackEffect"],
+    "type":["ANIM"],
+    "inputtedParameter":["hitCount","actionDetail","effectRes","hitInterval"],
+    "subBlockWhiteFilter":[],
+    "kr":[
+        "다단히트 애니메이션",
+        "승리시 다단히트 애니메이션을 재생합니다",
+        "히트 횟수-hitCount$액션 디테일-actionDetail$이펙트-effectRes$히트 간격-hitInterval,히트/액션/이펙트/간격"
+    ],
+    "en":[
+        "Multi-Hit Animation",
+        "Play multi-hit animation on win",
+        "Hit Count-hitCount$Action Detail-actionDetail$Effect-effectRes$Interval-hitInterval,Hits/Action/Effect/Interval"
+    ],
+    "cn": [
+        "多段攻击动画",
+        "拼点胜利时播放多段攻击动画序列",
+        "攻击段数$动作类型-actionDetail$特效资源-effectRes$攻击间隔-hitInterval,段数/动作/特效/间隔"
+    ]
+}

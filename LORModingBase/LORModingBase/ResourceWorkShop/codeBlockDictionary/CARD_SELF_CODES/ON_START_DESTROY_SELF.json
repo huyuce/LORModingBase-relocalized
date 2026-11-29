@@ -1,0 +1,37 @@
+{
+    "usings":[],
+    "type":["CARD_SELF"],
+    "inputtedParameter": [
+        ""
+    ],
+    "subBlockWhiteFilter": [
+        "DICE_ABILITY_CODES",
+        "CARD_SELF_CODES",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],
+    "kr":[
+        "[전투 시작]특수 발동",
+        "[전투 시작]이 카드를 파기하고 추가 효과를 발동합니다",
+        "추가 효과 코드-extraAction,추가 효과(코드블록 경로)"
+    ],
+    "en":[
+        "[On Start]Special Activation",
+        "[On Start]Destroy this card and trigger extra effect",
+        "Extra Action-extraAction,Extra Action (code block path)"
+    ],
+    "parameterTypes": [
+        ""
+    ],
+    "cn": [
+        "[战斗开始]特殊发动",
+        "[战斗开始]销毁本书页并触发额外效果 这是完整时机块，直接连接到对应基础块；同一个时机通常只连接一个，多个效果请用细分时机与动作组合。",
+        "额外C#语句（高级，可留空）"
+    ]
+}

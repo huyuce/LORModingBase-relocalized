@@ -1,0 +1,41 @@
+{
+    "usings": [],
+    "type": [
+        "IF"
+    ],
+    "inputtedParameter": [
+        "Burn"
+    ],
+    "subBlockWhiteFilter": [
+        "ACTION_PASSIVE_CODES/ACTION_RETURN_TRUE",
+        "ACTION_PASSIVE_CODES/ACTION_RETURN_FALSE",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],
+    "cn": [
+        "自身持有指定关键词状态",
+        "自身持有指定关键词状态时才执行子链接。同级条件分别判断；需要同时满足多个条件时，将条件逐层连接。",
+        "Buff关键词"
+    ],
+    "en": [
+        "[IF]Check Buff Keyword",
+        "Check if the buff matches a specific keyword",
+        "Keyword-buffKeyword,Keyword"
+    ],
+    "kr": [
+        "[IF]버프 키워드 확인",
+        "버프가 특정 키워드인지 확인",
+        "키워드-buffKeyword,키워드"
+    ],
+    "jp": [
+        "[IF]Check Buff Keyword",
+        "Check buff keyword",
+        "Keyword-buffKeyword,Keyword"
+    ]
+}

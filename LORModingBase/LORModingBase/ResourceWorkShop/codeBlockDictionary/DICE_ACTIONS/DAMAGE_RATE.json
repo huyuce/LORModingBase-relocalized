@@ -1,0 +1,23 @@
+{
+    "usings": [],
+    "type": [
+        "ACTION"
+    ],
+    "inputtedParameter": [
+        "20",
+        "20"
+    ],
+    "subBlockWhiteFilter": [],
+    "parameterTypes": [
+        "int",
+        "int"
+    ],
+    "requiredContext": [
+        "behavior"
+    ],
+    "cn": [
+        "本次骰子伤害百分比增减",
+        "填20代表额外增加20%的体力/混乱伤害；填-20代表减少20%。通常连接在造成伤害前。",
+        "体力伤害增减（%）,混乱伤害增减（%）"
+    ]
+}

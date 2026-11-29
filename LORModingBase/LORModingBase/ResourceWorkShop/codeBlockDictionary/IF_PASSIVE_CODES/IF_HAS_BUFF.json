@@ -1,0 +1,16 @@
+{"usings":[],"type":["IF"],"inputtedParameter":["buffKeyword"],"subBlockWhiteFilter": [
+        "ACTION_PASSIVE_CODES",
+        "PASSIVE_EFFECT_CODES",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],"cn": [
+        "自身持有指定关键词状态",
+        "自身持有指定关键词状态时才执行子链接。同级条件分别判断；需要同时满足多个条件时，将条件逐层连接。",
+        "Buff关键词"
+    ],"en":["[IF]Has Buff","Check if self has a specific keyword buff","Buff Keyword-buffKeyword,Buff Keyword"],"kr":["[IF]버프 보유 확인","자신이 특정 키워드 버프를 보유하고 있는지 확인","버프 키워드-buffKeyword,버프 키워드"],"jp":["[IF]Has Buff","Check if self has specific buff","Buff Keyword-buffKeyword,Buff Keyword"]}

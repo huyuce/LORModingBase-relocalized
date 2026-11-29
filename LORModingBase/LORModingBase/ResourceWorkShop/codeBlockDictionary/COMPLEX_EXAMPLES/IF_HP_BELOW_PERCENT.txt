@@ -1,0 +1,4 @@
+if (base.owner.hp {{1}} (base.owner.MaxHp * {{0}} / 100f))
+{
+    {{2}}
+}

@@ -1,0 +1,16 @@
+{"usings":[],"type":["IF"],"inputtedParameter":["threshold","comparer"],"subBlockWhiteFilter": [
+        "ACTION_PASSIVE_CODES",
+        "PASSIVE_EFFECT_CODES",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],"cn": [
+        "自身速度骰子数量满足条件",
+        "自身速度骰子数量满足条件时才执行子链接。同级条件分别判断；需要同时满足多个条件时，将条件逐层连接。 需要时机提供本次骰子参数。",
+        "数量阈值,比较符"
+    ],"en":["[IF]Speed Dice Count","Check if speed dice count meets threshold","Threshold-threshold$Compare-comparer,Threshold/Compare"],"kr":["[IF]속도 주사위 개수 비교","속도 주사위 개수가 조건을 만족하는지 확인","기준치-threshold$비교-comparer,기준치/비교"],"jp":["[IF]Speed Dice Count","Check speed dice count","Threshold-threshold$Compare-comparer,Threshold/Compare"]}

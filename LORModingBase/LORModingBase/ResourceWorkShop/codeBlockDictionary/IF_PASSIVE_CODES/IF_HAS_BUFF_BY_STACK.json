@@ -1,0 +1,16 @@
+{"usings":[],"type":["IF"],"inputtedParameter":["buffKeyword","threshold","comparer"],"subBlockWhiteFilter": [
+        "ACTION_PASSIVE_CODES",
+        "PASSIVE_EFFECT_CODES",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],"cn": [
+        "自身状态层数满足条件",
+        "自身状态层数满足条件时才执行子链接。同级条件分别判断；需要同时满足多个条件时，将条件逐层连接。",
+        "Buff关键词,层数阈值,比较符"
+    ],"en":["[IF]Buff Stack Compare","Check if specific buff stack meets threshold","Buff-buffKeyword$Stack-threshold$Compare-comparer,Buff/Stack/Compare"],"kr":["[IF]버프 스택 비교","특정 버프의 스택이 기준치에 도달했는지 확인","버프-buffKeyword$스택-threshold$비교-comparer,버프/스택/비교"],"jp":["[IF]Buff Stack Compare","Check buff stack threshold","Buff-buffKeyword$Stack-threshold$Compare-comparer,Buff/Stack/Compare"]}

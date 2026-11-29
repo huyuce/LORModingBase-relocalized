@@ -1,0 +1,5 @@
+public override void OnEndOneSideVictim(global::BattlePlayingCardDataInUnitModel attackerCard)
+{
+    base.OnEndOneSideVictim(attackerCard);
+    {{children}}
+}

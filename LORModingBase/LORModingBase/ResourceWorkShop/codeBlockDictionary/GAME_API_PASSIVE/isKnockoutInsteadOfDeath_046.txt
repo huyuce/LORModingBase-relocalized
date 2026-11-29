@@ -1,0 +1,8 @@
+public override bool isKnockoutInsteadOfDeath
+{
+    get
+    {
+        {{children}}
+        return base.isKnockoutInsteadOfDeath;
+    }
+}

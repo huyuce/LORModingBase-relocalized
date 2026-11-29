@@ -2,9 +2,18 @@
     "usings":[],
     "type":["BASE"],
     "inputtedParameter":[],
-    "subBlockWhiteFilter":[
+    "subBlockWhiteFilter": [
         "&GROUP_GLOBAL_PASSIVE",
-        "&GROUP_GLOBAL_PASSIVE_BEHAVIOR"],
+        "&GROUP_GLOBAL_PASSIVE_BEHAVIOR",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],
     "kr":[
         "데미지를 받은 경우 기반 블록",
         "데미지를 받은 경우  액션를 발생시키기 위한 기반 블록입니다",
@@ -20,9 +29,9 @@
         "Base block for invoking action when damage is taken by the enemy",
         ""
     ],
-    "cn":[
-        "Take a damage Base Block",
-        "Base block for invoking action when damage is taken by the enemy",
+    "cn": [
+        "受到骰子攻击伤害时",
+        "受到骰子攻击伤害时。把对象、条件或动作连接到此块下；同级时机互不嵌套。 此时提供behavior（本次骰子），可连接骰子属性与目标相关效果。",
         ""
     ]
 }

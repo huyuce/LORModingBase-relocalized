@@ -1,0 +1,26 @@
+{
+    "usings":["BaseMod"],
+    "type":["BUFF"],
+    "inputtedParameter": [
+        "1"
+    ],
+    "subBlockWhiteFilter":[],
+    "kr":[
+        "중첩당 방어력 감소",
+        "중첩당 방어 위력이 감소하는 버프",
+        "감소율-ratePerStack,스택당 감소율(%)"
+    ],
+    "en":[
+        "DEF Down Per Stack",
+        "Buff that decreases defense per stack",
+        "Rate-ratePerStack,Rate per stack(%)"
+    ],
+    "parameterTypes": [
+        "nonnegative"
+    ],
+    "cn": [
+        "状态：每层增加承受伤害百分比",
+        "每层使承受体力伤害的倍率增加指定百分比，区别于改变抗性或减去防御骰子点数。",
+        "每层百分比"
+    ]
+}

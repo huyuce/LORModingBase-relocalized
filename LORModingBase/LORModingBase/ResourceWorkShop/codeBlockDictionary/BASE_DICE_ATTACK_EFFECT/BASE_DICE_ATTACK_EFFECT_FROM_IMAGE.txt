@@ -3,7 +3,16 @@ public class DiceAttackEffect_{{0}} : DiceAttackEffect
     public override void Initialize(BattleUnitView self, BattleUnitView target, float destroyTime)
     {
         Texture2D texture = new Texture2D(2, 2);
-        texture.LoadImage(File.ReadAllBytes(UnityEngine.Application.dataPath + "/BaseMods" + "{{1}}"));
+        string relativePath = "{{1}}".Replace('\\', '/');
+        if (relativePath.StartsWith("/"))
+        {
+            relativePath = relativePath.TrimStart('/');
+            relativePath = relativePath.Substring(relativePath.IndexOf('/') + 1);
+        }
+        string root = Path.GetDirectoryName(Uri.UnescapeDataString(new UriBuilder(Assembly.GetExecutingAssembly().CodeBase).Path));
+        if (Path.GetFileName(root).Equals("Assemblies", StringComparison.OrdinalIgnoreCase))
+            root = Directory.GetParent(root).FullName;
+        texture.LoadImage(File.ReadAllBytes(Path.Combine(root, relativePath.Replace('/', Path.DirectorySeparatorChar))));
         this.spr.sprite = Sprite.Create(texture, new Rect(0.0f, 0.0f, texture.width, texture.height), new Vector2(0.5f, 0.5f));
         base.Initialize(self, target, destroyTime);
     }

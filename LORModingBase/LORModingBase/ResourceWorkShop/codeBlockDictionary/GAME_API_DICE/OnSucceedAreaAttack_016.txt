@@ -1,0 +1,5 @@
+public override void OnSucceedAreaAttack(global::BattleUnitModel target)
+{
+    base.OnSucceedAreaAttack(target);
+    {{children}}
+}

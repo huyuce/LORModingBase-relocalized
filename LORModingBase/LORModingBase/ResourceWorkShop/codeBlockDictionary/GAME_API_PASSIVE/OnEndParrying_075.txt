@@ -1,0 +1,5 @@
+public override void OnEndParrying(global::BattlePlayingCardDataInUnitModel curCard)
+{
+    base.OnEndParrying(curCard);
+    {{children}}
+}

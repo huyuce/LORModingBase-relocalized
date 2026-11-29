@@ -1,0 +1,24 @@
+[
+    [
+        "BASE_CARD_ABILITY_SELF_CODES/BASE_DICE_CARD_SELF_ABILITY",
+        "ROOT",
+        "",
+        "CodexRetain"
+    ],
+    [
+        "BASE_CARD_ABILITY_SELF_CODES/BASE_ON_ROUND_START_IN_HAND",
+        "HAND",
+        "ROOT"
+    ],
+    [
+        "TARGET_BLOCKS/SELF",
+        "SELF",
+        "HAND"
+    ],
+    [
+        "TARGET_ACTIONS/HEAL_HP",
+        "HEAL",
+        "SELF",
+        "2"
+    ]
+]

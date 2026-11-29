@@ -1,0 +1,32 @@
+{
+    "usings": [],
+    "type": [
+        "IF"
+    ],
+    "inputtedParameter": [
+        "<=",
+        "50"
+    ],
+    "subBlockWhiteFilter": [
+        "TARGET_BLOCKS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS"
+    ],
+    "parameterTypes": [
+        "",
+        "percent"
+    ],
+    "requiredContext": [
+        "effectTarget"
+    ],
+    "cn": [
+        "对象体力比例满足条件",
+        "按当前体力/最大体力比较；例如“≤ 50”代表半血及以下。",
+        "比较$&ENUM_COMPARE,百分比"
+    ]
+}

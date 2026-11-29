@@ -1,0 +1,6 @@
+{
+    "cn":["[示例]无敌被动","所有受到的伤害降低99999点（等效无敌）。修改ACTION_RETURN_VALUE的数值可调整减伤量。"],
+    "en":["[Example]Invincible Passive","All damage reduced by 99999 (effectively invincible). Adjust the return value."],
+    "kr":["[예제]무적 패시브","모든 피해를 99999 감소시킵니다(무적). 반환값 조정 가능."],
+    "jp":["[Example]Invincible Passive","All damage reduced by 99999."]
+}

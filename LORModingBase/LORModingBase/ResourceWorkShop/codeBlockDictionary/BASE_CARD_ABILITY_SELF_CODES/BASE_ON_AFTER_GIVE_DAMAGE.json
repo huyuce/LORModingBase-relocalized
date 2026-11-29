@@ -2,7 +2,17 @@
     "usings":[],
     "type":["BASE"],
     "inputtedParameter":[],
-    "subBlockWhiteFilter":["&GROUP_GLOBAL_ABILITY"],
+    "subBlockWhiteFilter": [
+        "&GROUP_GLOBAL_ABILITY",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],
     "kr":[
         "데미지를 줄 시 트리거 기반 블록",
         "데미지를 줄 시 액션를 발생시키기 위한 기반 블록입니다",
@@ -18,9 +28,9 @@
         "Base block for invoking action when giving damage",
         ""
     ],
-    "cn":[
-        "Give Damage Base Block",
-        "Base block for invoking action when giving damage",
+    "cn": [
+        "本书页造成伤害后",
+        "本书页造成伤害后。把对象、条件或动作连接到此块下；同级时机互不嵌套。",
         ""
     ]
 }

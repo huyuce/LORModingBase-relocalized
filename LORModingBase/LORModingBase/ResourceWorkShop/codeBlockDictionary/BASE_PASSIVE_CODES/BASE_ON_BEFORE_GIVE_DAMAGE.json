@@ -1,0 +1,15 @@
+{"usings":[],"type":["BASE"],"inputtedParameter":[],"subBlockWhiteFilter": [
+        "&GROUP_GLOBAL_PASSIVE",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],"cn": [
+        "即将造成伤害前",
+        "即将造成伤害前。把对象、条件或动作连接到此块下；同级时机互不嵌套。 此时提供behavior（本次骰子），可连接骰子属性与目标相关效果。",
+        ""
+    ],"en":["BeforeGiveDamage Base Block","Trigger just before dealing damage",""],"kr":["피해를 주기 전 트리거","피해를 주기 직전에 발동",""],"jp":["BeforeGiveDamage Base Block","Trigger just before dealing damage",""]}

@@ -18,9 +18,9 @@
         "Give positive/negative emotions to owner or target",
         "Target$-owner$-target,Emotion Type$&ENUM_EMOTION_COIN_TYPE,Degree"
     ],
-    "cn":[
-        "Give positive/negative emotions to owner or target",
-        "Give positive/negative emotions to owner or target",
-        "Target$-owner$-target,Emotion Type$&ENUM_EMOTION_COIN_TYPE,Degree"
+    "cn": [
+        "增加情感硬币",
+        "增加情感硬币。执行一次动作，没有子链接；数量或数值直接填数字。需要直观选择自身、队友或敌人时，优先连接“作用对象”再使用通用目标效果。",
+        "作用单位$自身-owner$书页目标-target,硬币类型$&ENUM_EMOTION_COIN_TYPE,数值"
     ]
 }

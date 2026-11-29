@@ -17,7 +17,7 @@ namespace LORModingBase.DLLEditor
         /// Loaded code block dictionary data (Directory, Title, CodeBlock)
         /// </summary>
         public static Dictionary<string, Dictionary<string, CodeBlock>> loadedCodeBlocks = new Dictionary<string, Dictionary<string, CodeBlock>>();
-        public static string CODE_BLOCK_DICTIONARY_DIC = "./codeBlockDictionary";
+        public static string CODE_BLOCK_DICTIONARY_DIC = Path.Combine(DS.PROGRAM_PATHS.APPLICATION_DIRECTORY, "codeBlockDictionary");
 
         #region Save / Load code block dictionary data
         /// <summary>
@@ -45,21 +45,31 @@ namespace LORModingBase.DLLEditor
                             createdCodeBlock.subBlockWhiteFilter = loadedCodeBlockData["subBlockWhiteFilter"];
                         if (loadedCodeBlockData.ContainsKey("usings"))
                             createdCodeBlock.usings = loadedCodeBlockData["usings"];
+                        if (loadedCodeBlockData.ContainsKey("parameterTypes"))
+                            createdCodeBlock.parameterTypes = loadedCodeBlockData["parameterTypes"];
+                        if (loadedCodeBlockData.ContainsKey("requiredContext"))
+                            createdCodeBlock.requiredContext = loadedCodeBlockData["requiredContext"];
+                        if (loadedCodeBlockData.ContainsKey("targetVariable"))
+                            createdCodeBlock.targetVariable = loadedCodeBlockData["targetVariable"][0];
 
                         if (loadedCodeBlockData.ContainsKey("type"))
                             createdCodeBlock.type = loadedCodeBlockData["type"][0];
                         if (loadedCodeBlockData.ContainsKey("inputtedParameter"))
                             createdCodeBlock.inputtedParameterList = loadedCodeBlockData["inputtedParameter"];
 
-                        if (loadedCodeBlockData.ContainsKey(DM.Config.config.localizeOption))
+                        List<string> description = DM.LocalizeCore.GetLocalizedList(loadedCodeBlockData);
+                        if (description != null)
                         {
                             string TYPE_DESC = DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.DLL_EDITOR_INFO, $"Type_{createdCodeBlock.type}");
-                            createdCodeBlock.title = $"{TYPE_DESC}[{KEY_TO_USE}] {loadedCodeBlockData[DM.Config.config.localizeOption][0]}:{KEY_TO_USE}/{SUB_KEY_TO_USE}";
-                            createdCodeBlock.description = loadedCodeBlockData[DM.Config.config.localizeOption][1];
-                            if (string.IsNullOrEmpty(loadedCodeBlockData[DM.Config.config.localizeOption][2]))
+                            createdCodeBlock.title = $"{TYPE_DESC}[{KEY_TO_USE}] {description[0]}:{KEY_TO_USE}/{SUB_KEY_TO_USE}";
+                            createdCodeBlock.description = description[1];
+                            if (string.IsNullOrEmpty(description[2]))
                                 createdCodeBlock.parameterList = new List<string>();
                             else
-                                createdCodeBlock.parameterList = loadedCodeBlockData[DM.Config.config.localizeOption][2].Split(',').ToList();
+                                createdCodeBlock.parameterList = description[2].Split(',').ToList();
+                            createdCodeBlock.parameterList = createdCodeBlock.parameterList.Take(createdCodeBlock.inputtedParameterList.Count).ToList();
+                            while (createdCodeBlock.parameterList.Count < createdCodeBlock.inputtedParameterList.Count)
+                                createdCodeBlock.parameterList.Add("参数 " + (createdCodeBlock.parameterList.Count + 1));
                         }
 
                         string SOURCE_DATA = codeBlockFile.Replace(".json", ".txt");
@@ -147,9 +157,14 @@ namespace LORModingBase.DLLEditor
                 }
                 else
                 {
-                    CodeBlock foundCodeBlock = GetBaseBlockFromTargetPathOrTitle(targetPath);
-                    if (foundCodeBlock != null)
-                        codeBlocks.Add(foundCodeBlock);
+                    if (loadedCodeBlocks.ContainsKey(targetPath))
+                        codeBlocks.AddRange(loadedCodeBlocks[targetPath].Values);
+                    else
+                    {
+                        CodeBlock foundCodeBlock = GetBaseBlockFromTargetPathOrTitle(targetPath);
+                        if (foundCodeBlock != null)
+                            codeBlocks.Add(foundCodeBlock);
+                    }
                 }
             });
 
@@ -158,7 +173,7 @@ namespace LORModingBase.DLLEditor
                 codeBlocks.AddRange(loadedCodeBlocks["CUSTOM_CODES"].Values.ToList());
             }
              
-            return codeBlocks;
+            return codeBlocks.Distinct().ToList();
         }
 
 
@@ -191,7 +206,7 @@ namespace LORModingBase.DLLEditor
         public static List<string> GetALLLocalizedBlockType()
         {
             List<string> localizedBlockTypes = new List<string>();
-            List<string> TYPE_NAME_LIST = new List<string>() { "BASE", "IF", "WHILE", "ACTION"};
+            List<string> TYPE_NAME_LIST = new List<string>() { "BASE", "IF", "WHILE", "ACTION", "DICE_ABILITY", "CARD_SELF", "PASSIVE", "BUFF", "ANIM", "AUDIO", "MAP"};
 
             TYPE_NAME_LIST.ForEach((string TYPE_NAME) =>
             {
@@ -212,5 +227,12 @@ namespace LORModingBase.DLLEditor
         public const string IF_BLOCK = "IF";
         public const string WHILE_BLOCK = "WHILE";
         public const string ACTION_BLOCK = "ACTION";
+        public const string DICE_ABILITY_BLOCK = "DICE_ABILITY";
+        public const string CARD_SELF_BLOCK = "CARD_SELF";
+        public const string PASSIVE_BLOCK = "PASSIVE";
+        public const string BUFF_BLOCK = "BUFF";
+        public const string ANIM_BLOCK = "ANIM";
+        public const string AUDIO_BLOCK = "AUDIO";
+        public const string MAP_BLOCK = "MAP";
     }
 }

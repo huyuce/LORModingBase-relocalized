@@ -1,84 +1,240 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
-using System.Reflection;
-using System.IO;
+using UnityEngine.UI;
 using UI;
-using System.Collections.Generic;
 
 namespace {{0}}
 {
-	public class Harmony_Patch
-	{
-        public static UIStoryProgressIconSlot createdSlot_{{3}} = null;
+    public class CustomStoryLineInitializer : ModInitializer
+    {
+        public override void OnInitializeMod()
+        {
+            CustomStoryLineSupport.Initialize();
+        }
+    }
 
-		public Harmony_Patch()
-		{
-			try
-			{
-				Harmony harmony = new Harmony(id: "{{1}}");
+    public static class CustomStoryLineSupport
+    {
+        private const string PackageId = "{{2}}";
+        private const string StoryType = "{{3}}";
+        private static readonly Dictionary<UIStoryProgressPanel, UIStoryProgressIconSlot> Slots = new Dictionary<UIStoryProgressPanel, UIStoryProgressIconSlot>();
+        private static UIIconManager.IconSet cachedIcon;
+        private static Vector3 requestedPosition;
 
-                MethodInfo method = typeof(Harmony_Patch).GetMethod("UIStoryProgressPanel_SetStoryLine");
-                harmony.Patch(typeof(UIStoryProgressPanel).GetMethod("SetStoryLine", AccessTools.all), null, new HarmonyMethod(method), null, null);
-
-                method = typeof(Harmony_Patch).GetMethod("UISpriteDataManager_GetStoryIcon");
-                harmony.Patch(typeof(UISpriteDataManager).GetMethod("GetStoryIcon", AccessTools.all), new HarmonyMethod(method), null, null, null);
-            }
-			catch (Exception ex)
-			{
-				using (System.IO.StreamWriter sw = System.IO.File.AppendText(UnityEngine.Application.dataPath + "/BaseMods/errorLog_Mod.txt"))
-				{
-					sw.WriteLine(ex + ex.StackTrace);
-				}
-			}
-		}
-
-		public static void UIStoryProgressPanel_SetStoryLine(UIStoryProgressPanel __instance)
+        public static void Initialize()
         {
             try
             {
-                List<StageClassInfo> customStageInfoList = Singleton<StageClassInfoList>.Instance.recipeCondList.FindAll(x => x.storyType == "{{3}}");
-                List<UIStoryProgressIconSlot> iconList = (List<UIStoryProgressIconSlot>)__instance.GetType().GetField("iconList", BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic).GetValue(__instance);
-                
-                if(createdSlot_{{3}} == null)
-                {
-                    createdSlot_{{3}} = UnityEngine.Object.Instantiate<UIStoryProgressIconSlot>(iconList[0], iconList[0].transform.parent);
-                    createdSlot_{{3}}.transform.localPosition += new Vector3({{5}}, {{6}});
-                }
-                createdSlot_{{3}}.SetSlotData(customStageInfoList);
-
-                if (LibraryModel.Instance.GetChapter() >= customStageInfoList[0].chapter)
-                    createdSlot_{{3}}.SetActiveStory(true);
-                else
-                    createdSlot_{{3}}.SetActiveStory(false);
+                string[] coords = "{{5}}".Split(',');
+                requestedPosition = new Vector3(float.Parse(coords[0], CultureInfo.InvariantCulture), float.Parse(coords[1], CultureInfo.InvariantCulture), 0);
+                Harmony harmony = new Harmony("{{1}}.story." + PackageId + "." + StoryType);
+                harmony.Patch(AccessTools.Method(typeof(UIStoryProgressPanel), "SetStoryLine"),
+                    postfix: new HarmonyMethod(typeof(CustomStoryLineSupport), "SetStoryLine") { priority = Priority.Last });
+                harmony.Patch(AccessTools.Method(typeof(UISpriteDataManager), "GetStoryIcon"),
+                    prefix: new HarmonyMethod(typeof(CustomStoryLineSupport), "GetStoryIcon"));
+                harmony.Patch(AccessTools.Method(typeof(UIInvitationPanel), "SetApplyState"),
+                    prefix: new HarmonyMethod(typeof(CustomStoryLineSupport), "SetApplyState"),
+                    postfix: new HarmonyMethod(typeof(CustomStoryLineSupport), "AfterApplyState"));
+                harmony.Patch(AccessTools.Method(typeof(UIInvitationRightMainPanel), "GetBookRecipe"),
+                    prefix: new HarmonyMethod(typeof(CustomStoryLineSupport), "GetBookRecipe"));
+                harmony.Patch(AccessTools.Method(typeof(UIInvitationRightMainPanel), "SetUpdatePanel"),
+                    postfix: new HarmonyMethod(typeof(CustomStoryLineSupport), "AfterUpdatePanel"));
+                harmony.Patch(AccessTools.Method(typeof(UIStoryProgressIconSlot), "ClickMainIcon"),
+                    postfix: new HarmonyMethod(typeof(CustomStoryLineSupport), "AfterIconClick"));
+                harmony.Patch(AccessTools.Method(typeof(UIStoryProgressIconSlot), "OnPointerClickLevelIcon"),
+                    prefix: new HarmonyMethod(typeof(CustomStoryLineSupport), "BeforeLevelClick"));
+                Log("INITIALIZED requested=" + requestedPosition);
             }
-            catch (Exception ex)
-            {
-                using (System.IO.StreamWriter sw = System.IO.File.AppendText(UnityEngine.Application.dataPath + "/BaseMods/errorLog_Mod.txt"))
-                {
-                    sw.WriteLine(ex + ex.StackTrace);
-                }
-            }
-		}
+            catch (Exception ex) { Log("ERROR initialize " + ex); }
+        }
 
-        public static bool UISpriteDataManager_GetStoryIcon(UISpriteDataManager __instance, ref UIIconManager.IconSet __result, string story)
+        private static List<StageClassInfo> GetStages()
         {
-            if(story == "{{3}}")
+            List<StageClassInfo> stages;
+            if (!Singleton<StageClassInfoList>.Instance.GetAllWorkshopData().TryGetValue(PackageId, out stages))
+                return new List<StageClassInfo>();
+            return stages.Where(x => x.storyType == StoryType).OrderBy(x => x.id.id).ToList();
+        }
+
+        private static void SetStoryLine(UIStoryProgressPanel __instance)
+        {
+            try
             {
-                UIIconManager.IconSet iconSet = new UIIconManager.IconSet();
-
-                Texture2D texture = new Texture2D(2, 2);
-                texture.LoadImage(File.ReadAllBytes(UnityEngine.Application.dataPath + "/BaseMods/{{2}}/ArtWork/{{4}}"));
-                Sprite loadedIconSprite = Sprite.Create(texture, new Rect(0.0f, 0.0f, texture.width, texture.height), new Vector2(0.5f, 0.5f));
-
-                iconSet.icon = loadedIconSprite;
-                iconSet.iconGlow = loadedIconSprite;
-                __result = iconSet;
-
-                return false;
+                List<StageClassInfo> stages = GetStages();
+                if (stages.Count == 0) { Log("NO_STAGES package=" + PackageId + " story=" + StoryType); return; }
+                if (stages.Count > 3) throw new InvalidOperationException("每条故事线只能包含1至3个接待，请将多余接待分配给另一故事类型。");
+                foreach (UIStoryProgressPanel dead in Slots.Keys.Where(x => x == null).ToList()) Slots.Remove(dead);
+                UIStoryProgressIconSlot slot;
+                if (!Slots.TryGetValue(__instance, out slot) || slot == null)
+                {
+                    var icons = (List<UIStoryProgressIconSlot>)AccessTools.Field(typeof(UIStoryProgressPanel), "iconList").GetValue(__instance);
+                    // 原版第一项自带三个节点及其动画、点击事件；保持它的尺寸和中心偏移。
+                    slot = UnityEngine.Object.Instantiate(icons[0], icons[0].transform.parent);
+                    slot.name = PackageId + ":" + StoryType;
+                    slot.Initialized(__instance);
+                    slot.currentStory = UIStoryLine.Workshop;
+                    AccessTools.Field(typeof(UIStoryProgressIconSlot), "connectLineList").SetValue(slot, new List<GameObject>());
+                    slot.transform.localPosition = FindPosition(slot, __instance);
+                    Slots[__instance] = slot;
+                    Log("SLOT_CREATED requested=" + requestedPosition + " actual=" + slot.transform.localPosition);
+                }
+                slot.SetSlotData(stages);
+                AccessTools.Method(typeof(UIStoryProgressIconSlot), "SetIcon").Invoke(slot, new object[] { LoadIcon() });
+                slot.SetActiveStory(stages[0].currentState != StoryState.Close && LibraryModel.Instance.GetChapter() >= stages[0].chapter);
+                Log("NODES count=" + stages.Count + " stages=" + string.Join(",", stages.Select(x => x.id.ToString()).ToArray()));
+                if (__instance.isActiveAndEnabled) __instance.StartCoroutine(RecheckPosition(slot, __instance));
             }
+            catch (Exception ex) { Log("ERROR build " + ex); }
+        }
 
-            return true;
+        private static Vector3 FindPosition(UIStoryProgressIconSlot slot, UIStoryProgressPanel panel)
+        {
+            var others = panel.GetComponentsInChildren<UIStoryProgressIconSlot>(true);
+            var buttons = panel.GetComponentsInChildren<Button>(true);
+            for (int step = 0; ; step++)
+            {
+                int offset = step == 0 ? 0 : ((step + 1) / 2) * (step % 2 == 1 ? -1 : 1);
+                Vector3 candidate = requestedPosition + new Vector3(offset * 200, 0, 0);
+                if (!others.Any(x => x != slot && NearPosition(slot.transform.parent.InverseTransformPoint(x.transform.position), candidate))
+                    && !buttons.Any(x => ButtonOverlaps(x, slot.transform.parent, candidate))) return candidate;
+            }
+        }
+
+        private static bool ButtonOverlaps(Button button, Transform parent, Vector3 candidate)
+        {
+            // 独立AssetBundle入口可能只有Button，不属于UIStoryProgressIconSlot。
+            if (!button.gameObject.activeInHierarchy || !button.interactable || button.GetComponentInParent<UIStoryProgressIconSlot>() != null) return false;
+            RectTransform rect = button.transform as RectTransform;
+            if (rect == null) return false;
+            Vector3 center = parent.InverseTransformPoint(rect.TransformPoint(rect.rect.center));
+            Vector3[] corners = new Vector3[4];
+            rect.GetWorldCorners(corners);
+            float halfWidth = 0, halfHeight = 0;
+            foreach (Vector3 corner in corners)
+            {
+                Vector3 point = parent.InverseTransformPoint(corner);
+                halfWidth = Math.Max(halfWidth, Mathf.Abs(point.x - center.x));
+                halfHeight = Math.Max(halfHeight, Mathf.Abs(point.y - center.y));
+            }
+            // 克隆的原版图标中心高于节点原点145单位，长边为179.2单位。
+            return Mathf.Abs(center.x - candidate.x) < halfWidth + 110
+                && Mathf.Abs(center.y - (candidate.y + 145)) < halfHeight + 110;
+        }
+
+        private static IEnumerator RecheckPosition(UIStoryProgressIconSlot slot, UIStoryProgressPanel panel)
+        {
+            // 等其他模组完成本次地图注册，再核对最终坐标；不移动玩家已展开的入口。
+            yield return null;
+            if (slot == null || panel == null || !panel.isActiveAndEnabled || panel.currentSlot == slot) yield break;
+            Vector3 position = FindPosition(slot, panel);
+            if (NearPosition(position, slot.transform.localPosition)) yield break;
+            slot.transform.localPosition = position;
+            Log("SLOT_RELOCATED requested=" + requestedPosition + " actual=" + position);
+        }
+
+        private static bool NearPosition(Vector3 a, Vector3 b)
+        {
+            return Mathf.Abs(a.x - b.x) < 180 && Mathf.Abs(a.y - b.y) < 180;
+        }
+
+        private static void AfterIconClick(UIStoryProgressIconSlot __instance)
+        {
+            if (Slots.Values.Contains(__instance))
+                Log("ICON_CLICKED stages=" + __instance._storyData.Count + " selected=" + Slots.Any(x => x.Value == __instance && x.Key.currentSlot == __instance));
+        }
+
+        private static void BeforeLevelClick(UIStoryProgressIconSlot __instance, int index)
+        {
+            if (Slots.Values.Contains(__instance)) Log("LEVEL_CLICK index=" + index);
+        }
+
+        private static void SetApplyState(UIInvitationPanel __instance, UIStoryProgressIconSlot storySlot, int idx)
+        {
+            if (storySlot == null || !Slots.Values.Contains(storySlot) || idx < 0 || idx >= storySlot._storyData.Count) return;
+            // 静默切换，避免 Toggle 的回调关闭刚刚展开的故事线。
+            Toggle toggle = (Toggle)AccessTools.Field(typeof(UIInvitationRightMainPanel), "_workshopInvitationToggle").GetValue(__instance.InvRightMainPanel);
+            toggle.SetIsOnWithoutNotify(true);
+            StageClassInfo stage = storySlot._storyData[idx];
+            Log("NODE_SELECTED stage=" + stage.id + " workshop=" + toggle.isOn + " combine=" + stage.invitationInfo.combine
+                + " books=" + string.Join(",", stage.invitationInfo.needsBooks.Select(x => x.ToString()).ToArray())
+                + " bookNum=" + stage.invitationInfo.bookNum + " bookValue=" + stage.invitationInfo.bookValue);
+        }
+
+        private static bool GetStoryIcon(ref UIIconManager.IconSet __result, string story)
+        {
+            if (story != StoryType) return true;
+            try { __result = LoadIcon(); return false; }
+            catch (Exception ex) { Log("ERROR icon " + ex); return true; }
+        }
+
+        private static StageClassInfo SelectedStage(UIInvitationPanel panel)
+        {
+            var slot = (UIStoryProgressIconSlot)AccessTools.Field(typeof(UIInvitationPanel), "currentSelectedStorySlot").GetValue(panel);
+            int index = (int)AccessTools.Field(typeof(UIInvitationPanel), "currentStoryidx").GetValue(panel);
+            return slot != null && Slots.Values.Contains(slot) && index >= 0 && index < slot._storyData.Count ? slot._storyData[index] : null;
+        }
+
+        private static void AfterApplyState(UIInvitationPanel __instance)
+        {
+            StageClassInfo stage = SelectedStage(__instance);
+            if (stage == null || stage.invitationInfo.combine != StageCombineType.BookValue) return;
+            // 按价值邀请仍需选书，不能走没有指定Book元素的Fixed分支。
+            AccessTools.Field(typeof(UIInvitationPanel), "_currentApplyState").SetValue(__instance, InvitationApply_State.Normal);
+            __instance.InvRightMainPanel.SetInvBookApplyState(InvitationApply_State.Normal);
+        }
+
+        private static bool GetBookRecipe(UIInvitationRightMainPanel __instance, ref StageClassInfo __result)
+        {
+            var panel = (UIInvitationPanel)AccessTools.Field(typeof(UIInvitationRightMainPanel), "invPanel").GetValue(__instance);
+            StageClassInfo stage = SelectedStage(panel);
+            if (stage == null) return true;
+            var matches = Singleton<StageClassInfoList>.Instance.GetWorkshopDataFromBooks(__instance.GetAppliedBookModel());
+            __result = matches != null && matches.Any(x => x.id == stage.id) ? stage : null;
+            return false;
+        }
+
+        private static void AfterUpdatePanel(UIInvitationRightMainPanel __instance)
+        {
+            var panel = (UIInvitationPanel)AccessTools.Field(typeof(UIInvitationRightMainPanel), "invPanel").GetValue(__instance);
+            StageClassInfo stage = SelectedStage(panel);
+            if (stage == null || stage.invitationInfo.combine != StageCombineType.BookValue) return;
+            __instance.CustomInvPanel.Close();
+            __instance.SetLowerIconData(stage);
+        }
+
+        private static UIIconManager.IconSet LoadIcon()
+        {
+            if (cachedIcon != null) return cachedIcon;
+            string path = Path.Combine(GetModRoot(), "{{4}}".Replace('/', Path.DirectorySeparatorChar));
+            Texture2D texture = new Texture2D(2, 2);
+            if (!texture.LoadImage(File.ReadAllBytes(path))) throw new InvalidDataException("无法读取故事线图标：" + path);
+            // 统一为原版256像素的尺寸，随后由原版节点的0.7倍变换显示。
+            Sprite sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f), Math.Max(texture.width, texture.height) * 100f / 256f);
+            cachedIcon = new UIIconManager.IconSet { icon = sprite, iconGlow = sprite };
+            Log("ICON_LOADED path=" + path + " size=" + texture.width + "x" + texture.height);
+            return cachedIcon;
+        }
+
+        private static string GetModRoot()
+        {
+            DirectoryInfo directory = new DirectoryInfo(Path.GetDirectoryName(Uri.UnescapeDataString(new UriBuilder(Assembly.GetExecutingAssembly().CodeBase).Path)));
+            return directory.Name.Equals("Assemblies", StringComparison.OrdinalIgnoreCase) ? directory.Parent.FullName : directory.FullName;
+        }
+
+        private static void Log(string message)
+        {
+            string line = DateTime.Now.ToString("s") + " [LOR-STORY][" + PackageId + "] " + message;
+            Debug.Log(line);
+            string directory = Path.Combine(GetModRoot(), "Logs");
+            Directory.CreateDirectory(directory);
+            File.AppendAllText(Path.Combine(directory, "StoryLine.log"), line + Environment.NewLine);
         }
     }
 }

@@ -24,6 +24,7 @@ namespace LORModingBase.SubWindows
         public ExtraToolsWindow()
         {
             InitializeComponent();
+            this.Owner = Application.Current.MainWindow;
             Tools.WindowControls.LocalizeWindowControls(this, DM.LANGUAGE_FILE_NAME.ETC);
             UpdateUI();
         }
@@ -45,23 +46,11 @@ namespace LORModingBase.SubWindows
         {
             try
             {
-                if (File.Exists(DS.PROGRAM_RESOURCE_PATHS.RESOURCE_UNITY_ENGINE_DEBUG))
-                {
-                    File.Delete($"{DM.Config.config.LORFolderPath}\\LibraryOfRuina_Data\\Managed\\UnityEngine.dll");
-
-                    File.Copy(DS.PROGRAM_RESOURCE_PATHS.RESOURCE_UNITY_ENGINE_DEBUG, $"{DM.Config.config.LORFolderPath}\\LibraryOfRuina_Data\\Managed\\UnityEngine.dll");
-                    Tools.MessageBoxTools.ShowInfoMessageBox(
-                        DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.ETC, $"BtnExecuteDebugRedirect_Click_Info_1"),
-                        DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.ETC, $"BtnExecuteDebugRedirect_Click_Info_2"));
-
-                    File.Create($"{DM.Config.config.LORFolderPath}\\LibraryOfRuina_Data\\BaseMods\\debugLogMessage.txt");
-                    File.Create($"{DM.Config.config.LORFolderPath}\\LibraryOfRuina_Data\\BaseMods\\debugErrorMessage.txt");
-
-                    if (Directory.Exists($"{DM.Config.config.LORFolderPath}\\LibraryOfRuina_Data\\BaseMods"))
-                        Tools.ProcessTools.OpenExplorer($"{DM.Config.config.LORFolderPath}\\LibraryOfRuina_Data\\BaseMods");
-                }
+                string directory = System.IO.Path.GetDirectoryName(Tools.GameLog.PlayerLogPath);
+                if (Directory.Exists(directory))
+                    Tools.ProcessTools.OpenExplorer(directory);
                 else
-                    new Exception(DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.ETC, $"BtnExecuteDebugRedirect_Click_Error_1"));
+                    Tools.MessageBoxTools.ShowInfoMessageBox("尚未生成游戏日志，请先通过模组模式进入游戏主菜单。");
             }
             catch (Exception ex)
             {

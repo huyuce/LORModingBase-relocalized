@@ -1,0 +1,23 @@
+{
+    "usings": [],
+    "type": [
+        "ACTION"
+    ],
+    "inputtedParameter": [
+        "0",
+        "1"
+    ],
+    "subBlockWhiteFilter": [],
+    "parameterTypes": [
+        "identifier",
+        "nonnegative"
+    ],
+    "requiredContext": [
+        "effectTarget"
+    ],
+    "cn": [
+        "添加或叠加对象的自定义状态",
+        "状态类必须存在于本DLL。首次添加和后续叠层都会触发该状态“被添加时”的子链接；已存在时复用同一状态。0层不添加，被免疫或拒绝时不触发；已销毁状态会重新创建。",
+        "状态类ID#CUSTOM_BUFF,增加层数"
+    ]
+}

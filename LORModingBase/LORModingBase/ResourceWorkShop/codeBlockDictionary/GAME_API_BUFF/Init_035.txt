@@ -1,0 +1,5 @@
+public override void Init(global::BattleUnitModel owner)
+{
+    base.Init(owner);
+    {{children}}
+}

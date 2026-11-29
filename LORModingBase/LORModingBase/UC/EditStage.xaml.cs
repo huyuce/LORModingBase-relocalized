@@ -23,6 +23,7 @@ namespace LORModingBase.UC
     {
         DM.XmlDataNode innerStageNode = null;
         Action initStack = null;
+        bool isInitializing = false;
 
         #region Init controls
         public EditStage(DM.XmlDataNode stageNode, Action initStack)
@@ -32,8 +33,10 @@ namespace LORModingBase.UC
             this.innerStageNode = stageNode;
             this.initStack = initStack;
 
-            TbxStageName.Text = innerStageNode.GetInnerTextByPath("Name");
+            isInitializing = true;
+            TbxStageName.Text = GetStageNameForCurrentTextMode();
             TbxStageUniqueID.Text = innerStageNode.GetAttributesSafe("id");
+            isInitializing = false;
 
             innerStageNode.ActionIfInnertTextIsNotNullOrEmpty("StoryType", (string innerText) =>
             {
@@ -91,6 +94,23 @@ namespace LORModingBase.UC
             MainWindow.mainWindow.ChangeDebugLocation(MainWindow.DEBUG_LOCATION.STATIC_STAGE_INFO);
         }
 
+        private string GetStageNameForCurrentTextMode()
+        {
+            string dataName = innerStageNode.GetInnerTextByPath("Name");
+            if (!MainWindow.mainWindow.IsStageLocalizeTextMode()
+                || DM.EditGameData_StageInfo.LocalizedStageName == null
+                || DM.EditGameData_StageInfo.LocalizedStageName.rootDataNode == null)
+                return dataName;
+
+            List<DM.XmlDataNode> foundXmlDataNode = DM.EditGameData_StageInfo.LocalizedStageName.rootDataNode.GetXmlDataNodesByPathWithXmlInfo("Name",
+                attributeToCheck: new Dictionary<string, string>() { { "ID", innerStageNode.GetAttributesSafe("id") } });
+            if (foundXmlDataNode.Count <= 0)
+                return dataName;
+
+            string localizedName = foundXmlDataNode[0].innerText;
+            return string.IsNullOrEmpty(localizedName) ? dataName : localizedName;
+        }
+
         /// <summary>
         /// Init eave stack panel
         /// </summary>
@@ -110,38 +130,46 @@ namespace LORModingBase.UC
         /// </summary>
         private void ReflectTextChangeInTextBox(object sender, TextChangedEventArgs e)
         {
-            if (innerStageNode == null)
+            if (DM.Config.IsLoadingWorkspace) return;
+            if (innerStageNode == null || isInitializing)
                 return;
 
             TextBox tbx = sender as TextBox;
             switch (tbx.Name)
             {
                 case "TbxStageName":
-                    innerStageNode.SetXmlInfoByPath("Name", tbx.Text);
-                    if (DM.EditGameData_StageInfo.LocalizedStageName.rootDataNode.CheckIfGivenPathWithXmlInfoExists("Name",
-                    attributeToCheck: new Dictionary<string, string>() { { "ID", innerStageNode.GetAttributesSafe("id") } }))
+                    if (MainWindow.mainWindow.IsStageLocalizeTextMode())
                     {
-                        List<DM.XmlDataNode> foundXmlDataNode = DM.EditGameData_StageInfo.LocalizedStageName.rootDataNode.GetXmlDataNodesByPathWithXmlInfo("Name",
-                            attributeToCheck: new Dictionary<string, string>() { { "ID", innerStageNode.GetAttributesSafe("id") } });
-
-                        if (foundXmlDataNode.Count > 0)
+                        if (DM.EditGameData_StageInfo.LocalizedStageName.rootDataNode.CheckIfGivenPathWithXmlInfoExists("Name",
+                        attributeToCheck: new Dictionary<string, string>() { { "ID", innerStageNode.GetAttributesSafe("id") } }))
                         {
-                            foundXmlDataNode[0].innerText = tbx.Text;
+                            List<DM.XmlDataNode> foundXmlDataNode = DM.EditGameData_StageInfo.LocalizedStageName.rootDataNode.GetXmlDataNodesByPathWithXmlInfo("Name",
+                                attributeToCheck: new Dictionary<string, string>() { { "ID", innerStageNode.GetAttributesSafe("id") } });
+
+                            if (foundXmlDataNode.Count > 0)
+                            {
+                                foundXmlDataNode[0].innerText = tbx.Text;
+                            }
+                        }
+                        else
+                        {
+                            DM.EditGameData_StageInfo.LocalizedStageName.rootDataNode.subNodes.Add(DM.EditGameData_StageInfo.MakeNewStageNameBase(
+                                    innerStageNode.GetAttributesSafe("id"),
+                                    tbx.Text));
                         }
                     }
                     else
-                    {
-                        DM.EditGameData_StageInfo.LocalizedStageName.rootDataNode.subNodes.Add(DM.EditGameData_StageInfo.MakeNewStageNameBase(
-                                innerStageNode.GetAttributesSafe("id"),
-                                innerStageNode.GetInnerTextByPath("Name")));
-                    }
-                    MainWindow.mainWindow.ChangeDebugLocation(MainWindow.DEBUG_LOCATION.LOCALIZED_STAGE_NAME);
+                        innerStageNode.SetXmlInfoByPath("Name", tbx.Text);
+                    MainWindow.mainWindow.ChangeDebugLocation(MainWindow.mainWindow.IsStageLocalizeTextMode()
+                        ? MainWindow.DEBUG_LOCATION.LOCALIZED_STAGE_NAME
+                        : MainWindow.DEBUG_LOCATION.STATIC_STAGE_INFO);
                     MainWindow.mainWindow.UpdateDebugInfo();
                     break;
                 case "TbxStageUniqueID":
                     string PREV_STAGE_ID = innerStageNode.attribute["id"];
                     #region Stage info localizing ID refrect
-                    if (DM.EditGameData_StageInfo.LocalizedStageName.rootDataNode.CheckIfGivenPathWithXmlInfoExists("Name",
+                    if (MainWindow.mainWindow.IsStageLocalizeTextMode()
+                        && DM.EditGameData_StageInfo.LocalizedStageName.rootDataNode.CheckIfGivenPathWithXmlInfoExists("Name",
                         attributeToCheck: new Dictionary<string, string>() { { "ID", PREV_STAGE_ID } }))
                     {
                         List<DM.XmlDataNode> foundXmlDataNode = DM.EditGameData_StageInfo.LocalizedStageName.rootDataNode.GetXmlDataNodesByPathWithXmlInfo("Name",
@@ -322,7 +350,7 @@ namespace LORModingBase.UC
                         if(conditonNode.Count > 0)
                         {
                             DM.XmlDataNode CONDITION_NODE = conditonNode[0];
-                            if (CONDITION_NODE.GetXmlDataNodesByPath("Stage").Count <= 0)
+                            if (CONDITION_NODE.subNodes.Count == 0 && CONDITION_NODE.attribute.Count == 0 && string.IsNullOrEmpty(CONDITION_NODE.innerText))
                                 innerStageNode.RemoveXmlInfosByPath("Condition");
                         }
                     }, selectedConditions, SubWindows.AddItemToListWindow_PRESET.STAGES).ShowDialog();

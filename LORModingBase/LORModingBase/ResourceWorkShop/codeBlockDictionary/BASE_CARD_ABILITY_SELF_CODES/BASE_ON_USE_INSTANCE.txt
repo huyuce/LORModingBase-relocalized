@@ -1,0 +1,3 @@
+public override void OnUseInstance(BattleUnitModel unit, BattleDiceCardModel self, BattleUnitModel targetUnit)
+{
+}

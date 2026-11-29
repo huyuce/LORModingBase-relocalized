@@ -1,0 +1,5 @@
+public override int GetBreakDamageReductionAll(int dmg, global::DamageType dmgType, global::BattleUnitModel attacker)
+{
+    {{children}}
+    return base.GetBreakDamageReductionAll(dmg, dmgType, attacker);
+}

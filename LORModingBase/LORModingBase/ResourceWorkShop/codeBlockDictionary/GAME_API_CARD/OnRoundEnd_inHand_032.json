@@ -1,0 +1,32 @@
+{
+    "usings": [],
+    "type": [
+        "BASE"
+    ],
+    "inputtedParameter": [],
+    "subBlockWhiteFilter": [
+        "TARGET_BLOCKS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS",
+        "FLOW_BLOCKS",
+        "DICE_ACTIONS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "ACTION_PASSIVE_CODES/ACTION_RETURN_TRUE",
+        "ACTION_PASSIVE_CODES/ACTION_RETURN_FALSE",
+        "ACTION_PASSIVE_CODES/ACTION_RETURN_VALUE",
+        "&GROUP_GLOBAL_ABILITY"
+    ],
+    "apiSignature": [
+        "OnRoundEnd_inHand(global::BattleUnitModel,global::BattleDiceCardModel)"
+    ],
+    "apiBase": [
+        "DiceCardSelfAbilityBase"
+    ],
+    "cn": [
+        "持有在手时：幕结束 · OnRoundEnd_inHand(global::BattleUnitModel,global::BattleDiceCardModel)",
+        "【整张书页·完整接口】持有在手时：幕结束。原始签名：OnRoundEnd_inHand(global::BattleUnitModel,global::BattleDiceCardModel)。先执行原版默认处理，再执行子链接。手牌/选牌回调中的战斗card可能尚未赋值，优先使用传入单位及“作用对象：自身”。",
+        ""
+    ]
+}

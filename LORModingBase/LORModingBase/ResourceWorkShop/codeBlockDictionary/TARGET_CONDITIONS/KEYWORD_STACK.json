@@ -1,0 +1,34 @@
+{
+    "usings": [],
+    "type": [
+        "IF"
+    ],
+    "inputtedParameter": [
+        "Bleeding",
+        ">=",
+        "1"
+    ],
+    "subBlockWhiteFilter": [
+        "TARGET_BLOCKS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS"
+    ],
+    "parameterTypes": [
+        "",
+        "",
+        "nonnegative"
+    ],
+    "requiredContext": [
+        "effectTarget"
+    ],
+    "cn": [
+        "对象状态层数满足条件",
+        "读取当前已激活的原版状态层数，未持有按0比较。",
+        "状态$&ENUM_KEY_WORD_BUF,比较$&ENUM_COMPARE,层数"
+    ]
+}

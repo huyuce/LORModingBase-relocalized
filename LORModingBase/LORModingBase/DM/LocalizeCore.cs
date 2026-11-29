@@ -115,6 +115,17 @@ namespace LORModingBase.DM
             else
                 return "Language load failed";
         }
+
+        public static List<string> GetLocalizedList(Dictionary<string, List<string>> data, int minimumCount = 3)
+        {
+            foreach (string language in new[] { Config.config.localizeOption, "en", "cn", "kr", "jp" }.Distinct())
+            {
+                List<string> values;
+                if (!string.IsNullOrEmpty(language) && data.TryGetValue(language, out values) && values.Count >= minimumCount)
+                    return values;
+            }
+            return null;
+        }
     
 
         /// <summary>

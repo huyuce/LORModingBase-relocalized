@@ -1,0 +1,30 @@
+{
+    "usings":["BaseMod"],
+    "type":["DICE_ABILITY"],
+    "inputtedParameter": [
+        "1",
+        "Strength",
+        "1"
+    ],
+    "subBlockWhiteFilter":[],
+    "kr":[
+        "[명중시]피해+버프",
+        "[명중시]대상에게 추가 피해와 버프를 부여합니다",
+        "피해량-damage$버프 종류-buffType$스택-stack,피해량/버프 종류/스택"
+    ],
+    "en":[
+        "[On Hit]Damage+Buff",
+        "[On Hit]Deal extra damage and add buff",
+        "Damage-damage$Buff-buffType$Stack-stack,Damage/Buff/Stack"
+    ],
+    "parameterTypes": [
+        "nonnegative",
+        "",
+        "nonnegative"
+    ],
+    "cn": [
+        "[命中时]伤害+ Buff",
+        "[命中时]对目标造成追加伤害并施加Buff 这是完整时机块，直接连接到对应基础块；同一个时机通常只连接一个，多个效果请用细分时机与动作组合。",
+        "额外伤害,状态$&ENUM_KEY_WORD_BUF,层数"
+    ]
+}

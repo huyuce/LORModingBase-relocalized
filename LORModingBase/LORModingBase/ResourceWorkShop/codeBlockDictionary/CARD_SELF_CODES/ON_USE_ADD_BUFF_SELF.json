@@ -1,0 +1,28 @@
+{
+    "usings":["BaseMod"],
+    "type":["CARD_SELF"],
+    "inputtedParameter": [
+        "Strength",
+        "1"
+    ],
+    "subBlockWhiteFilter":[],
+    "kr":[
+        "[사용시]자신 버프",
+        "[사용시]자신에게 버프를 부여합니다",
+        "버프 종류-buffType$스택-stack,버프 종류/스택"
+    ],
+    "en":[
+        "[On Use]Self Buff",
+        "[On Use]Add buff to self",
+        "Buff Type-buffType$Stack-stack,Buff Type/Stack"
+    ],
+    "parameterTypes": [
+        "",
+        "nonnegative"
+    ],
+    "cn": [
+        "[使用时]自身Buff",
+        "[使用时]为自身施加Buff 这是完整时机块，直接连接到对应基础块；同一个时机通常只连接一个，多个效果请用细分时机与动作组合。",
+        "状态$&ENUM_KEY_WORD_BUF,层数"
+    ]
+}

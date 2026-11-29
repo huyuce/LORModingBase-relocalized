@@ -1,0 +1,8 @@
+public override bool isImmuneByFarAtk
+{
+    get
+    {
+        {{children}}
+        return base.isImmuneByFarAtk;
+    }
+}

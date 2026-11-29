@@ -1,0 +1,4 @@
+public override void OnRoundEnd_inHand(BattleUnitModel unit, BattleDiceCardModel self)
+{
+    {{children}}
+}

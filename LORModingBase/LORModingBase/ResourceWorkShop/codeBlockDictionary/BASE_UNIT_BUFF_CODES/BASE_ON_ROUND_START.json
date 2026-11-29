@@ -2,8 +2,16 @@
     "usings":[],
     "type":["BASE"],
     "inputtedParameter":[],
-    "subBlockWhiteFilter":[
-        "&GROUP_GLOBAL_BUFF"
+    "subBlockWhiteFilter": [
+        "&GROUP_GLOBAL_BUFF",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
     ],
     "kr":[
         "막이 시작했으면 기반 블록",
@@ -20,9 +28,9 @@
         "Base block for invoking action when the round is started",
         ""
     ],
-    "cn":[
-        "Round Start Base Block",
-        "Base block for invoking action when the round is started",
+    "cn": [
+        "每幕开始时（选牌前）",
+        "每幕开始时（选牌前）。把对象、条件或动作连接到此块下；同级时机互不嵌套。",
         ""
     ]
 }

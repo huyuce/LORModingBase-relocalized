@@ -1,0 +1,5 @@
+public override int GetBreakDamageReductionRate()
+{
+    {{children}}
+    return base.GetBreakDamageReductionRate();
+}

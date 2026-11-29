@@ -1,0 +1,17 @@
+{
+    "usings": [],
+    "type": [
+        "ACTION"
+    ],
+    "inputtedParameter": [],
+    "subBlockWhiteFilter": [],
+    "parameterTypes": [],
+    "requiredContext": [
+        "effectTarget"
+    ],
+    "cn": [
+        "销毁对象当前全部手牌",
+        "从本次战斗中销毁当前手牌，区别于进入弃牌堆；请谨慎设置触发时机。",
+        ""
+    ]
+}

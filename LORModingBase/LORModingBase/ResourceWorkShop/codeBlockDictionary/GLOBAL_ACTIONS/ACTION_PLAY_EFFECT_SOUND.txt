@@ -1,8 +1,27 @@
-WWW <<0>> = new WWW(string.Format("file://{0}", Application.dataPath + "/BaseMods" + "{{0}}"));
-while (true)
+string <<0>> = "{{0}}".Replace('\\', '/');
+if (<<0>>.StartsWith("/"))
 {
-    if (<<0>>.isDone)
-        break;
+    <<0>> = <<0>>.TrimStart('/');
+    <<0>> = <<0>>.Substring(<<0>>.IndexOf('/') + 1);
 }
-AudioClip <<1>> = <<0>>.GetAudioClip();
-SingletonBehavior<SoundEffectManager>.Instance.PlayClip(<<1>>, false, {{1}}, null);
+string <<1>> = Path.GetDirectoryName(Uri.UnescapeDataString(new UriBuilder(Assembly.GetExecutingAssembly().CodeBase).Path));
+if (Path.GetFileName(<<1>>).Equals("Assemblies", StringComparison.OrdinalIgnoreCase))
+    <<1>> = Directory.GetParent(<<1>>).FullName;
+string <<2>> = Path.Combine(<<1>>, <<0>>.Replace('/', Path.DirectorySeparatorChar));
+AudioType <<3>> = Path.GetExtension(<<2>>).Equals(".ogg", StringComparison.OrdinalIgnoreCase)
+    ? AudioType.OGGVORBIS : Path.GetExtension(<<2>>).Equals(".mp3", StringComparison.OrdinalIgnoreCase) ? AudioType.MPEG : AudioType.WAV;
+UnityEngine.Networking.UnityWebRequest <<4>> = UnityEngine.Networking.UnityWebRequestMultimedia.GetAudioClip(new Uri(<<2>>).AbsoluteUri, <<3>>);
+<<4>>.SendWebRequest().completed += <<5>> =>
+{
+    try
+    {
+        if (<<4>>.isNetworkError || <<4>>.isHttpError)
+            UnityEngine.Debug.LogError(<<4>>.error);
+        else
+            SingletonBehavior<SoundEffectManager>.Instance.PlayClip(UnityEngine.Networking.DownloadHandlerAudioClip.GetContent(<<4>>), false, {{1}}, null);
+    }
+    finally
+    {
+        <<4>>.Dispose();
+    }
+};

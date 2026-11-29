@@ -18,9 +18,9 @@
         "Give custom buff to opponent or owner",
         "Target$-owner$-target,Effect time$This round-AddBuf$Next round-AddReadyBuf,Buf Type#CUSTOM_BUFF,Buf Name#CUSTOM_BUFF_FOR_NAME,Buf Stack Count"
     ],
-    "cn":[
-        "Give custom buff to opponent or owner",
-        "Give custom buff to opponent or owner",
-        "Target$-owner$-target,Effect time$This round-AddBuf$Next round-AddReadyBuf,Buf Type#CUSTOM_BUFF,Buf Name#CUSTOM_BUFF_FOR_NAME,Buf Stack Count"
+    "cn": [
+        "给目标添加自定义状态",
+        "给目标添加自定义状态。执行一次动作，没有子链接；数量或数值直接填数字。需要直观选择自身、队友或敌人时，优先连接“作用对象”再使用通用目标效果。",
+        "作用单位$自身-owner$书页目标-target,生效时机$立即生效-AddBuf$下幕生效-AddReadyBuf,状态#CUSTOM_BUFF,状态类名#CUSTOM_BUFF_FOR_NAME,层数"
     ]
 }

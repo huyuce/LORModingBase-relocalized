@@ -1,0 +1,15 @@
+{
+    "usings":["BaseMod"],"type":["PASSIVE"],"inputtedParameter": [
+        "Strength",
+        "1"
+    ],"subBlockWhiteFilter":[],
+    "parameterTypes": [
+        "",
+        "nonnegative"
+    ],
+    "cn": [
+        "[死亡时]强化友方",
+        "死亡时为所有友方施加Buff 这是完整时机块，直接连接到对应基础块；同一个时机通常只连接一个，多个效果请用细分时机与动作组合。",
+        "状态$&ENUM_KEY_WORD_BUF,层数"
+    ]
+}

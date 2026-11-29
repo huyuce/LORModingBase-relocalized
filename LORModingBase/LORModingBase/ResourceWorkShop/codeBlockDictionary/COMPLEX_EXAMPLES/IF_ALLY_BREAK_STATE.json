@@ -1,0 +1,15 @@
+{
+    "usings":["System.Collections.Generic"],"type":["IF"],"inputtedParameter":[],"subBlockWhiteFilter": [
+        "ACTION_PASSIVE_CODES",
+        "PASSIVE_EFFECT_CODES",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],
+    "cn":["[条件]友方陷入混乱","当存在友方单位处于混乱状态时触发",""]
+}

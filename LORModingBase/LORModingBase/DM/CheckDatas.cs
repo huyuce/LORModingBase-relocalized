@@ -170,7 +170,8 @@ namespace LORModingBase.DM
 
                         if (!string.IsNullOrEmpty(CHECK_TEXT) && CHECK_FUNC.Contains("I"))
                         {
-                            if (!Tools.CheckInput.IsIntegerInputed(CHECK_TEXT))
+                            int integerValue;
+                            if (!int.TryParse(CHECK_TEXT, out integerValue))
                             {
                                 if (isCritical)
                                     CheckDatas.MakeCriticalMessage("ERROR_MESSAGE_03", REFERENCE_TEXT, menunName, CHECK_PATH);

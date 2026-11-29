@@ -1,0 +1,48 @@
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using LOR_XML;
+using UnityEngine;
+
+namespace {{0}}
+{
+    public class LocalizationSupportInitializer : ModInitializer
+    {
+        private static bool _registered;
+        public override void OnInitializeMod()
+        {
+            if (_registered) return;
+            _registered = true;
+            var callback = typeof(BaseMod.Tools).GetField("OnLoadLocalize", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+            if (callback == null) throw new MissingFieldException("BaseMod.Tools", "OnLoadLocalize");
+            callback.SetValue(null, Delegate.Combine(callback.GetValue(null) as Delegate, new Action<string>(AfterLocalizationLoaded)));
+            AfterLocalizationLoaded(TextDataModel.CurrentLanguage);
+        }
+
+        public static void AfterLocalizationLoaded(string language)
+        {
+            try
+            {
+                int removed = LocalizedBookCacheSupport.KeepLatest("{{1}}");
+                Debug.Log("[LOR-LOCALIZE][{{1}}] language=" + language + " removedOldBookTexts=" + removed);
+            }
+            catch (Exception ex) { Debug.LogError("[LOR-LOCALIZE][{{1}}] " + ex); }
+        }
+    }
+
+    public static class LocalizedBookCacheSupport
+    {
+        public static int KeepLatest(string packageId)
+        {
+            var field = typeof(BookDescXmlList).GetField("_dictionaryWorkshop", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+            var dictionary = field.GetValue(Singleton<BookDescXmlList>.Instance) as Dictionary<string, List<BookDesc>>;
+            List<BookDesc> books;
+            if (dictionary == null || !dictionary.TryGetValue(packageId, out books)) return 0;
+            var ids = new HashSet<int>();
+            int removed = 0;
+            for (int index = books.Count - 1; index >= 0; index--)
+                if (!ids.Add(books[index].bookID)) { books.RemoveAt(index); removed++; }
+            return removed;
+        }
+    }
+}

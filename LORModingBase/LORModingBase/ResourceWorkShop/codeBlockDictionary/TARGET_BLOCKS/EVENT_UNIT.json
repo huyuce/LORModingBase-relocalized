@@ -1,0 +1,29 @@
+{
+    "usings": [],
+    "type": [
+        "IF"
+    ],
+    "inputtedParameter": [],
+    "subBlockWhiteFilter": [
+        "TARGET_BLOCKS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS"
+    ],
+    "parameterTypes": [],
+    "requiredContext": [
+        "unit"
+    ],
+    "targetVariable": [
+        "<<0>>"
+    ],
+    "cn": [
+        "作用对象：回调提供的单位",
+        "使用当前事件的unit参数。手牌回调中的unit是持牌者；其他单位死亡回调中则是该死亡单位，本选择器会跳过死亡单位。",
+        ""
+    ]
+}

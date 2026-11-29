@@ -18,9 +18,9 @@
         "Recover HP/break life of owner or target",
         "Target$-owner$-target,HP/Break$HP-RecoverHP$Break-RecoverBreakLife,Degree"
     ],
-    "cn":[
-        "Recover HP/break life of owner or target",
-        "Recover HP/break life of owner or target",
-        "Target$-owner$-target,HP/Break$HP-RecoverHP$Break-RecoverBreakLife,Degree"
+    "cn": [
+        "恢复体力或混乱抗性",
+        "恢复体力或混乱抗性。执行一次动作，没有子链接；数量或数值直接填数字。需要直观选择自身、队友或敌人时，优先连接“作用对象”再使用通用目标效果。",
+        "作用单位$自身-owner$书页目标-target,体力/混乱$恢复体力-RecoverHP$恢复混乱抗性-RecoverBreakLife,数值"
     ]
 }

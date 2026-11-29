@@ -1,0 +1,5 @@
+public override void OnRoundEnd_before()
+{
+    base.OnRoundEnd_before();
+    {{children}}
+}

@@ -1,0 +1,5 @@
+{"usings":[],"type":["BASE"],"inputtedParameter":[],"subBlockWhiteFilter":["TARGET_BLOCKS","TARGET_ACTIONS","TARGET_CONDITIONS","FLOW_BLOCKS","ACTION_PASSIVE_CODES/ACTION_RETURN_TRUE","ACTION_PASSIVE_CODES/ACTION_RETURN_FALSE"],"cn": [
+        "查询本书页是否可选此目标",
+        "查询本书页是否可选此目标。这是属性查询，子链接需要返回是/否，而不是声明另一个触发时机。",
+        ""
+    ],"en":["IsValidTarget Base Block","Check if card can target a unit",""],"kr":["유효 대상 확인","카드가 특정 유닛을 대상으로 할 수 있는지 확인",""],"jp":["IsValidTarget Base Block","Check valid target",""]}

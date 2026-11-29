@@ -29,7 +29,7 @@ namespace LORModingBase.DM
             LocalizedStageName = new XmlData(DM.GameInfos.localizeInfos["StageName"]);
 
             MainWindow.EDITOR_SELECTION_MENU.Add(DM.Config.GetStaticPathToSave(StaticStageInfo, "", returnOnlyRelativePath: true));
-            MainWindow.EDITOR_SELECTION_MENU.Add(DM.Config.GetLocalizePathToSave(LocalizedStageName, "", returnOnlyRelativePath: true));
+            MainWindow.EDITOR_SELECTION_MENU.Add(DM.Config.GetStageNameTextPathToSave("", returnOnlyRelativePath: true));
         }
 
         /// <summary>
@@ -45,7 +45,7 @@ namespace LORModingBase.DM
                 XmlDataNode bookUseIdBase = baseBookUseNode[0].Copy();
                 bookUseIdBase.attribute["id"] = Tools.MathTools.GetRandomNumber(1000000, 9999999).ToString();
                 bookUseIdBase.SetXmlInfoByPath("Name", "");
-                bookUseIdBase.SetXmlInfoByPath("Chapter", "");
+                bookUseIdBase.SetXmlInfoByPath("Chapter", "0");
                 bookUseIdBase.SetXmlInfoByPath("StoryType", "");
 
                 bookUseIdBase.RemoveXmlInfosByPath("Wave");
@@ -99,7 +99,7 @@ namespace LORModingBase.DM
                 if (baseWaveNode.Count > 0)
                 {
                     XmlDataNode baseWaveNodeToUse = baseWaveNode[0].Copy();
-                    baseWaveNodeToUse.SetXmlInfoByPath("Formation", "");
+                    baseWaveNodeToUse.SetXmlInfoByPath("Formation", "1");
                     baseWaveNodeToUse.RemoveXmlInfosByPath("Unit");
                     return baseWaveNodeToUse;
                 }

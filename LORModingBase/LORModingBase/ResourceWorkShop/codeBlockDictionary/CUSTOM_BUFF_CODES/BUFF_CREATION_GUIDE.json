@@ -1,0 +1,4 @@
+{
+    "usings":[],"type":["BUFF"],"inputtedParameter":[],"subBlockWhiteFilter":[],
+    "cn":["⚠ Buff创建注意事项","自定义Buff需要：1.图标PNG→Artwork/Buff/ 2.描述XML→Localize/cn/EffectTexts/ 3.构造函数中用反射设置_bufIcon和_iconInit 4.ModInitializer中加载图标和描述",""]
+}

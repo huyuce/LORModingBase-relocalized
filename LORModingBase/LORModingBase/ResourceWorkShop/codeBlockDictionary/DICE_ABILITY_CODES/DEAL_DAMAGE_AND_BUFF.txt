@@ -1,0 +1,9 @@
+public override void OnSucceedAttack()
+{
+    BattleUnitModel target = base.card.target;
+    if (target != null)
+    {
+        target.TakeDamage({{0}}, DamageType.Card_Ability, base.owner, KeywordBuf.None);
+        target.bufListDetail.AddKeywordBufThisRoundByCard(KeywordBuf.{{1}}, {{2}}, base.owner);
+    }
+}

@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:LORModingBase.SubWindows"
         mc:Ignorable="d"
-        Title="사용할 내용을 더블클릭" Height="480" Width="1500" WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize" Icon="../Resources/icon.png">
+        Title="从示例与预设开始" Height="720" Width="1250" MinHeight="520" MinWidth="900" WindowStartupLocation="CenterOwner" ResizeMode="CanResize" Icon="../Resources/icon.png">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="30*"/>
@@ -56,7 +56,9 @@
                 </Grid.RowDefinitions>
                 <Rectangle Grid.RowSpan="2" RadiusX="5" RadiusY="5" Fill="#54C3D1C2" Margin="3"/>
                 <Label x:Name="LblItemHelpMessage" Grid.Row="0" Content="얻어진 내용들" FontSize="15"  Style="{StaticResource StyLbl}"/>
-                <ListBox x:Name="LbxItems" Grid.Row="1"  Style="{StaticResource StyListBox}" PreviewMouseDoubleClick="LbxItems_PreviewMouseDoubleClick"/>
+                <ListBox x:Name="LbxItems" Grid.Row="1"  Style="{StaticResource StyListBox}" PreviewMouseDoubleClick="LbxItems_PreviewMouseDoubleClick" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="6,10"/></DataTemplate></ListBox.ItemTemplate>
+                    </ListBox>
             </Grid>
         </Grid>
     </Grid>

@@ -1,0 +1,5 @@
+public override int GetEmotionCoinAdder(int defaultCount)
+{
+    {{children}}
+    return base.GetEmotionCoinAdder(defaultCount);
+}

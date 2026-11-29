@@ -1,0 +1,26 @@
+{
+    "usings":[],
+    "type":["BUFF"],
+    "inputtedParameter": [
+        "1"
+    ],
+    "subBlockWhiteFilter":[],
+    "kr":[
+        "라운드당 체력 회복",
+        "라운드 종료시 중첩당 체력을 회복하는 버프",
+        "스택당 회복량-hpPerStack,스택당 회복량"
+    ],
+    "en":[
+        "Recover HP Per Round",
+        "Buff that recovers HP per stack at round end",
+        "HP per Stack-hpPerStack,HP per Stack"
+    ],
+    "parameterTypes": [
+        "nonnegative"
+    ],
+    "cn": [
+        "状态：每幕按层数恢复体力",
+        "在幕开始时，按当前非负层数乘以每层恢复量治疗持有者；不会把层数清零。",
+        "每层恢复体力"
+    ]
+}

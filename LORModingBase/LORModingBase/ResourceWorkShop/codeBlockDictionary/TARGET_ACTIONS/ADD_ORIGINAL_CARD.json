@@ -1,0 +1,21 @@
+{
+    "usings": [],
+    "type": [
+        "ACTION"
+    ],
+    "inputtedParameter": [
+        "101001"
+    ],
+    "subBlockWhiteFilter": [],
+    "parameterTypes": [
+        "nonnegative"
+    ],
+    "requiredContext": [
+        "effectTarget"
+    ],
+    "cn": [
+        "给予对象一张原版书页",
+        "按原版整数ID生成一张战斗书页并加入手牌。模组书页请使用带包ID的另一个动作。",
+        "原版书页ID#ALL_CARDS"
+    ]
+}

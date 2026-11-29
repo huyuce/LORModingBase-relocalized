@@ -2,7 +2,17 @@
     "usings":[],
     "type":["WHILE"],
     "inputtedParameter":["", ""],
-    "subBlockWhiteFilter":["&ALL"],
+    "subBlockWhiteFilter": [
+        "&ALL",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],
     "kr":[
         "커스텀 반복 블록",
         "커스텀 반복 블록입니다. 텍스트창에서 오른쪽 마우스를 눌러서 무엇이든 직접 삽입시킬 수 있습니다",
@@ -18,9 +28,9 @@
         "This is a custom while block. With the right mouse button in a text editor, You can insert any code you want",
         "Name,Edit code"
     ],
-    "cn":[
-        "Custom WHILE block",
-        "This is a custom while block. With the right mouse button in a text editor, You can insert any code you want",
-        "Name,Edit code"
+    "cn": [
+        "自定义循环（高级 C#）",
+        "高级功能：需要自己填写C#代码；不熟悉C#时请使用有中文说明的时机、作用对象、条件和动作。",
+        "名称,C#代码（高级）"
     ]
 }

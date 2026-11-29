@@ -1,0 +1,16 @@
+RencounterManager.MovingAction movingAction = new RencounterManager.MovingAction(ActionDetail.{{0}}, CharMoveState.{{1}}, {{2}}f, false, 0.2f, 1f);
+movingAction.SetEffectTiming(EffectTiming.PRE, EffectTiming.NOT_PRINT, EffectTiming.WITHOUT_DMGTEXT);
+if (!string.IsNullOrEmpty("{{5}}"))
+    movingAction.customEffectRes = "{{5}}";
+list.Add(movingAction);
+RencounterManager.MovingAction movingAction2 = new RencounterManager.MovingAction(ActionDetail.{{0}}, CharMoveState.Stop, {{3}}f, false, 0.15f, 0.15f);
+movingAction2.SetEffectTiming(EffectTiming.PRE, EffectTiming.PRE, EffectTiming.PRE);
+if (!string.IsNullOrEmpty("{{5}}"))
+    movingAction2.customEffectRes = "{{5}}";
+list.Add(movingAction2);
+RencounterManager.MovingAction movingAction3 = new RencounterManager.MovingAction(ActionDetail.{{0}}, CharMoveState.{{4}}, {{2}}f, false, 0.35f, 0.35f);
+movingAction3.SetEffectTiming(EffectTiming.PRE, EffectTiming.NOT_PRINT, EffectTiming.WITHOUT_DMGTEXT);
+if (!string.IsNullOrEmpty("{{5}}"))
+    movingAction3.customEffectRes = "{{5}}";
+list.Add(movingAction3);
+opponent.infoList.Add(new RencounterManager.MovingAction(ActionDetail.Damaged, CharMoveState.Stop, 1f, false, 0.5f, 1f));

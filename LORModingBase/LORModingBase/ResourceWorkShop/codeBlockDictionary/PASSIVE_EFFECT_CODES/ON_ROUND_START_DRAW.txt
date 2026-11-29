@@ -1,0 +1,5 @@
+public override void OnRoundStart()
+{
+    base.owner.allyCardDetail.DrawCards({{0}});
+    base.owner.cardSlotDetail.RecoverPlayPoint({{1}});
+}

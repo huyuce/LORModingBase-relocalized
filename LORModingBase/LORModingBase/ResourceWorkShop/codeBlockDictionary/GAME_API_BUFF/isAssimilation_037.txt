@@ -1,0 +1,8 @@
+public override bool isAssimilation
+{
+    get
+    {
+        {{children}}
+        return base.isAssimilation;
+    }
+}

@@ -18,9 +18,9 @@
         "Determine the type of buff",
         "Buff Type$&ENUM_BUF_POSITIVE_TYPE"
     ],
-    "cn":[
-        "Determine the type of buff Base Block",
-        "Determine the type of buff",
-        "Buff Type$&ENUM_BUF_POSITIVE_TYPE"
+    "cn": [
+        "设置状态的正负面类型",
+        "设置状态的正负面类型。这是一项类级设置，应放在对应基础块下，不放在动作内部。",
+        "状态类型$&ENUM_BUF_POSITIVE_TYPE"
     ]
 }

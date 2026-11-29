@@ -1,0 +1,1 @@
+{{effectTarget}}.TakeBreakDamage({{0}}, DamageType.Passive, {{unit}});

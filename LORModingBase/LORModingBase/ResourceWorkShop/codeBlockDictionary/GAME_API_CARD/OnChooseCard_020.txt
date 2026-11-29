@@ -1,0 +1,5 @@
+public override bool OnChooseCard(global::BattleUnitModel owner)
+{
+    {{children}}
+    return base.OnChooseCard(owner);
+}

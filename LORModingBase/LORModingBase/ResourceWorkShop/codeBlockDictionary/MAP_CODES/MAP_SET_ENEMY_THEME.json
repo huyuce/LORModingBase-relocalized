@@ -1,0 +1,21 @@
+{
+    "usings":["Sound"],
+    "type":["MAP"],
+    "inputtedParameter":["bgmFileName"],
+    "subBlockWhiteFilter":[],
+    "kr":[
+        "적 테마 BGM 설정",
+        "라운드 시작시 적 테마 BGM을 설정합니다",
+        "BGM 파일명-bgmFileName,BGM 파일명"
+    ],
+    "en":[
+        "Set Enemy Theme BGM",
+        "Set enemy theme BGM on round start",
+        "BGM File Name-bgmFileName,BGM File Name"
+    ],
+    "cn": [
+        "设置敌方主题BGM",
+        "回合开始时设置敌方主题背景音乐",
+        "BGM文件名,BGM文件名"
+    ]
+}

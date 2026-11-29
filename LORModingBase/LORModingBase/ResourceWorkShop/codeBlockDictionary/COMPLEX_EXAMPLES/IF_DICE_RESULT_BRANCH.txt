@@ -1,0 +1,15 @@
+bool <<0>> = (behavior.DiceVanillaValue >= behavior.GetDiceVanillaMax());
+bool <<1>> = (behavior.DiceVanillaValue <= behavior.GetDiceVanillaMin());
+string <<2>> = "{{0}}";
+if (<<2>> == "MAX" && <<0>>)
+{
+    {{1}}
+}
+else if (<<2>> == "MIN" && <<1>>)
+{
+    {{1}}
+}
+else if (<<2>> == "RANDOM" && RandomUtil.Range(0, 100) < 50)
+{
+    {{1}}
+}

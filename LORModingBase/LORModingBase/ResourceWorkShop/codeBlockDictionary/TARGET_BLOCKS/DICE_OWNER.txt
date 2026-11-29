@@ -1,0 +1,7 @@
+{
+    BattleUnitModel <<0>> = behavior.card.owner;
+    if (<<0>> != null && !<<0>>.IsDead())
+    {
+        {{children}}
+    }
+}

@@ -1,0 +1,15 @@
+{"usings":[],"type":["BASE"],"inputtedParameter":[],"subBlockWhiteFilter": [
+        "&GROUP_GLOBAL_ABILITY",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],"cn": [
+        "查询是否免疫此状态类型",
+        "查询是否免疫此状态类型。这是属性查询，子链接需要返回是/否，而不是声明另一个触发时机。",
+        ""
+    ],"en":["Immune by Buff Type","Immune to all buffs of Positive/Negative/Neutral type",""],"kr":["버프 유형 면역","특정 유형의 모든 버프에 면역",""],"jp":["Immune by Buff Type","Immune to specific type buffs",""]}

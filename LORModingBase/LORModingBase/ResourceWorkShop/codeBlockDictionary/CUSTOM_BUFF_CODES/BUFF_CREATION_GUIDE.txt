@@ -1,0 +1,6 @@
+// Buff创建清单:
+// 1. 图标: Assemblies/Artwork/Buff/【keywordId】.png
+// 2. 描述: Assemblies/Localize/cn/EffectTexts/【keywordId】.xml
+// 3. 构造函数中: typeof(BattleUnitBuf).GetField("_bufIcon",AccessTools.all).SetValue(this,icon);
+//              typeof(BattleUnitBuf).GetField("_iconInit",AccessTools.all).SetValue(this,true);
+// 4. Initializer中加载: Tex.LoadImage + Sprite.Create 存入静态字典

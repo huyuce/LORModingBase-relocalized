@@ -1,0 +1,5 @@
+public override void BeforeGiveDamage()
+{
+    base.BeforeGiveDamage();
+    {{children}}
+}

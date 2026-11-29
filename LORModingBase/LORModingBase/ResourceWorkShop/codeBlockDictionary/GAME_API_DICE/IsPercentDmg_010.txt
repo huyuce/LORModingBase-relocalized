@@ -1,0 +1,8 @@
+public override bool IsPercentDmg
+{
+    get
+    {
+        {{children}}
+        return base.IsPercentDmg;
+    }
+}

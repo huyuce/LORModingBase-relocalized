@@ -1,0 +1,15 @@
+{
+    "usings": [],
+    "type": [
+        "ACTION"
+    ],
+    "inputtedParameter": [
+        "1"
+    ],
+    "subBlockWhiteFilter": [],
+    "cn": [
+        "速度骰子增加",
+        "在速度骰子数量回调中返回额外数量。",
+        "增加量"
+    ]
+}

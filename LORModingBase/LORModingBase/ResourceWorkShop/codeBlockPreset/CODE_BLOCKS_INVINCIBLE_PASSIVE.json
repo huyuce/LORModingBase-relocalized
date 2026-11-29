@@ -1,0 +1,18 @@
+[
+    [
+        "BASE_PASSIVE_CODES/BASE_KEY_CARD_PASSIVE",
+        "ROOT",
+        ""
+    ],
+    [
+        "BASE_PASSIVE_CODES/BASE_GET_DAMAGE_REDUCTION_ALL",
+        "REDUCTION",
+        "ROOT"
+    ],
+    [
+        "ACTION_PASSIVE_CODES/ACTION_RETURN_VALUE",
+        "RETURN",
+        "REDUCTION",
+        "99999"
+    ]
+]

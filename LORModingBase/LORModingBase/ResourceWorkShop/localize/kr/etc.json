@@ -1,10 +1,10 @@
 {
     "%ExtraToolsWindowName%":"프로그램이 제공하는 추가적인 기능들",
 
-    "%LblLogRedirect1%":"※ 효율적인 디버깅을 위한 게임 로그데이터 리다이렉트",
-    "%LblLogRedirect2%":"내부적인 로그데이터가 기반모드의 BaseModes디렉터리에 파일로 출력되도록 만들어서 디버깅 효율을 상승시킵니다",
-    "%BtnExecuteDebugRedirect%":"[실행]",
-    "%BtnExecuteDebugRedirect_ToolTip%":"이 툴을 실행시킵니다",
+    "%LblLogRedirect1%":"Native game logs",
+    "%LblLogRedirect2%":"Open the folder containing the game's original Player.log.",
+    "%BtnExecuteDebugRedirect%":"[Open logs]",
+    "%BtnExecuteDebugRedirect_ToolTip%":"Open the native game log folder",
 
     "BtnExecuteDebugRedirect_Click_Info_1":"성공적으로 적용되었습니다. 로그 메세지는'\\Library Of Ruina\\LibraryOfRuina_Data\\BaseMods'에 표시됩니다",
     "BtnExecuteDebugRedirect_Click_Info_2":"툴 실행 성공",
@@ -13,9 +13,9 @@
     "BtnExecuteDebugRedirect_Click_Error_2":"툴 실행 중 에러",
     "BtnExecuteDebugRedirect_Click_Error_3":"툴 실행 에러",
 
-    "%LblLogManagement1%":"※ 로그파일 내용 관리 기능 활성화",
-    "%LblLogManagement2%":"게임 자동실행시 로그 파일이 자동으로 초기화되고 관련 내용을 실시간으로 출력시키는 창을 띄웁니다",
-    "%CbxIsLogPlusMod_ToolTip%":"체크를 하면 로그파일이 프로그램에서 관리됩니다",
+    "%LblLogManagement1%":"Show logs when launching the game",
+    "%LblLogManagement2%":"Read recent information and errors from Player.log.",
+    "%CbxIsLogPlusMod_ToolTip%":"Show the game log window on launch",
     
     "%BtnOk%":"[완료]",
     "%BtnOk_ToolTip%":"창을 닫습니다",

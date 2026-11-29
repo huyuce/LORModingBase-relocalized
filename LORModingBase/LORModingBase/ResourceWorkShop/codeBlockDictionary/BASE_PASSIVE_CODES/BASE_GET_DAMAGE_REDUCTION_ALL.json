@@ -1,0 +1,15 @@
+{"usings":[],"type":["BASE"],"inputtedParameter":[],"subBlockWhiteFilter": [
+        "&GROUP_GLOBAL_PASSIVE",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],"cn": [
+        "查询固定体力伤害减免",
+        "查询固定体力伤害减免。这是属性查询，子链接需要返回数值，而不是声明另一个触发时机。",
+        ""
+    ],"en":["Damage Reduction All","Return global damage reduction (99999 = invincible)",""],"kr":["피해 감소(전체)","전체 피해 감소량 반환 (99999 = 무적)",""],"jp":["Damage Reduction All","Return global damage reduction",""]}

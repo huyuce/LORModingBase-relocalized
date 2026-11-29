@@ -1,0 +1,5 @@
+public override float DmgFactor(int dmg, global::DamageType type, global::KeywordBuf keyword)
+{
+    {{children}}
+    return base.DmgFactor(dmg, type, keyword);
+}

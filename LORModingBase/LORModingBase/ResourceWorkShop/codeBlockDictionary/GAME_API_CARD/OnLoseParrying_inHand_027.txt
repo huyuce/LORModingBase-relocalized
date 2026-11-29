@@ -1,0 +1,5 @@
+public override void OnLoseParrying_inHand(global::BattleUnitModel unit, global::BattleDiceCardModel self, global::BattleDiceBehavior behavior)
+{
+    base.OnLoseParrying_inHand(unit, self, behavior);
+    {{children}}
+}

@@ -1,0 +1,5 @@
+public override void OnLayerChanged(string layerName)
+{
+    base.OnLayerChanged(layerName);
+    {{children}}
+}

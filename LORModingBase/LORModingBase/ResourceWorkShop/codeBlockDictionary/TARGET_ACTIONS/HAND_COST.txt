@@ -1,0 +1,1 @@
+foreach (BattleDiceCardModel <<0>> in {{effectTarget}}.allyCardDetail.GetHand()) <<0>>.AddCost({{0}});

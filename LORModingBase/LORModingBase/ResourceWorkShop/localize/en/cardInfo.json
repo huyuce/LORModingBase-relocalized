@@ -53,6 +53,7 @@
     "Type_OnlyPage":"OnlyPage - Only specific Key Page can use",
     "Type_Basic":"Basic - Unlimited usage",
     "Type_EGO":"Type for EGO page",
+    "Type_Personal":"Type for equipment page",
     "Type_EgoPersonal":"Type for personal EGO page",
     "Type_NoOption":"Normal Combat Bookshelf",
 

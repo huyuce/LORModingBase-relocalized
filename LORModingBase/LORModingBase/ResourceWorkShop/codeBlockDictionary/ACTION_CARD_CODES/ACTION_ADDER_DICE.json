@@ -18,9 +18,9 @@
         "Make weak or powerful for dice of owner or enemy",
         "Target$-owner$-target,Dice type$&ENUM_DICE_MATCH,Degree"
     ],
-    "cn":[
-        "Make weak or powerful for dice of owner or enemy",
-        "Make weak or powerful for dice of owner or enemy",
-        "Target$-owner$-target,Dice type$&ENUM_DICE_MATCH,Degree"
+    "cn": [
+        "调整本次书页中指定骰子威力",
+        "调整本次书页中指定骰子威力。执行一次动作，没有子链接；数量或数值直接填数字。需要直观选择自身、队友或敌人时，优先连接“作用对象”再使用通用目标效果。",
+        "作用单位$自身-owner$书页目标-target,骰子类别$&ENUM_DICE_MATCH,数值"
     ]
 }

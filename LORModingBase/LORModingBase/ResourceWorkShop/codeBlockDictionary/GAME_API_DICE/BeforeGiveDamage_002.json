@@ -1,0 +1,32 @@
+{
+    "usings": [],
+    "type": [
+        "BASE"
+    ],
+    "inputtedParameter": [],
+    "subBlockWhiteFilter": [
+        "TARGET_BLOCKS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS",
+        "FLOW_BLOCKS",
+        "DICE_ACTIONS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "ACTION_PASSIVE_CODES/ACTION_RETURN_TRUE",
+        "ACTION_PASSIVE_CODES/ACTION_RETURN_FALSE",
+        "ACTION_PASSIVE_CODES/ACTION_RETURN_VALUE",
+        "&GROUP_GLOBAL_ABILITY"
+    ],
+    "apiSignature": [
+        "BeforeGiveDamage(global::BattleUnitModel)"
+    ],
+    "apiBase": [
+        "DiceCardAbilityBase"
+    ],
+    "cn": [
+        "即将造成伤害前 · BeforeGiveDamage(global::BattleUnitModel)",
+        "【单颗骰子·完整接口】即将造成伤害前。原始签名：BeforeGiveDamage(global::BattleUnitModel)。先执行原版默认处理，再执行子链接。",
+        ""
+    ]
+}

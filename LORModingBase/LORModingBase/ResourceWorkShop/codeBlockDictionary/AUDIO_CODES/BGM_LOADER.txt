@@ -1,0 +1,55 @@
+private static Dictionary<string, AudioClip> _clips = new Dictionary<string, AudioClip>();
+private static GameObject _audioParent = null;
+
+private static void EnsureAudioParent()
+{
+    if (_audioParent == null)
+    {
+        _audioParent = new GameObject("AudioParent_{{0}}");
+        UnityEngine.Object.DontDestroyOnLoad(_audioParent);
+    }
+}
+
+private static void LoadAudioClips(string dirPath)
+{
+    if (!Directory.Exists(dirPath)) return;
+    foreach (string file in Directory.GetFiles(dirPath, "*.*", SearchOption.AllDirectories))
+    {
+        string ext = Path.GetExtension(file).ToLower();
+        string name = Path.GetFileNameWithoutExtension(file);
+        if (ext == ".wav" && !_clips.ContainsKey(name))
+        {
+            WWW www = new WWW("file://" + file);
+            while (!www.isDone) { }
+            AudioClip clip = www.GetAudioClip(false, false);
+            clip.name = name;
+            _clips[name] = clip;
+        }
+    }
+}
+
+public static AudioSource Play(string name, float volume = 1f, bool loop = false)
+{
+    EnsureAudioParent();
+    if (!_clips.TryGetValue(name, out AudioClip clip) || clip == null)
+        return null;
+    GameObject go = new GameObject("BGM_" + name);
+    go.transform.SetParent(_audioParent.transform);
+    AudioSource source = go.AddComponent<AudioSource>();
+    source.clip = clip;
+    source.loop = loop;
+    source.volume = Mathf.Clamp01(volume);
+    source.Play();
+    if (!loop)
+        UnityEngine.Object.Destroy(go, clip.length);
+    return source;
+}
+
+public static void StopAll()
+{
+    if (_audioParent != null)
+    {
+        foreach (AudioSource src in _audioParent.GetComponentsInChildren<AudioSource>())
+            src.Stop();
+    }
+}

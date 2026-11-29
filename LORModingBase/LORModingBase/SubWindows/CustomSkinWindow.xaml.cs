@@ -20,6 +20,7 @@ namespace LORModingBase.SubWindows
         public CustomSkinWindow()
         {
             InitializeComponent();
+            this.Owner = Application.Current.MainWindow;
             Tools.WindowControls.LocalizeWindowControls(this, DM.LANGUAGE_FILE_NAME.CUSTOM_SKIN_INFO);
 
             SKIN_DIRECTORY = $"{DM.Config.CurrentWorkingDirectory}\\Char";

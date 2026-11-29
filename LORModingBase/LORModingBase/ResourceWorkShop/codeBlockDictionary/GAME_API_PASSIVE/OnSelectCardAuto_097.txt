@@ -1,0 +1,5 @@
+public override global::BattleDiceCardModel OnSelectCardAuto(global::BattleDiceCardModel origin, int currentDiceSlotIdx)
+{
+    {{children}}
+    return base.OnSelectCardAuto(origin, currentDiceSlotIdx);
+}

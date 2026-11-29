@@ -1,0 +1,5 @@
+public override int ChangeTargetSlot(global::BattleDiceCardModel card, global::BattleUnitModel target, int currentSlot, int targetSlot, bool teamkill)
+{
+    {{children}}
+    return base.ChangeTargetSlot(card, target, currentSlot, targetSlot, teamkill);
+}

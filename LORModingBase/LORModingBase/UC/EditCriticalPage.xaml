@@ -32,16 +32,16 @@
                 </Grid.ColumnDefinitions>
                 <Rectangle Grid.ColumnSpan="4" RadiusX="5" RadiusY="5" Fill="#54000000" Margin="3"/>
                 <Viewbox Grid.Column="0" Stretch="Fill" Margin="15,7">
-                    <Button x:Name="BtnRarity_Common" ToolTip="보급 책장으로 지정" Grid.Column="0" Content="보급" FontSize="15" Foreground="#FF30BF4B" Tag="#5430BF4B" Style="{StaticResource StyBtnMenu}" Background="#54FFFFFF" Click="ChangeRarityButtonEvents"/>
+                    <Button x:Name="BtnRarity_Common" ToolTip="보급 책장으로 지정" Grid.Column="0" Content="平装" FontSize="15" Foreground="#FF30BF4B" Tag="#5430BF4B" Style="{StaticResource StyBtnMenu}" Background="#54FFFFFF" Click="ChangeRarityButtonEvents"/>
                 </Viewbox>
                 <Viewbox Grid.Column="1" Stretch="Fill" Margin="15,7">
-                    <Button x:Name="BtnRarity_Uncommon" ToolTip="고급 책장으로 지정" Grid.Column="1" Content="고급" FontSize="15" Foreground="#FF306ABF" Tag="#54306ABF" Style="{StaticResource StyBtnMenu}" Click="ChangeRarityButtonEvents"/>
+                    <Button x:Name="BtnRarity_Uncommon" ToolTip="고급 책장으로 지정" Grid.Column="1" Content="精装" FontSize="15" Foreground="#FF306ABF" Tag="#54306ABF" Style="{StaticResource StyBtnMenu}" Click="ChangeRarityButtonEvents"/>
                 </Viewbox>
                 <Viewbox Grid.Column="2" Stretch="Fill" Margin="15,7">
-                    <Button x:Name="BtnRarity_Rare" ToolTip="한정 책장으로 지정" Grid.Column="2" Content="한정" FontSize="15" Foreground="#FF8030BF" Tag="#548030BF" Style="{StaticResource StyBtnMenu}" Click="ChangeRarityButtonEvents"/>
+                    <Button x:Name="BtnRarity_Rare" ToolTip="한정 책장으로 지정" Grid.Column="2" Content="限定" FontSize="15" Foreground="#FF8030BF" Tag="#548030BF" Style="{StaticResource StyBtnMenu}" Click="ChangeRarityButtonEvents"/>
                 </Viewbox>
                 <Viewbox Grid.Column="3" Stretch="Fill" Margin="15,7">
-                    <Button x:Name="BtnRarity_Unique" ToolTip="예술 책장으로 지정" Grid.Column="3" Content="예술" FontSize="15" Foreground="#FFF3B530" Tag="#54F3B530" Style="{StaticResource StyBtnMenu}" Click="ChangeRarityButtonEvents"/>
+                    <Button x:Name="BtnRarity_Unique" ToolTip="예술 책장으로 지정" Grid.Column="3" Content="艺术" FontSize="15" Foreground="#FFF3B530" Tag="#54F3B530" Style="{StaticResource StyBtnMenu}" Click="ChangeRarityButtonEvents"/>
                 </Viewbox>
             </Grid>
             <Grid Grid.Row="1">
@@ -309,10 +309,12 @@
                 <RowDefinition Height="9*"/>
                 <RowDefinition Height="9*"/>
                 <RowDefinition Height="9*"/>
+                <RowDefinition Height="9*"/>
+                <RowDefinition Height="9*"/>
                 <RowDefinition Height="28*"/>
                 <RowDefinition Height="9*"/>
             </Grid.RowDefinitions>
-            <Rectangle Grid.RowSpan="4" RadiusX="5" RadiusY="5" Fill="#54000000" Margin="1"/>
+            <Rectangle Grid.RowSpan="6" RadiusX="5" RadiusY="5" Fill="#54000000" Margin="1"/>
             <Button x:Name="BtnCiricalBookInfo" Grid.Row="0"  Style="{StaticResource StyBtnMenu}" ToolTip="핵심 책장에 대한 이야기를 입력합니다 (미입력)" RenderTransformOrigin="0.5,0.5" Click="RightMenuButtonEvents" >
                 <Button.RenderTransform>
                     <TransformGroup>
@@ -365,9 +367,35 @@
                     <ImageBrush ImageSource="../Resources/IconNoUniqueCard.png"/>
                 </Button.Background>
             </Button>
+            <Button x:Name="BookPersonalCards" Grid.Row="4"  Style="{StaticResource StyBtnMenu}" ToolTip="이 핵심책장에 묶을 개인 책장을 입력합니다 (미입력)" RenderTransformOrigin="0.5,0.5" Click="SelectItemListButtonEvents" >
+                <Button.RenderTransform>
+                    <TransformGroup>
+                        <ScaleTransform ScaleX="10" ScaleY="10"/>
+                        <SkewTransform/>
+                        <RotateTransform/>
+                        <TranslateTransform/>
+                    </TransformGroup>
+                </Button.RenderTransform>
+                <Button.Background>
+                    <ImageBrush ImageSource="../Resources/IconNoUniqueCard.png"/>
+                </Button.Background>
+            </Button>
+            <Button x:Name="BookPersonalEgoCards" Grid.Row="5"  Style="{StaticResource StyBtnMenu}" ToolTip="이 핵심책장에 묶을 개인 EGO 책장을 입력합니다 (미입력)" RenderTransformOrigin="0.5,0.5" Click="SelectItemListButtonEvents" >
+                <Button.RenderTransform>
+                    <TransformGroup>
+                        <ScaleTransform ScaleX="10" ScaleY="10"/>
+                        <SkewTransform/>
+                        <RotateTransform/>
+                        <TranslateTransform/>
+                    </TransformGroup>
+                </Button.RenderTransform>
+                <Button.Background>
+                    <ImageBrush ImageSource="../Resources/IconNoUniqueCard.png"/>
+                </Button.Background>
+            </Button>
             
-            <Rectangle Grid.Row="4" Grid.RowSpan="1" RadiusX="5" RadiusY="5" Fill="#54000000" Margin="1"/>
-            <Button x:Name="BtnRangeType" Grid.Row="4"  Style="{StaticResource StyBtnMenu}" ToolTip="클릭시 원거리 속성을 변경합니다. (현재 : 일반 책장)" RenderTransformOrigin="0.5,0.5" PreviewMouseDown="TypeLoopButtonEvents">
+            <Rectangle Grid.Row="6" Grid.RowSpan="1" RadiusX="5" RadiusY="5" Fill="#54000000" Margin="1"/>
+            <Button x:Name="BtnRangeType" Grid.Row="6"  Style="{StaticResource StyBtnMenu}" ToolTip="클릭시 원거리 속성을 변경합니다. (현재 : 일반 책장)" RenderTransformOrigin="0.5,0.5" PreviewMouseDown="TypeLoopButtonEvents">
                 <Button.RenderTransform>
                     <TransformGroup>
                         <ScaleTransform ScaleX="10" ScaleY="10"/>
@@ -381,8 +409,8 @@
                 </Button.Background>
             </Button>
 
-            <Rectangle Grid.Row="5" Grid.RowSpan="4" RadiusX="5" RadiusY="5" Fill="#54000000" Margin="1"/>
-            <Button x:Name="BtnCopyPage" Grid.Row="5"  Style="{StaticResource StyBtnMenu}" ToolTip="핵심 책장을 복제해서 새로운 핵심 책장을 만듭니다" Click="RightMenuButtonEvents">
+            <Rectangle Grid.Row="7" Grid.RowSpan="4" RadiusX="5" RadiusY="5" Fill="#54000000" Margin="1"/>
+            <Button x:Name="BtnCopyPage" Grid.Row="7"  Style="{StaticResource StyBtnMenu}" ToolTip="핵심 책장을 복제해서 새로운 핵심 책장을 만듭니다" Click="RightMenuButtonEvents">
                 <Button.RenderTransform>
                     <TransformGroup>
                         <ScaleTransform ScaleX="10" ScaleY="12"/>
@@ -395,7 +423,7 @@
                     <ImageBrush ImageSource="../Resources/BtnCopy.png"/>
                 </Button.Background>
             </Button>
-            <Button x:Name="BtnDelete" Grid.Row="8" Style="{StaticResource StyBtnMenu}" HorizontalAlignment="Center" Click="RightMenuButtonEvents" ToolTip="핵심 책장을 삭제합니다" >
+            <Button x:Name="BtnDelete" Grid.Row="10" Style="{StaticResource StyBtnMenu}" HorizontalAlignment="Center" Click="RightMenuButtonEvents" ToolTip="핵심 책장을 삭제합니다" >
                 <Button.RenderTransform>
                     <TransformGroup>
                         <ScaleTransform ScaleX="10" ScaleY="12"/>

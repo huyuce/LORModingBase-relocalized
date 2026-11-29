@@ -1,0 +1,28 @@
+[
+    [
+        "BASE_PASSIVE_CODES/BASE_KEY_CARD_PASSIVE",
+        "ROOT",
+        ""
+    ],
+    [
+        "BASE_PASSIVE_CODES/BASE_IS_IMMUNE_BUFF",
+        "IMMUNE",
+        "ROOT"
+    ],
+    [
+        "IF_PASSIVE_CODES/IF_BUFF_BY_KEYWORD",
+        "CHECK",
+        "IMMUNE",
+        "Burn"
+    ],
+    [
+        "ACTION_PASSIVE_CODES/ACTION_RETURN_TRUE",
+        "YES",
+        "CHECK"
+    ],
+    [
+        "ACTION_PASSIVE_CODES/ACTION_RETURN_FALSE",
+        "NO",
+        "IMMUNE"
+    ]
+]

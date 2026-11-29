@@ -2,9 +2,17 @@
     "usings":[],
     "type":["BASE"],
     "inputtedParameter":[],
-    "subBlockWhiteFilter":[
+    "subBlockWhiteFilter": [
         "&GROUP_GLOBAL_BUFF",
-        "&GROUP_GLOBAL_BUFF_BEHAVIOR"
+        "&GROUP_GLOBAL_BUFF_BEHAVIOR",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
     ],
     "kr":[
         "합 패배시 기반 블록",
@@ -21,9 +29,9 @@
         "Base block for invoking action when losing in dice value",
         ""
     ],
-    "cn":[
-        "Lose parrying Base Block",
-        "Base block for invoking action when losing in dice value",
+    "cn": [
+        "拼点失败时",
+        "拼点失败时。把对象、条件或动作连接到此块下；同级时机互不嵌套。 此时提供behavior（本次骰子），可连接骰子属性与目标相关效果。",
         ""
     ]
 }

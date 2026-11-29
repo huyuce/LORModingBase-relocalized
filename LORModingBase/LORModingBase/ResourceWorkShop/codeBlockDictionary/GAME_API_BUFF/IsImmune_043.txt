@@ -1,0 +1,5 @@
+public override bool IsImmune(global::BufPositiveType posType)
+{
+    {{children}}
+    return base.IsImmune(posType);
+}

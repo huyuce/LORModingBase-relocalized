@@ -1,0 +1,17 @@
+{
+    "usings":[],"type":["PASSIVE"],"inputtedParameter": [
+        "1",
+        "1",
+        "0"
+    ],"subBlockWhiteFilter":[],
+    "parameterTypes": [
+        "nonnegative",
+        "nonnegative",
+        "nonnegative"
+    ],
+    "cn": [
+        "属性：最大体力、混乱抗性及速度骰子数量",
+        "通过游戏的属性查询钩子返回加成，不直接写入只读最大值；不会额外执行一次治疗。",
+        "最大体力增加,最大混乱抗性增加,速度骰子数量增加"
+    ]
+}

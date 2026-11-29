@@ -18,9 +18,9 @@
         "Damage HP/break life of owner or target",
         "Target$-owner$-target,HP/Break$HP-TakeDamage$Break-TakeBreakDamage,Degree"
     ],
-    "cn":[
-        "Damage HP/break life of owner or target",
-        "Damage HP/break life of owner or target",
-        "Target$-owner$-target,HP/Break$HP-TakeDamage$Break-TakeBreakDamage,Degree"
+    "cn": [
+        "造成额外体力或混乱伤害",
+        "造成额外体力或混乱伤害。执行一次动作，没有子链接；数量或数值直接填数字。需要直观选择自身、队友或敌人时，优先连接“作用对象”再使用通用目标效果。",
+        "作用单位$自身-owner$书页目标-target,体力/混乱$体力伤害-TakeDamage$混乱伤害-TakeBreakDamage,数值"
     ]
 }

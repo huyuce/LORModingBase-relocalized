@@ -1,0 +1,5 @@
+{"usings":[],"type":["ACTION"],"inputtedParameter":["amount"],"subBlockWhiteFilter":[],"cn": [
+        "恢复自身混乱抗性",
+        "恢复自身指定数值的混乱抗性",
+        "恢复量,数值"
+    ],"en":["Recover Break Life","Recover specified amount of break life","Amount-amount,Amount"],"kr":["흐트러짐 회복","지정된 양만큼 흐트러짐 회복","회복량-amount,양"],"jp":["Recover Break Life","Recover specified amount of break life","Amount-amount,Amount"]}

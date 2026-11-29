@@ -2,7 +2,17 @@
     "usings":[],
     "type":["IF"],
     "inputtedParameter":[],
-    "subBlockWhiteFilter":["&GROUP_GLOBAL_ABILITY"],
+    "subBlockWhiteFilter": [
+        "&GROUP_GLOBAL_ABILITY",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],
     "kr":[
         "일방 공격인 경우",
         "일방 공격 일때 조건을 발생시키기 위한 블록입니다",
@@ -18,9 +28,9 @@
         "Invoke if attack is One-way attack",
         ""
     ],
-    "cn":[
-        "One-way attack IF Block",
-        "Invoke if attack is One-way attack",
+    "cn": [
+        "当前为单方面攻击",
+        "当前为单方面攻击时才执行子链接。同级条件分别判断；需要同时满足多个条件时，将条件逐层连接。",
         ""
     ]
 }

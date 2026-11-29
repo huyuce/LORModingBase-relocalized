@@ -1,0 +1,32 @@
+{
+    "usings": [],
+    "type": [
+        "BASE"
+    ],
+    "inputtedParameter": [],
+    "subBlockWhiteFilter": [
+        "TARGET_BLOCKS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS",
+        "FLOW_BLOCKS",
+        "DICE_ACTIONS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "ACTION_PASSIVE_CODES/ACTION_RETURN_TRUE",
+        "ACTION_PASSIVE_CODES/ACTION_RETURN_FALSE",
+        "ACTION_PASSIVE_CODES/ACTION_RETURN_VALUE",
+        "&GROUP_GLOBAL_PASSIVE"
+    ],
+    "apiSignature": [
+        "OnFixedUpdateInWaitPhase(float)"
+    ],
+    "apiBase": [
+        "PassiveAbilityBase"
+    ],
+    "cn": [
+        "等待阶段固定帧更新 · OnFixedUpdateInWaitPhase(float)",
+        "【被动·完整接口】等待阶段固定帧更新。原始签名：OnFixedUpdateInWaitPhase(float)。先执行原版默认处理，再执行子链接。此接口每帧调用，避免无条件每帧叠层、抽牌或生成资源。",
+        ""
+    ]
+}

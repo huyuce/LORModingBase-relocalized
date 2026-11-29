@@ -1,0 +1,8 @@
+public override bool IsUniteCard
+{
+    get
+    {
+        {{children}}
+        return base.IsUniteCard;
+    }
+}

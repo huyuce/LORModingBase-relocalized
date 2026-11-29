@@ -1,0 +1,8 @@
+public override global::BufPositiveType positiveType
+{
+    get
+    {
+        {{children}}
+        return base.positiveType;
+    }
+}

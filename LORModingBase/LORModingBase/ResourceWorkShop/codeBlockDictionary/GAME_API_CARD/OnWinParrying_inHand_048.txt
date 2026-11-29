@@ -1,0 +1,5 @@
+public override void OnWinParrying_inHand(global::BattleUnitModel unit, global::BattleDiceCardModel self, global::BattleDiceBehavior behavior)
+{
+    base.OnWinParrying_inHand(unit, self, behavior);
+    {{children}}
+}

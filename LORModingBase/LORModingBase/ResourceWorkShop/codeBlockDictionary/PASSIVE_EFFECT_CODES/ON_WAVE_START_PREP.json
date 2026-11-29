@@ -1,0 +1,17 @@
+{
+    "usings":["BaseMod"],"type":["PASSIVE"],"inputtedParameter": [
+        "Strength",
+        "1",
+        "1"
+    ],"subBlockWhiteFilter":[],
+    "parameterTypes": [
+        "",
+        "nonnegative",
+        "nonnegative"
+    ],
+    "cn": [
+        "[波次开始]战前准备",
+        "波次开始时获得Buff并抽卡 这是完整时机块，直接连接到对应基础块；同一个时机通常只连接一个，多个效果请用细分时机与动作组合。",
+        "状态$&ENUM_KEY_WORD_BUF,层数,抽牌数量"
+    ]
+}

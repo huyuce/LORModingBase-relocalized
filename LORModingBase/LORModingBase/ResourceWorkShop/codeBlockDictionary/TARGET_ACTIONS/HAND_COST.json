@@ -1,0 +1,21 @@
+{
+    "usings": [],
+    "type": [
+        "ACTION"
+    ],
+    "inputtedParameter": [
+        "-1"
+    ],
+    "subBlockWhiteFilter": [],
+    "parameterTypes": [
+        "int"
+    ],
+    "requiredContext": [
+        "effectTarget"
+    ],
+    "cn": [
+        "修改对象当前手牌费用",
+        "对当前手牌逐张增加费用；负数用于降费。这是卡牌实例的费用变化，会保留到实例被清理，不能把它理解为自动下幕恢复。",
+        "费用增减"
+    ]
+}

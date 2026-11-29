@@ -1,0 +1,18 @@
+{
+    "cn":[
+        "[示例]低血量伤害上限",
+        "当自身体力低于指定百分比时，受到的所有伤害不会超过指定值。修改条件块参数设置阈值和上限。"
+    ],
+    "en":[
+        "[Example]Low HP Damage Cap",
+        "When HP falls below a percentage, all damage taken is capped. Edit condition block parameters."
+    ],
+    "kr":[
+        "[예제]체력 부족시 피해 상한",
+        "체력이 일정 비율 이하일 때 받는 모든 피해가 지정된 값 이하로 제한됩니다."
+    ],
+    "jp":[
+        "[Example]Low HP Damage Cap",
+        "When HP falls below a percentage, all damage taken is capped. Edit condition block parameters."
+    ]
+}

@@ -1,0 +1,47 @@
+Application: LORModingBase-relocalized
+Application license: GNU GPL v3, see LICENSE.
+Source: https://github.com/huyuce/LORModingBase-relocalized
+
+Bundled compiler: Microsoft.Net.Compilers.Toolset 4.8.0 (Roslyn), MIT.
+Copyright (c) .NET Foundation and Contributors. All rights reserved.
+Source: https://github.com/dotnet/roslyn
+Package: https://www.nuget.org/packages/Microsoft.Net.Compilers.Toolset/4.8.0
+Additional compiler dependency notices: compiler/ThirdPartyNotices.rtf.
+
+Embedded JSON library: Newtonsoft.Json 13.0.4, MIT.
+Copyright (c) 2007 James Newton-King.
+Source: https://github.com/JamesNK/Newtonsoft.Json
+
+Embedded assembly loader: Costura.Fody 6.0.0, MIT.
+Copyright (c) 2012 Simon Cropp and contributors.
+Source: https://github.com/Fody/Costura
+
+Embedded metadata reader: Mono.Cecil (from Fody 6.9.3), MIT.
+Copyright (c) 2008 - 2015 Jb Evain
+Copyright (c) 2008 - 2011 Novell, Inc.
+Source and license: https://github.com/jbevain/cecil/blob/master/LICENSE.txt
+
+MIT license applying to the components above:
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Optional Microsoft .NET Framework 4.8 offline installer:
+Unmodified Microsoft redistributable; its own Microsoft license applies.
+The installer displays the applicable terms. SHA256 is recorded in SHA256SUMS.txt.
+Source: https://go.microsoft.com/fwlink/?linkid=2088631
+
+Library Of Ruina game assemblies and BaseMod are not redistributed here.
+The program reads those files from the user's game and Steam Workshop installation.

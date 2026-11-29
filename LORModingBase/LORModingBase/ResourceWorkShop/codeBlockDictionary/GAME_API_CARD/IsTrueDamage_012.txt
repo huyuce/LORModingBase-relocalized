@@ -1,0 +1,5 @@
+public override bool IsTrueDamage()
+{
+    {{children}}
+    return base.IsTrueDamage();
+}

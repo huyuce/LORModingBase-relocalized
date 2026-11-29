@@ -1,0 +1,60 @@
+<Window x:Class="LORModingBase.SubWindows.WelcomeWizard"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="欢迎使用 LOR Moding Base" Height="650" Width="780" MinHeight="520" MinWidth="640"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResize"
+        Icon="../Resources/icon.png">
+    <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="../Resources/MainBg.png"/>
+        </Grid.Background>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border x:Name="GrdDependencies" Grid.Row="0" Margin="15,15,15,0" Background="#44000000" Padding="12">
+            <StackPanel>
+                <TextBlock Text="首次运行环境检查" Foreground="#FFFFD9A3" FontSize="17" FontWeight="Bold"/>
+                <TextBlock x:Name="TblDependencies" Foreground="#FFDDDDDD" TextWrapping="Wrap" Margin="0,8"/>
+                <WrapPanel>
+                    <Button Content="选择游戏目录" Margin="0,3,8,3" Padding="8,4" Click="BtnGamePath_Click"/>
+                    <Button Content="订阅 BaseMod" Margin="0,3,8,3" Padding="8,4" Click="BtnBaseMod_Click"/>
+                    <Button Content="通过 Steam 启动游戏" Margin="0,3,8,3" Padding="8,4" Click="BtnStartGame_Click"/>
+                    <Button Content="重新检测" Margin="0,3,8,3" Padding="8,4" Click="BtnCheck_Click"/>
+                    <Button Content="安装与依赖说明" Margin="0,3,8,3" Padding="8,4" Click="BtnGuide_Click"/>
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+        <!-- 内容区域 -->
+        <Border Grid.Row="1" Margin="15" Background="#22FFFFFF" CornerRadius="5" Padding="15">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock x:Name="TblTitle" FontSize="18" FontWeight="Bold" 
+                               Foreground="#FFD4A017" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                    <TextBlock x:Name="TblContent" FontSize="13" Foreground="#FFDDDDDD" 
+                               TextWrapping="Wrap" LineHeight="22"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- 导航按钮 -->
+        <Grid Grid.Row="2" Margin="15,0,15,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <Button x:Name="BtnPrev" Grid.Column="0" Content="← 上一步" 
+                    Width="90" Height="30" Click="BtnPrev_Click" Visibility="Collapsed"/>
+            <TextBlock x:Name="TblStep" Grid.Column="2" Text="1/4" 
+                       FontSize="13" VerticalAlignment="Center" Foreground="#FF888888" Margin="0,0,15,0"/>
+            <Button x:Name="BtnNext" Grid.Column="4" Content="下一步 →" 
+                    Width="90" Height="30" Click="BtnNext_Click"/>
+        </Grid>
+    </Grid>
+</Window>

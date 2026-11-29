@@ -1,0 +1,4 @@
+if (dmg > {{0}})
+{
+    base.owner.RecoverHP(dmg - {{0}});
+}

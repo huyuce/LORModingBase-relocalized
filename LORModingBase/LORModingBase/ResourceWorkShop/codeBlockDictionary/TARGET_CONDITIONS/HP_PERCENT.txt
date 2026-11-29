@@ -1,0 +1,4 @@
+if ({{effectTarget}}.hp * 100f / Math.Max(1, {{effectTarget}}.MaxHp) {{0}} {{1}})
+{
+    {{children}}
+}

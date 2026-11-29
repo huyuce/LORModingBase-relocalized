@@ -14,13 +14,17 @@ namespace LORModingBase.SubWindows
     public partial class Global_InputInfoWithSearchWindow : Window
     {
         Action<string> afterSelectItem = null;
+        Action<string, string> afterSelectReference;
         List<string> selectItems = null;
+        string dllPreset = "";
+        string customItemWord = "";
 
         #region Constructor and preset
         public Global_InputInfoWithSearchWindow(Action<string> afterSelectItem, List<string> searchTypes, List<string> selectItems,
             string windowTitle= "사용할 내용을 더블클릭", string helpMessage="※ 사용할 내용을 더블클릭 하세요", string ItemHelpMessage="얻어진 내용들" )
         {
             InitializeComponent();
+            this.Owner = Application.Current.MainWindow;
             Tools.WindowControls.LocalizeWindowControls(this, DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW);
             this.afterSelectItem = afterSelectItem;
             this.selectItems = selectItems;
@@ -31,12 +35,20 @@ namespace LORModingBase.SubWindows
             LblItemHelpMessage.Content = ItemHelpMessage;
         }
 
-        public Global_InputInfoWithSearchWindow(Action<string> afterSelectItem, InputInfoWithSearchWindow_PRESET preset)
+        public Global_InputInfoWithSearchWindow(Action<string> afterSelectItem, InputInfoWithSearchWindow_PRESET preset,
+            Action<string, string> afterSelectReference = null)
         {
             InitializeComponent();
+            this.Owner = Application.Current.MainWindow;
             string CUSTOM_ITEM_WORD = DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW, $"CUSTOM_ITEM");
-            string IMAGE_DIRECTORY = $"{DM.Config.CurrentWorkingDirectory}\\ArtWork";
-            string SKIN_DIRECTORY = $"{DM.Config.CurrentWorkingDirectory}\\Char";
+            customItemWord = CUSTOM_ITEM_WORD;
+            this.afterSelectReference = afterSelectReference;
+            List<string> IMAGE_FILE_PATHS = DM.Config.GetModImageResourceFiles();
+            List<string> SKIN_DIRECTORIES = new List<string>
+            {
+                Path.Combine(DM.Config.CurrentWorkingDirectory, "Resource", "CharacterSkin"),
+                Path.Combine(DM.Config.CurrentWorkingDirectory, "Char")
+            };
             Tools.WindowControls.LocalizeWindowControls(this, DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW);
             this.afterSelectItem = afterSelectItem;
             List<string> searchTypes = new List<string>();
@@ -66,9 +78,9 @@ namespace LORModingBase.SubWindows
                 case InputInfoWithSearchWindow_PRESET.BOOK_ICON:
                     this.Title = DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW, $"BOOK_ICON_TITLE");
                     #region Add custom items
-                    if (Directory.Exists(IMAGE_DIRECTORY))
+                    if (IMAGE_FILE_PATHS.Count > 0)
                     {
-                        Directory.GetFiles(IMAGE_DIRECTORY).ForEachSafe((string imagePath) =>
+                        IMAGE_FILE_PATHS.ForEachSafe((string imagePath) =>
                         {
                             if (imagePath.Split('.').Last().ToLower() == "png" || imagePath.Split('.').Last().ToLower() == "jpg")
                             {
@@ -94,16 +106,16 @@ namespace LORModingBase.SubWindows
                 case InputInfoWithSearchWindow_PRESET.CHARACTER_SKIN:
                     this.Title = DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW, $"CHARACTER_SKIN_TITLE");
                     #region Add custom items
-                    if (Directory.Exists(SKIN_DIRECTORY))
+                    SKIN_DIRECTORIES.FindAll(Directory.Exists).ForEachSafe((string skinDirectory) =>
                     {
-                        Directory.GetDirectories(SKIN_DIRECTORY).ForEachSafe((string skinDir) =>
+                        Directory.GetDirectories(skinDirectory).ForEachSafe((string skinDir) =>
                         {                   
                             string CUSTOM_FILTER_DES = DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW, $"CUSTOM_ITEM");
                             string SKIN_NAME = $"Custom_{skinDir.Split('\\').Last()}";
 
                             selectItems.Add($"{CUSTOM_FILTER_DES} {SKIN_NAME}:{SKIN_NAME}");
                         });
-                    }
+                    });
                     searchTypes.Add(DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW, $"CUSTOM_ITEM"));
                     #endregion
                     DM.GameInfos.staticInfos["EquipPage"].rootDataNode.ActionXmlDataNodesByPath("Book", (DM.XmlDataNode bookNode) =>
@@ -163,9 +175,9 @@ namespace LORModingBase.SubWindows
                 case InputInfoWithSearchWindow_PRESET.CARD_ARTWORK:
                     this.Title = DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW, $"CARD_ARTWORK_TITLE");
                     #region Add custom items
-                    if (Directory.Exists(IMAGE_DIRECTORY))
+                    if (IMAGE_FILE_PATHS.Count > 0)
                     {
-                        Directory.GetFiles(IMAGE_DIRECTORY).ForEachSafe((string imagePath) =>
+                        IMAGE_FILE_PATHS.ForEachSafe((string imagePath) =>
                         {
                             if (imagePath.Split('.').Last().ToLower() == "png" || imagePath.Split('.').Last().ToLower() == "jpg")
                             {
@@ -382,9 +394,9 @@ namespace LORModingBase.SubWindows
                     break;
                 case InputInfoWithSearchWindow_PRESET.DICE_EFFECT_RESES:
                     #region Add custom items
-                    if (Directory.Exists(IMAGE_DIRECTORY))
+                    if (IMAGE_FILE_PATHS.Count > 0)
                     {
-                        Directory.GetFiles(IMAGE_DIRECTORY).ForEachSafe((string imagePath) =>
+                        IMAGE_FILE_PATHS.ForEachSafe((string imagePath) =>
                         {
                             if (imagePath.Split('.').Last().ToLower() == "png" || imagePath.Split('.').Last().ToLower() == "jpg")
                             {
@@ -418,9 +430,12 @@ namespace LORModingBase.SubWindows
         public Global_InputInfoWithSearchWindow(Action<string> afterSelectItem, string DLL_PRESET)
         {
             InitializeComponent();
+            this.Owner = Application.Current.MainWindow;
             string CUSTOM_ITEM_WORD = DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW, $"CUSTOM_ITEM");
-            string IMAGE_DIRECTORY = $"{DM.Config.CurrentWorkingDirectory}\\ArtWork";
-            string SOUND_DIRECTORY = $"{DM.Config.CurrentWorkingDirectory}\\Sounds";
+            customItemWord = CUSTOM_ITEM_WORD;
+            dllPreset = DLL_PRESET;
+            List<string> IMAGE_FILE_PATHS = DM.Config.GetModImageResourceFiles();
+            List<string> SOUND_FILE_PATHS = DM.Config.GetModSoundResourceFiles();
             Tools.WindowControls.LocalizeWindowControls(this, DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW);
             this.afterSelectItem = afterSelectItem;
             List<string> searchTypes = new List<string>();
@@ -458,18 +473,20 @@ namespace LORModingBase.SubWindows
                     #endregion
                     break;
                 case DLL_EDITOR_SELECT_PRESET.PERSONAL_EGO_CARD:
+                    this.Title = DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW, $"PERSONAL_EGO_CARD_TITLE");
                     DM.EditGameData_CardInfos.StaticCard.rootDataNode.ActionXmlDataNodesByPath("Card", (DM.XmlDataNode customCardNode) =>
                     {
-                        string CUSTOM_CARD_OPTION = customCardNode.GetInnerTextByPath("Option");
-                        if (CUSTOM_CARD_OPTION == "EgoPersonal")
+                        if (CardHasOption(customCardNode, "EgoPersonal"))
                             selectItems.Add($"{CUSTOM_ITEM_WORD} {DM.FullyLoclalizedGameDescriptions.GetFullDescriptionForCard(customCardNode.GetAttributesSafe("ID"))}");
                     });
+                    searchTypes.Add(CUSTOM_ITEM_WORD);
                     DM.GameInfos.staticInfos["Card"].rootDataNode.ActionXmlDataNodesByPath("Card", (DM.XmlDataNode customCardNode) =>
                     {
-                        string CUSTOM_CARD_OPTION = customCardNode.GetInnerTextByPath("Option");
-                        if (CUSTOM_CARD_OPTION == "EgoPersonal")
+                        if (CardHasOption(customCardNode, "EgoPersonal"))
                             selectItems.Add(DM.FullyLoclalizedGameDescriptions.GetFullDescriptionForCard(customCardNode.GetAttributesSafe("ID")));
                     });
+                    searchTypes.AddRange(DM.GetDivideInfo.GetAllDividedCardFilterInfo());
+                    searchTypes.AddRange(DM.GetLocalizedFilterList.GetLocalizedChapters());
                     break;
                 case DLL_EDITOR_SELECT_PRESET.ALL_CARDS:
                     this.Title = DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW, $"CARDS_TITLE");
@@ -508,9 +525,9 @@ namespace LORModingBase.SubWindows
 
                 case DLL_EDITOR_SELECT_PRESET.CUSTOM_IMAGE:
                     #region Add custom items
-                    if (Directory.Exists(IMAGE_DIRECTORY))
+                    if (IMAGE_FILE_PATHS.Count > 0)
                     {
-                        Directory.GetFiles(IMAGE_DIRECTORY).ForEachSafe((string imagePath) =>
+                        IMAGE_FILE_PATHS.ForEachSafe((string imagePath) =>
                         {
                             if (imagePath.Split('.').Last().ToLower() == "png" || imagePath.Split('.').Last().ToLower() == "jpg")
                             {
@@ -526,9 +543,9 @@ namespace LORModingBase.SubWindows
                     break;
                 case DLL_EDITOR_SELECT_PRESET.CUSTOM_IMAGE_FOR_NAME:
                     #region Add custom items
-                    if (Directory.Exists(IMAGE_DIRECTORY))
+                    if (IMAGE_FILE_PATHS.Count > 0)
                     {
-                        Directory.GetFiles(IMAGE_DIRECTORY).ForEachSafe((string imagePath) =>
+                        IMAGE_FILE_PATHS.ForEachSafe((string imagePath) =>
                         {
                             if (imagePath.Split('.').Last().ToLower() == "png" || imagePath.Split('.').Last().ToLower() == "jpg")
                             {
@@ -544,16 +561,35 @@ namespace LORModingBase.SubWindows
                     break;
                 case DLL_EDITOR_SELECT_PRESET.CUSTOM_IMAGE_PATH:
                     #region Add custom items
-                    if (Directory.Exists(IMAGE_DIRECTORY))
+                    if (IMAGE_FILE_PATHS.Count > 0)
                     {
-                        Directory.GetFiles(IMAGE_DIRECTORY).ForEachSafe((string imagePath) =>
+                        IMAGE_FILE_PATHS.ForEachSafe((string imagePath) =>
                         {
                             if (imagePath.Split('.').Last().ToLower() == "png" || imagePath.Split('.').Last().ToLower() == "jpg")
                             {
                                 string CUSTOM_FILTER_DES = DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW, $"CUSTOM_ITEM");
                                 string CUSTOM_NAME = imagePath.Split('\\').Last();
 
-                                selectItems.Add($"{CUSTOM_FILTER_DES} {CUSTOM_NAME}:/{DM.Config.CurrentWorkingDirectory.Split('\\').Last()}/ArtWork/{CUSTOM_NAME}");
+                                selectItems.Add($"{CUSTOM_FILTER_DES} {CUSTOM_NAME}:{DM.Config.GetBaseModRelativePath(imagePath)}");
+                            }
+                        });
+                    }
+                    searchTypes.Add(DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW, $"CUSTOM_ITEM"));
+                    #endregion
+                    break;
+                case DLL_EDITOR_SELECT_PRESET.CUSTOM_IMAGE_RELATIVE_PATH:
+                    #region Add custom items
+                    if (IMAGE_FILE_PATHS.Count > 0)
+                    {
+                        IMAGE_FILE_PATHS.ForEachSafe((string imagePath) =>
+                        {
+                            if (imagePath.Split('.').Last().ToLower() == "png" || imagePath.Split('.').Last().ToLower() == "jpg")
+                            {
+                                string CUSTOM_FILTER_DES = DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW, $"CUSTOM_ITEM");
+                                string CUSTOM_NAME = imagePath.Split('\\').Last();
+                                string CUSTOM_PATH = DM.Config.GetWorkspaceRelativePath(imagePath).Replace('\\', '/');
+
+                                selectItems.Add($"{CUSTOM_FILTER_DES} {CUSTOM_NAME}:{CUSTOM_PATH}");
                             }
                         });
                     }
@@ -562,16 +598,16 @@ namespace LORModingBase.SubWindows
                     break;
                 case DLL_EDITOR_SELECT_PRESET.CUSTOM_SOUND:
                     #region Add custom items
-                    if (Directory.Exists(SOUND_DIRECTORY))
+                    if (SOUND_FILE_PATHS.Count > 0)
                     {
-                        Directory.GetFiles(SOUND_DIRECTORY).ForEachSafe((string soundPath) =>
+                        SOUND_FILE_PATHS.ForEachSafe((string soundPath) =>
                         {
-                            if (soundPath.Split('.').Last().ToLower() == "wav")
+                            if (soundPath.Split('.').Last().ToLower() == "wav" || soundPath.Split('.').Last().ToLower() == "ogg" || soundPath.Split('.').Last().ToLower() == "mp3")
                             {
                                 string CUSTOM_FILTER_DES = DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW, $"CUSTOM_ITEM");
                                 string CUSTOM_NAME = soundPath.Split('\\').Last();
 
-                                selectItems.Add($"{CUSTOM_FILTER_DES} {CUSTOM_NAME}:/{DM.Config.CurrentWorkingDirectory.Split('\\').Last()}/Sounds/{CUSTOM_NAME}");
+                                selectItems.Add($"{CUSTOM_FILTER_DES} {CUSTOM_NAME}:{DM.Config.GetBaseModRelativePath(soundPath)}");
                             }
                         });
                     }
@@ -620,16 +656,17 @@ namespace LORModingBase.SubWindows
                     break;
                 case DLL_EDITOR_SELECT_PRESET.SOUND_FILE_NAME:
                     #region Add custom items
-                    if (Directory.Exists(SOUND_DIRECTORY))
+                    if (SOUND_FILE_PATHS.Count > 0)
                     {
-                        Directory.GetFiles(SOUND_DIRECTORY).ForEachSafe((string soundPath) =>
+                        SOUND_FILE_PATHS.ForEachSafe((string soundPath) =>
                         {
-                            if (soundPath.Split('.').Last().ToLower() == "wav")
+                            if (soundPath.Split('.').Last().ToLower() == "wav" || soundPath.Split('.').Last().ToLower() == "ogg" || soundPath.Split('.').Last().ToLower() == "mp3")
                             {
                                 string CUSTOM_FILTER_DES = DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW, $"CUSTOM_ITEM");
                                 string CUSTOM_NAME = soundPath.Split('\\').Last();
+                                string CUSTOM_PATH = DM.Config.GetWorkspaceRelativePath(soundPath).Replace('\\', '/');
 
-                                selectItems.Add($"{CUSTOM_FILTER_DES} {CUSTOM_NAME}:{CUSTOM_NAME}");
+                                selectItems.Add($"{CUSTOM_FILTER_DES} {CUSTOM_NAME}:{CUSTOM_PATH}");
                             }
                         });
                     }
@@ -688,10 +725,50 @@ namespace LORModingBase.SubWindows
         {
             if (LbxItems.SelectedItem != null)
             {
-                afterSelectItem(LbxItems.SelectedItem.ToString().Split(':').Last());
+                string selectedItem = LbxItems.SelectedItem.ToString();
+                if (afterSelectReference != null)
+                    afterSelectReference(GetSelectedValue(selectedItem), selectedItem.StartsWith(customItemWord)
+                        ? DM.Config.GetCurrentModPackageId() : "@origin");
+                else
+                    afterSelectItem(GetSelectedValue(selectedItem));
                 this.Close();
             }
         }
+
+        private string GetSelectedValue(string selectedItem)
+        {
+            string selectedValue = selectedItem.Split(':').Last();
+            if ((dllPreset == DLL_EDITOR_SELECT_PRESET.PERSONAL_EGO_CARD || dllPreset == DLL_EDITOR_SELECT_PRESET.ALL_CARDS)
+                && !string.IsNullOrEmpty(customItemWord)
+                && selectedItem.StartsWith(customItemWord))
+            {
+                return GetCurrentModLorIdExpression(selectedValue);
+            }
+            return selectedValue;
+        }
+
+        private string GetCurrentModLorIdExpression(string cardId)
+        {
+            if (string.IsNullOrEmpty(DM.Config.CurrentWorkingDirectory))
+                return cardId;
+
+            string packageId = GetCurrentModPackageId();
+            if (string.IsNullOrEmpty(packageId))
+                return cardId;
+
+            return $"new LorId(\"{packageId.Replace("\\", "\\\\").Replace("\"", "\\\"")}\", {cardId})";
+        }
+
+        private string GetCurrentModPackageId()
+        {
+            return DM.Config.GetCurrentModPackageId();
+        }
+
+        private bool CardHasOption(DM.XmlDataNode cardNode, string optionName)
+        {
+            return cardNode.GetXmlDataNodesByPath("Option").Any((DM.XmlDataNode optionNode) => optionNode.innerText == optionName);
+        }
+
         #region Search help methodes
         private void LbxSearchType_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
         {
@@ -746,6 +823,8 @@ namespace LORModingBase.SubWindows
         public const string SOUND_FILE_NAME = "SOUND_FILE_NAME";
 
         public const string CUSTOM_IMAGE_PATH = "CUSTOM_IMAGE_PATH";
+        public const string BUFF_POSITIVE_TYPE = "BUFF_POSITIVE_TYPE";
         public const string CUSTOM_IMAGE_FOR_NAME = "CUSTOM_IMAGE_FOR_NAME";
+        public const string CUSTOM_IMAGE_RELATIVE_PATH = "CUSTOM_IMAGE_RELATIVE_PATH";
     }
 }

@@ -1,0 +1,28 @@
+{
+    "usings":[],
+    "type":["PASSIVE"],
+    "inputtedParameter": [
+        "1",
+        "1"
+    ],
+    "subBlockWhiteFilter":[],
+    "kr":[
+        "[라운드 시작]드로우/속도",
+        "[라운드 시작]카드를 뽑고 속도 주사위를 추가합니다",
+        "드로우 수-count$속도 주사위-speed,드로우/속도"
+    ],
+    "en":[
+        "[Round Start]Draw/Speed",
+        "[Round Start]Draw cards and gain speed dice",
+        "Draw-count$Speed Dice-speed,Draw/Speed"
+    ],
+    "parameterTypes": [
+        "nonnegative",
+        "nonnegative"
+    ],
+    "cn": [
+        "每幕开始：抽牌并恢复光芒",
+        "第1项是抽牌数量，第2项是恢复光芒。速度骰子数量请使用单独的属性查询块。",
+        "抽牌数量,恢复光芒"
+    ]
+}

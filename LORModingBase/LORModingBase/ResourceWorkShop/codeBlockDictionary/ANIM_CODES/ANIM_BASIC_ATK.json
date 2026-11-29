@@ -1,0 +1,21 @@
+{
+    "usings":["Battle.DiceAttackEffect"],
+    "type":["ANIM"],
+    "inputtedParameter":["actionDetail","moveState","moveForwardTime","stopTime","returnTime","customEffectRes"],
+    "subBlockWhiteFilter":[],
+    "kr":[
+        "기본 공격 애니메이션",
+        "승리시 기본 공격 애니메이션을 재생합니다",
+        "액션 디테일-actionDetail$이동 상태-moveState$전진 시간-moveForwardTime$정지 시간-stopTime$복귀 시간-returnTime$커스텀 이펙트-customEffectRes,액션/이동/전진/정지/복귀/이펙트"
+    ],
+    "en":[
+        "Basic Attack Animation",
+        "Play basic attack animation on win",
+        "Action Detail-actionDetail$Move State-moveState$Forward Time-moveForwardTime$Stop Time-stopTime$Return Time-returnTime$Effect Res-customEffectRes,Action/Move/Forward/Stop/Return/Effect"
+    ],
+    "cn": [
+        "基础攻击动画",
+        "拼点胜利时播放基础攻击动画序列",
+        "动作类型$移动状态-moveState$前进时间-moveForwardTime$停留时间-stopTime$返回时间-returnTime$自定义特效-customEffectRes,动作/移动/前进/停留/返回/特效"
+    ]
+}

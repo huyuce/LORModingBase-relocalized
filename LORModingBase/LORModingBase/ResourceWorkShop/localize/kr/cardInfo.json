@@ -53,6 +53,7 @@
     "Type_OnlyPage":"유일 책장 - 특정 책만 사용 가능",
     "Type_Basic":"기본 책장 - 무제한 사용 가능",
     "Type_EGO":"EGO 책장",
+    "Type_Personal":"장착 책장",
     "Type_EgoPersonal":"개인용 EGO 책장",
     "Type_NoOption":"일반 책장",
 

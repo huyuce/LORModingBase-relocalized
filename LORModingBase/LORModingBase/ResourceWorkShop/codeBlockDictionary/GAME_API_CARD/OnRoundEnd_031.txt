@@ -1,0 +1,5 @@
+public override void OnRoundEnd(global::BattleUnitModel unit, global::BattleDiceCardModel self)
+{
+    base.OnRoundEnd(unit, self);
+    {{children}}
+}

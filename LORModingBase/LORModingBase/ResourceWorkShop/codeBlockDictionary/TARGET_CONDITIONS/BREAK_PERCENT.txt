@@ -1,0 +1,4 @@
+if ({{effectTarget}}.breakDetail.breakLife * 100f / Math.Max(1, {{effectTarget}}.MaxBreakLife) {{0}} {{1}})
+{
+    {{children}}
+}

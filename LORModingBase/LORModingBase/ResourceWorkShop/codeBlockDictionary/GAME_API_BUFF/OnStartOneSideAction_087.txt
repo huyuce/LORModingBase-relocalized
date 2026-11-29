@@ -1,0 +1,5 @@
+public override void OnStartOneSideAction(global::BattlePlayingCardDataInUnitModel card)
+{
+    base.OnStartOneSideAction(card);
+    {{children}}
+}

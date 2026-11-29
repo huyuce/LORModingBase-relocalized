@@ -1,0 +1,21 @@
+{
+    "usings": [],
+    "type": [
+        "ACTION"
+    ],
+    "inputtedParameter": [
+        "Bleeding"
+    ],
+    "subBlockWhiteFilter": [],
+    "parameterTypes": [
+        ""
+    ],
+    "requiredContext": [
+        "effectTarget"
+    ],
+    "cn": [
+        "移除对象的指定状态",
+        "按关键词移除对象当前已激活的同类状态；不会取消尚未生效的下幕状态。",
+        "状态$&ENUM_KEY_WORD_BUF"
+    ]
+}

@@ -1,0 +1,8 @@
+public override bool isImmortal
+{
+    get
+    {
+        {{children}}
+        return base.isImmortal;
+    }
+}

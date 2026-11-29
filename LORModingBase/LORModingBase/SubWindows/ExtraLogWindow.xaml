@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:LORModingBase.SubWindows"
         mc:Ignorable="d"
-        Title="로그 파일이 출력됩니다" Height="600" Width="1200" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen" Icon="../Resources/icon.png" Closing="Window_Closing">
+        Title="로그 파일이 출력됩니다" Height="600" Width="1200" ResizeMode="CanMinimize" WindowStartupLocation="CenterOwner" Icon="../Resources/icon.png" Closing="Window_Closing">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="92*"/>

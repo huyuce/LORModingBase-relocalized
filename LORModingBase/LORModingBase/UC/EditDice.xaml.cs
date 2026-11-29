@@ -137,6 +137,7 @@ namespace LORModingBase.UC
         /// </summary>
         private void ReflectTextChangeInTextBox(object sender, TextChangedEventArgs e)
         {
+            if (DM.Config.IsLoadingWorkspace) return;
             if (innerBehaviourNode == null)
                 return;
 
@@ -156,6 +157,7 @@ namespace LORModingBase.UC
 
         private void TbxMotion_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
+            if (DM.WorkspaceAccess.IsReadOnly) { e.Handled = true; return; }
             string DICE_TYPE = innerBehaviourNode.GetAttributesSafe("Type");
             string DICE_DETAIL = innerBehaviourNode.GetAttributesSafe("Detail");
 
@@ -181,6 +183,7 @@ namespace LORModingBase.UC
 
         private void TbxEffectRes_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
+            if (DM.WorkspaceAccess.IsReadOnly) { e.Handled = true; return; }
             new SubWindows.Global_InputInfoWithSearchWindow((string selectedEffectRes) =>
             {
                 TbxEffectRes.Text = selectedEffectRes;
@@ -193,6 +196,7 @@ namespace LORModingBase.UC
 
         private void TbxActionScript_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
+            if (DM.WorkspaceAccess.IsReadOnly) { e.Handled = true; return; }
             List<DM.XmlDataNode> behaviorNodes = DM.GameInfos.staticInfos["Card"].rootDataNode.GetXmlDataNodesByPathWithXmlInfo("Card/BehaviourList/Behaviour");
             List<string> actionScripts = new List<string>();
             behaviorNodes.ForEach((DM.XmlDataNode effectRes) =>
@@ -219,6 +223,7 @@ namespace LORModingBase.UC
         /// <param name="e"></param>
         private void HandlyInputToTextBox(object sender, MouseButtonEventArgs e)
         {
+            if (DM.WorkspaceAccess.IsReadOnly) { e.Handled = true; return; }
             if (e.RightButton == MouseButtonState.Pressed)
             {
                 if (innerBehaviourNode == null)

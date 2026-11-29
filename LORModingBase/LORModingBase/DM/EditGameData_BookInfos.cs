@@ -53,13 +53,13 @@ namespace LORModingBase.DM
 
                 string RANDOM_BOOK_ID = Tools.MathTools.GetRandomNumber(DS.FilterDatas.CRITICAL_PAGE_DIV_USER, DS.FilterDatas.CRITICAL_PAGE_DIV_CUSTOM).ToString();
                 xmlDataNodeToAdd.attribute["ID"] = RANDOM_BOOK_ID;
-                xmlDataNodeToAdd.SetXmlInfoByPath("TextId", RANDOM_BOOK_ID);
+                xmlDataNodeToAdd.SetXmlInfoByPath("TextId", "-1");
 
                 xmlDataNodeToAdd.SetXmlInfoByPath("Name", "");
                 xmlDataNodeToAdd.SetXmlInfoByPath("BookIcon", "");
                 xmlDataNodeToAdd.SetXmlInfoByPath("Rarity", "Common");
-                xmlDataNodeToAdd.SetXmlInfoByPath("Chapter", "");
-                xmlDataNodeToAdd.SetXmlInfoByPath("Episode", "");
+                xmlDataNodeToAdd.SetXmlInfoByPath("Chapter", "1");
+                xmlDataNodeToAdd.SetXmlInfoByPath("Episode", "-1");
                 xmlDataNodeToAdd.SetXmlInfoByPath("CharacterSkin", "");
 
                 xmlDataNodeToAdd.SetXmlInfoByPath("EquipEffect/HP", "50");
@@ -74,6 +74,8 @@ namespace LORModingBase.DM
                 xmlDataNodeToAdd.SetXmlInfoByPath("EquipEffect/SBResist", "Normal");
                 xmlDataNodeToAdd.SetXmlInfoByPath("EquipEffect/PBResist", "Normal");
                 xmlDataNodeToAdd.SetXmlInfoByPath("EquipEffect/HBResist", "Normal");
+                foreach (XmlDataNode passive in xmlDataNodeToAdd.GetXmlDataNodesByPath("EquipEffect/Passive"))
+                    passive.attribute["Pid"] = "@origin";
                 return xmlDataNodeToAdd;
             }
             else
@@ -100,8 +102,8 @@ namespace LORModingBase.DM
                     XmlDataNode bookUseIdBase = baseBookUseNode[0].Copy();
                     bookUseIdBase.attribute["ID"] = bookUseID;
                     bookUseIdBase.SetXmlInfoByPath("Name", "");
-                    bookUseIdBase.SetXmlInfoByPath("TextId", "");
-                    bookUseIdBase.SetXmlInfoByPath("Chapter", "");
+                    bookUseIdBase.SetXmlInfoByPath("TextId", "0");
+                    bookUseIdBase.SetXmlInfoByPath("Chapter", "0");
                     return bookUseIdBase;
                 }
                 else

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,45 +9,48 @@ namespace LORModingBase.DS
 {
     class PROGRAM_PATHS
     {
+        public static readonly string APPLICATION_DIRECTORY = Path.GetDirectoryName(typeof(PROGRAM_PATHS).Assembly.Location);
+        public static readonly string USER_DATA_DIRECTORY = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "LORModingBase");
         /// <summary>
         /// Export data directory
         /// </summary>
-        public const string DIC_EXPORT_DATAS = ".\\exportedModes";
+        public static readonly string DIC_EXPORT_DATAS = Path.Combine(USER_DATA_DIRECTORY, "exportedModes");
 
         /// <summary>
         /// Config file
         /// </summary>
-        public const string CONFIG = ".\\config.json";
+        public static readonly string CONFIG = Path.Combine(USER_DATA_DIRECTORY, "config.json");
 
         /// <summary>
         /// Locaize dictionary
         /// </summary>
-        public const string LOCAIZE_DIC = ".\\localize";
+        public static readonly string LOCAIZE_DIC = Path.Combine(APPLICATION_DIRECTORY, "localize");
 
         /// <summary>
         /// Version info file
         /// </summary>
-        public const string VERSION = ".\\version.txt";
+        public static readonly string VERSION = Path.Combine(APPLICATION_DIRECTORY, "version.txt");
 
         /// <summary>
         /// Debug test file
         /// </summary>
-        public const string DEBUG_TEST = ".\\debugTest.txt";
+        public static readonly string DEBUG_TEST = Path.Combine(USER_DATA_DIRECTORY, "debugTest.txt");
 
         /// <summary>
         /// Code block group directory
         /// </summary>
-        public const string CODE_BLOCK_GROUP = ".\\codeBlockGroup";
+        public static readonly string CODE_BLOCK_GROUP = Path.Combine(APPLICATION_DIRECTORY, "codeBlockGroup");
 
         /// <summary>
         /// Auto generate code block directory
         /// </summary>
-        public const string AUTO_GENERATE_CODE_BLOCK = ".\\autoGenerateCodeBlock";
+        public static readonly string AUTO_GENERATE_CODE_BLOCK = Path.Combine(APPLICATION_DIRECTORY, "autoGenerateCodeBlock");
 
         /// <summary>
         /// Code block preset directory
         /// </summary>
-        public const string CODE_BLOCK_PRESET = ".\\codeBlockPreset";
+        public static readonly string CODE_BLOCK_PRESET = Path.Combine(APPLICATION_DIRECTORY, "codeBlockPreset");
     }
 
     class PROGRAM_RESOURCE_PATHS
@@ -54,12 +58,7 @@ namespace LORModingBase.DS
         /// <summary>
         /// Resource dictionary
         /// </summary>
-        public static string DIC_RESOURCE = "./resources";
-        /// <summary>
-        /// Modified Unity engine path 
-        /// </summary>
-        public static string RESOURCE_UNITY_ENGINE_DEBUG = $"{DIC_RESOURCE}\\UnityEngine.dll";
-
+        public static string DIC_RESOURCE = Path.Combine(PROGRAM_PATHS.APPLICATION_DIRECTORY, "resources");
         public static string RESOURCE_ROOT_CODE_BLOCK_LIST = $"{DIC_RESOURCE}\\codeBlockRootShowList.json";
 
         public static string RESOURCE_COMPILE_DENPENDENCIES = $"{DIC_RESOURCE}\\compileDependencies.json";
@@ -69,6 +68,8 @@ namespace LORModingBase.DS
         public static string RESOURCE_SKIN_ITEMINFO = $"{DIC_RESOURCE}\\ItemInfo.xml";
 
         public static string RESOURCE_SKIN_MODEINFO = $"{DIC_RESOURCE}\\ModInfo.Xml";
+
+        public static string RESOURCE_TEMPLATES = DIC_RESOURCE;
     }
 
     class GAME_RESOURCE_PATHS

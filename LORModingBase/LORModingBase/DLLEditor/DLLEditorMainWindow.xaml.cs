@@ -24,13 +24,24 @@ namespace LORModingBase.DLLEditor
     {
         public static string targetSourceFilePath = "";
         public static List<CodeBlock> rootCodeBlocks = new List<CodeBlock>();
+        private CodeBlock selectedBlock;
+        private bool initializing = true;
+
+        public class ChildChoice
+        {
+            public CodeBlock Block { get; set; }
+            public string Name { get { return CodeBlockGuidance.NameOf(Block); } }
+            public string Description { get { return Block.description; } }
+        }
 
         #region Init controls
         public DLLEditorMainWindow()
         {
             InitializeComponent();
+            this.Owner = Application.Current.MainWindow;
             TbxNameSpace.Text = DM.Config.config.nameSpaceToUse;
             Tools.WindowControls.LocalizeWindowControls(this, DM.LANGUAGE_FILE_NAME.DLL_EDITOR_INFO);
+            initializing = false;
             InitDLLStacks();
             UpdateCompileButton();
         }
@@ -38,6 +49,7 @@ namespace LORModingBase.DLLEditor
         public DLLEditorMainWindow(string fileName, List<string> autoParaPaths = null, List<CodeBlock> rootCodeBlocksToUse = null)
         {
             InitializeComponent();
+            this.Owner = Application.Current.MainWindow;
             TbxNameSpace.Text = DM.Config.config.nameSpaceToUse;
             Tools.WindowControls.LocalizeWindowControls(this, DM.LANGUAGE_FILE_NAME.DLL_EDITOR_INFO);
 
@@ -48,9 +60,7 @@ namespace LORModingBase.DLLEditor
             string JSON_FILE_PATH = $"{DLL_DIR_SEARCH_PATH}\\{fileName}.json";
             if (!File.Exists(JSON_FILE_PATH))
             {
-                File.Create(JSON_FILE_PATH);
-                if (rootCodeBlocks != null)
-                    rootCodeBlocks = rootCodeBlocksToUse;
+                rootCodeBlocks = rootCodeBlocksToUse ?? new List<CodeBlock>();
                 if (autoParaPaths != null)
                     rootCodeBlocks = CodeBlockDataManagement.MakeCodeBlockListWithParameters(autoParaPaths);
             }
@@ -62,6 +72,7 @@ namespace LORModingBase.DLLEditor
             }
             targetSourceFilePath = JSON_FILE_PATH;
 
+            initializing = false;
             InitCreatedSourceCodeTextBox();
             InitDLLStacks();
             UpdateCompileButton();
@@ -71,7 +82,7 @@ namespace LORModingBase.DLLEditor
         {
             if (!string.IsNullOrEmpty(targetSourceFilePath))
             {
-                string OUTPUT_DLL_PATH = $"{DM.Config.CurrentWorkingDirectory}\\{targetSourceFilePath.Split('\\').Last().Split('.')[0]}.dll";
+                string OUTPUT_DLL_PATH = CompileDLL.GetOutputPath(System.IO.Path.GetFileNameWithoutExtension(targetSourceFilePath));
                 if (File.Exists(OUTPUT_DLL_PATH))
                 {
                     BtnCompileDLL.ToolTip = $"{DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.DLL_EDITOR_INFO, $"%BtnCompileDLL_ToolTip%").Split('$')[0]}({DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.DLL_EDITOR_INFO, $"YES_COMPILE")})";
@@ -94,21 +105,17 @@ namespace LORModingBase.DLLEditor
                 LooplyInitDLLStacks(codeBlock, null);
             });
 
-            TransformGroup myTransformGroup = new TransformGroup();
-            myTransformGroup.Children.Add(
-                    new TranslateTransform(-maxDeepth * 28, 0)
-            );
-            foreach (UIElement uiElement in SqlCodeBlocks.Children)
-            {
-                uiElement.RenderTransform = myTransformGroup;
-            }
+            if (selectedBlock != null && CodeBlockGuidance.Ancestors(selectedBlock, rootCodeBlocks).Count == 0) selectedBlock = null;
+            RefreshAssistant();
         }
 
         public static int maxDeepth = 0;
         private void LooplyInitDLLStacks(CodeBlock codeBlock, CodeBlock perentBlock, int deepth = 0)
         {
             CodeBlockControls.GlobalCodeBlockControl ADDED_CODE_BLOCK = new CodeBlockControls.GlobalCodeBlockControl(codeBlock, InitCreatedSourceCodeTextBox, InitDLLStacks, perentBlock);
-            ADDED_CODE_BLOCK.Margin = new Thickness(deepth * 50, 0, 0, 0);
+            ADDED_CODE_BLOCK.Margin = new Thickness(deepth * 40 + 8, 6, 8, 0);
+            ADDED_CODE_BLOCK.BlockSelected += SelectBlock;
+            ADDED_CODE_BLOCK.SetSelected(codeBlock == selectedBlock);
             SqlCodeBlocks.Children.Add(ADDED_CODE_BLOCK);
 
             if (maxDeepth < deepth) maxDeepth = deepth;
@@ -120,78 +127,74 @@ namespace LORModingBase.DLLEditor
 
         private void InitCreatedSourceCodeTextBox()
         {
-            if (!string.IsNullOrEmpty(DLLEditor.DLLEditorMainWindow.targetSourceFilePath))
+            if (!string.IsNullOrEmpty(targetSourceFilePath))
             {
-                Tools.JsonFile.SaveJsonFile<List<CodeBlock>>(DLLEditor.DLLEditorMainWindow.targetSourceFilePath, rootCodeBlocks);
-
-                TbxTextEditor.Text = "";
-                #region Make using code
-                List<string> usingList = new List<string>();
-                rootCodeBlocks.ForEach((CodeBlock rootCodeBlock) =>
-                {
-                    GetAllUsingCases(rootCodeBlock, usingList);
-                });
-                usingList.AddRange(
-                    Tools.JsonFile.LoadJsonFile<List<string>>(DS.PROGRAM_RESOURCE_PATHS.RESOURCE_USING_GLOBAL));
-
-                HashSet<string> UNIQUE_USING_HASH_SET = new HashSet<string>(usingList);
-                foreach (string UNIQUE_USING_NAME in UNIQUE_USING_HASH_SET)
-                    TbxTextEditor.Text += $"using {UNIQUE_USING_NAME};\n";
-                #endregion
-
-                GlobalVarValue = 1;
-                TbxTextEditor.Text += $"\nnamespace {DM.Config.config.nameSpaceToUse}\n{{";
-                rootCodeBlocks.ForEach((CodeBlock rootCodeBlock) =>
-                {
-                    TbxTextEditor.Text += $"\n{MakeAllCodeBlockStructure(rootCodeBlock)}\n";
-                });
-                TbxTextEditor.Text += $"}}";
+                Tools.JsonFile.SaveJsonFile(targetSourceFilePath, rootCodeBlocks);
+                List<string> errors = CodeBlockGuidance.Validate(rootCodeBlocks);
+                try { TbxTextEditor.Text = CodeBlockGenerator.GenerateSource(rootCodeBlocks, DM.Config.config.nameSpaceToUse); }
+                catch (InvalidOperationException ex) { TbxTextEditor.Text = "// 请先修正代码块参数或连接。"; if (!errors.Contains(ex.Message)) errors.Add(ex.Message); }
+                TblValidation.Text = errors.Count == 0 ? "结构与数值检查通过；编译后请在游戏中验证效果。" : "待修正：\n" + string.Join("\n", errors.Take(3));
+                TblValidation.ToolTip = string.Join("\n", errors);
+                TblValidation.Foreground = Tools.ColorTools.GetSolidColorBrushByHexStr(errors.Count == 0 ? "#FF91E0B0" : "#FFFFBD80");
+                BtnCompileDLL.IsEnabled = errors.Count == 0;
             }
-        }
-
-        private int GlobalVarValue = 1;
-        private string MakeAllCodeBlockStructure(CodeBlock codeBlockToUse)
-        {
-            string CODE_TO_USE = codeBlockToUse.codes;
-            for (int paraIndex = 0; paraIndex < codeBlockToUse.inputtedParameterList.Count; paraIndex++)
-                CODE_TO_USE = CODE_TO_USE.Replace("{{" + paraIndex.ToString() + "}}", codeBlockToUse.inputtedParameterList[paraIndex]);
-
-            for (int varIndex = 0; varIndex < 10; varIndex++)
-            {
-                if (CODE_TO_USE.Contains($"<<{varIndex}>>"))
-                {
-                    CODE_TO_USE = CODE_TO_USE.Replace($"<<{varIndex}>>", $"var{GlobalVarValue}");
-                    GlobalVarValue++;
-                }
-                else
-                    break;
-            }
-            CODE_TO_USE = "\t" + CODE_TO_USE.Replace("\n", "\n\t");
-
-
-            string subCodes = "";
-            codeBlockToUse.subCodeBlocks.ForEach((CodeBlock subCodeBlock) =>
-            {
-                subCodes += MakeAllCodeBlockStructure(subCodeBlock).Replace("\n", "\n\t") + "\n\t";
-            });
-
-            int END_INDEX = CODE_TO_USE.IndexOf('}');
-            if (END_INDEX != -1)
-                CODE_TO_USE = CODE_TO_USE.Insert(CODE_TO_USE.IndexOf('}'), subCodes);
-
-            return CODE_TO_USE;
-        }
-
-        private void GetAllUsingCases(CodeBlock codeBlockToUse, List<string> usingCaseList)
-        {
-            usingCaseList.AddRange(codeBlockToUse.usings);
-            codeBlockToUse.subCodeBlocks.ForEach((CodeBlock codeBlock) =>
-            {
-                usingCaseList.AddRange(codeBlock.usings);
-                GetAllUsingCases(codeBlock, usingCaseList);
-            });
         }
         #endregion
+
+        private void SelectBlock(CodeBlock block)
+        {
+            bool changed = selectedBlock != block;
+            selectedBlock = block;
+            if (changed) TbxChildSearch.Clear();
+            foreach (CodeBlockControls.GlobalCodeBlockControl control in SqlCodeBlocks.Children)
+                control.SetSelected(control.Block == block);
+            TabAssistant.IsSelected = true;
+            RefreshAssistant();
+        }
+
+        private void RefreshAssistant()
+        {
+            if (selectedBlock == null)
+            {
+                LbxRecommendedBlocks.ItemsSource = null;
+                BtnConnectChild.IsEnabled = false;
+                TblSelectedBlock.Text = "先添加基础块，或点击左侧已有代码块";
+                TblBlockGuide.Text = "从示例开始可得到完整链路；点击父块查看说明，绿色子块可连接。";
+                TblChildCount.Text = "可连接子块";
+                return;
+            }
+            TblSelectedBlock.Text = CodeBlockGuidance.NameOf(selectedBlock);
+            TblBlockGuide.Text = CodeBlockGuidance.Describe(selectedBlock, rootCodeBlocks);
+            var choices = CodeBlockGuidance.Children(selectedBlock, rootCodeBlocks)
+                .Where(x => ChkAdvancedChildren.IsChecked == true || !CodeBlockGuidance.IsAdvanced(x))
+                .Where(x => (CodeBlockGuidance.NameOf(x) + x.description + x.title).IndexOf(TbxChildSearch.Text, StringComparison.OrdinalIgnoreCase) >= 0)
+                .Select(x => new ChildChoice { Block = x }).ToList();
+            LbxRecommendedBlocks.ItemsSource = choices;
+            TblChildCount.Text = choices.Count == 0 ? (CodeBlockGuidance.ChildFilters(selectedBlock).Count == 0 ? "此块无需再添加子链接。" : "当前搜索下没有可连接子块。")
+                : "可连接 " + choices.Count + " 个子块 · 已按当前父块和时机筛选 · 双击连接";
+            if (choices.Count > 0) LbxRecommendedBlocks.SelectedIndex = 0;
+        }
+
+        private void TbxChildSearch_TextChanged(object sender, TextChangedEventArgs e) { if (!initializing) RefreshAssistant(); }
+        private void ChkAdvancedChildren_Changed(object sender, RoutedEventArgs e) { if (!initializing) RefreshAssistant(); }
+        private void LbxRecommendedBlocks_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            ChildChoice choice = LbxRecommendedBlocks.SelectedItem as ChildChoice;
+            BtnConnectChild.IsEnabled = choice != null;
+            BtnConnectChild.ToolTip = choice == null ? "" : choice.Description;
+        }
+        private void LbxRecommendedBlocks_PreviewMouseDoubleClick(object sender, MouseButtonEventArgs e) { ConnectChild(); }
+        private void BtnConnectChild_Click(object sender, RoutedEventArgs e) { ConnectChild(); }
+        private void ConnectChild()
+        {
+            ChildChoice choice = LbxRecommendedBlocks.SelectedItem as ChildChoice;
+            if (selectedBlock == null || choice == null) return;
+            CodeBlock child = choice.Block.Copy();
+            selectedBlock.subCodeBlocks.Add(child);
+            selectedBlock = child;
+            InitCreatedSourceCodeTextBox();
+            InitDLLStacks();
+        }
 
         /// <summary>
         /// Click Events
@@ -209,18 +212,23 @@ namespace LORModingBase.DLLEditor
                         new SubWindows.Global_ListSeleteWithEditWindow(null, null, null, null,
                              SubWindows.Global_ListSeleteWithEditWindow_PRESET.DLL_WORKING_SPACE).ShowDialog();
                         if (!string.IsNullOrEmpty(targetSourceFilePath))
-                            this.Title = $"DLL Editor Window - {targetSourceFilePath.Split('\\').Last().Split('.')[0]}.dll";
+                            this.Title = $"DLL 代码块编辑器 - {targetSourceFilePath.Split('\\').Last().Split('.')[0]}.dll";
                         InitCreatedSourceCodeTextBox();
                         InitDLLStacks();
                         UpdateCompileButton();
                         break;
                     case "BtnCompileDLL":
+                        List<string> errors = CodeBlockGuidance.Validate(rootCodeBlocks);
+                        if (errors.Count > 0) { TbxLogging.Text = string.Join("\n", errors); TabCompilation.IsSelected = true; break; }
                         if (string.IsNullOrEmpty(targetSourceFilePath))
                         {
                             DLLEditorButtonClickEvents(BtnSetDLLWorkingSpace, null);
                             return;
                         }
                         TbxLogging.Text = CompileDLL.CompileGivenCodeToDLL(TbxTextEditor.Text, targetSourceFilePath.Split('\\').Last().Split('.')[0]);
+                        if (!CompileDLL.LastCompilationSucceeded)
+                            TbxLogging.Text += "\n\n提示：错误前的中文名称对应左侧代码块。CS0103通常表示当前时机没有该目标/骰子参数；CS0111表示重复添加时机；CS0161表示属性查询缺少返回值。";
+                        TabCompilation.IsSelected = true;
                         TbxLogging.ScrollToEnd();
                         UpdateCompileButton();
                         break;
@@ -235,6 +243,7 @@ namespace LORModingBase.DLLEditor
                         new DLLEditorGlobalSearchWindow((CodeBlock selectedCodeBlock) =>
                         {
                             rootCodeBlocks.Add(selectedCodeBlock);
+                            selectedBlock = selectedCodeBlock;
                             InitCreatedSourceCodeTextBox();
                             InitDLLStacks();
                         }, null).ShowDialog();
@@ -276,6 +285,7 @@ namespace LORModingBase.DLLEditor
         /// </summary>
         private void ReflectTextChangeInTextBox(object sender, TextChangedEventArgs e)
         {
+            if (initializing) return;
             TextBox tbx = sender as TextBox;
             switch (tbx.Name)
             {

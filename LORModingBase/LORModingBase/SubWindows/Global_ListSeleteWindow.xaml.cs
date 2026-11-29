@@ -17,6 +17,7 @@ namespace LORModingBase.SubWindows
         public Global_ListSeleteWindow(Action<string> afterSelect, List<string> itemToLoad, string windowTitle = "항목 선택 메뉴")
         {
             InitializeComponent();
+            this.Owner = Application.Current.MainWindow;
             this.afterSelect = afterSelect;
             this.Title = windowTitle;
 
@@ -29,6 +30,7 @@ namespace LORModingBase.SubWindows
         public Global_ListSeleteWindow(Action<string> afterSelect, Global_ListSeleteWindow_PRESET PRESET)
         {
             InitializeComponent();
+            this.Owner = Application.Current.MainWindow;
             this.afterSelect = afterSelect;
             List<string> itemToLoad = new List<string>();
             switch (PRESET)

@@ -1,0 +1,15 @@
+{"usings":[],"type":["BASE"],"inputtedParameter":[],"subBlockWhiteFilter": [
+        "&GROUP_GLOBAL_PASSIVE",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],"cn": [
+        "查询是否可被选中",
+        "此被动使单位无法被敌方选中（返回false则隐身）",
+        ""
+    ],"en":["Untargetable(Stealth)","Unit cannot be targeted by enemies",""],"kr":["타겟 불가(은신)","적이 이 유닛을 대상으로 선택할 수 없음",""],"jp":["Untargetable(Stealth)","Unit cannot be targeted",""]}

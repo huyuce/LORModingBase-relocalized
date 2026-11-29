@@ -26,6 +26,7 @@ namespace LORModingBase.DLLEditor
         public DLLEditorGlobalSearchWindow(Action<CodeBlock> afterSelectCodeBlock, List<CodeBlock> codeBlockList, List<string> searchTypes)
         {
             InitializeComponent();
+            this.Owner = Application.Current.MainWindow;
             Tools.WindowControls.LocalizeWindowControls(this, DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW);
             this.codeBlockList = codeBlockList;
             this.afterSelectCodeBlock = afterSelectCodeBlock;
@@ -35,6 +36,7 @@ namespace LORModingBase.DLLEditor
         public DLLEditorGlobalSearchWindow(Action<CodeBlock> afterSelectCodeBlock, List<string> subNodesToShow)
         {
             InitializeComponent();
+            this.Owner = Application.Current.MainWindow;
             Tools.WindowControls.LocalizeWindowControls(this, DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW);
             this.afterSelectCodeBlock = afterSelectCodeBlock;
             List<string> searchTypes = new List<string>();
@@ -44,6 +46,7 @@ namespace LORModingBase.DLLEditor
             {
                 List<string> RootCodeBlockList = Tools.JsonFile.LoadJsonFile<List<string>>(DS.PROGRAM_RESOURCE_PATHS.RESOURCE_ROOT_CODE_BLOCK_LIST);
                 codeBlockList = CodeBlockDataManagement.GetMultipleBaseBlockFromTargetPathListOrTitle(RootCodeBlockList);
+                codeBlockList = codeBlockList.Where(x => CodeBlockGuidance.IsClass(x) || CodeBlockGuidance.PathOf(x) == "CUSTOM_CODES/BASE_CUSTOM_CODE").ToList();
             }
             else
                 codeBlockList = CodeBlockDataManagement.GetMultipleBaseBlockFromTargetPathListOrTitle(subNodesToShow);
@@ -59,7 +62,7 @@ namespace LORModingBase.DLLEditor
             LbxSearchType.Items.Add(DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.GLOBAL_WINDOW, $"SEARCH_NO_FILTER"));
             searchTypes.ForEach((string searchType) =>
             {
-                LbxSearchType.Items.Add(searchType);
+                LbxSearchType.Items.Add(new ListBoxItem { Content = CodeBlockGuidance.GroupName(searchType), Tag = searchType });
             });
 
             if (LbxSearchType.Items.Count > 0)
@@ -71,22 +74,23 @@ namespace LORModingBase.DLLEditor
 
         private void InitSearchItems()
         {
-            if (LbxSearchType.SelectedItem != null)
+            if (LbxSearchType != null && LbxSearchType.SelectedItem != null)
             {
                 LbxSourceCodeBlocks.Items.Clear();
                 foreach (CodeBlock codeBlock in codeBlockList)
                 {
+                    if (CodeBlockGuidance.IsAdvanced(codeBlock) && ChkAdvancedBlocks.IsChecked != true) continue;
                     string SEARCH_STR = $"{codeBlock.title.ToLower()}{codeBlock.description.ToLower()}{codeBlock.codes.ToLower()}";
                     if (!string.IsNullOrEmpty(TbxSearch.Text) && !SEARCH_STR.Replace(" ", "").Contains(TbxSearch.Text.ToLower().Replace(" ", ""))) continue;
                     if (LbxSearchType.SelectedIndex == 0)
-                        LbxSourceCodeBlocks.Items.Add(codeBlock.title);
+                        AddSearchItem(codeBlock);
                     else
                     {
-                        switch (LbxSearchType.SelectedItem.ToString())
+                        switch ((LbxSearchType.SelectedItem as ListBoxItem).Tag.ToString())
                         {
                             default:
-                                if (SEARCH_STR.Contains(LbxSearchType.SelectedItem.ToString().ToLower()))
-                                    LbxSourceCodeBlocks.Items.Add(codeBlock.title);
+                                if (SEARCH_STR.Contains((LbxSearchType.SelectedItem as ListBoxItem).Tag.ToString().ToLower()))
+                                    AddSearchItem(codeBlock);
                                 break;
                         }
                     }
@@ -97,11 +101,23 @@ namespace LORModingBase.DLLEditor
         }
         #endregion
 
+        private void AddSearchItem(CodeBlock block)
+        {
+            LbxSourceCodeBlocks.Items.Add(new ListBoxItem { Content = CodeBlockGuidance.NameOf(block), Tag = block,
+                ToolTip = block.description, Foreground = Tools.ColorTools.GetSolidColorBrushByHexStr("#FF91E0B0") });
+        }
+
+        private CodeBlock SelectedBlock()
+        {
+            var item = LbxSourceCodeBlocks.SelectedItem as ListBoxItem;
+            return item == null ? null : item.Tag as CodeBlock;
+        }
+
         private void LbxItems_PreviewMouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             if (LbxSourceCodeBlocks.SelectedIndex != -1)
             {
-                CodeBlock SELECTED_CODE_BLOCK = CodeBlockDataManagement.GetBaseBlockFromTargetPathOrTitle(LbxSourceCodeBlocks.SelectedItem.ToString());
+                CodeBlock SELECTED_CODE_BLOCK = SelectedBlock();
                 afterSelectCodeBlock(SELECTED_CODE_BLOCK.Copy());
                 this.Close();
             }
@@ -116,14 +132,15 @@ namespace LORModingBase.DLLEditor
         {
             InitSearchItems();
         }
+        private void ChkAdvancedBlocks_Changed(object sender, RoutedEventArgs e) { if (LbxSearchType != null) InitSearchItems(); }
         #endregion
 
         private void LbxSourceCodeBlocks_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (LbxSourceCodeBlocks.SelectedIndex != -1)
             {
-                CodeBlock SELECTED_CODE_BLOCK = CodeBlockDataManagement.GetBaseBlockFromTargetPathOrTitle(LbxSourceCodeBlocks.SelectedItem.ToString());
-                TbxSourceCodeDes.Text = SELECTED_CODE_BLOCK.description;
+                CodeBlock SELECTED_CODE_BLOCK = SelectedBlock();
+                TbxSourceCodeDes.Text = CodeBlockGuidance.Describe(SELECTED_CODE_BLOCK, new[] { SELECTED_CODE_BLOCK });
                 TbxSourceCodeDetail.Text = SELECTED_CODE_BLOCK.codes;
             }
         }

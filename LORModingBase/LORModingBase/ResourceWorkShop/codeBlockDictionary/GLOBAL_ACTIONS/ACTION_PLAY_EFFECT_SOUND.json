@@ -18,9 +18,9 @@
         "Play custom sounds from WAV file",
         "WAV file path#CUSTOM_SOUND,Volume"
     ],
-    "cn":[
-        "Custom sound effect play action block",
-        "Play custom sounds from WAV file",
-        "WAV file path#CUSTOM_SOUND,Volume"
+    "cn": [
+        "播放自定义音效",
+        "播放已导入的WAV音效，音量通常填0～1。音效不同于背景BGM；切换战斗BGM请使用自定义战斗舞台模板。",
+        "WAV音效路径#CUSTOM_SOUND,音量"
     ]
 }

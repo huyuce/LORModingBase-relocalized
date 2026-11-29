@@ -1,42 +1,42 @@
 {
-    "%LblNameID%":"Name ID : $1.2,1$-3,0",
-    "%TbxNameID_ToolTip%":"Input unique ID of the name",
-    "%LblEnemyName%":"Name : $1,1$4,0",
-    "%TbxEnemyName_ToolTip%":"Input name of the enemy",
+    "%LblNameID%":"名称 ID : $1.2,1$-3,0",
+    "%TbxNameID_ToolTip%":"输入名称的唯一 ID",
+    "%LblEnemyName%":"名称 : $1,1$4,0",
+    "%TbxEnemyName_ToolTip%":"输入敌方单位名称",
 
-    "%LblMinHeight%":"Height : $1.2,1",
-    "%TbxMinHeight_ToolTip%":"Input min value of the height",
-    "%TbxMaxHeight_ToolTip%":"Input max value of the height",
+    "%LblMinHeight%":"身高 : $1.2,1",
+    "%TbxMinHeight_ToolTip%":"输入身高最小值",
+    "%TbxMaxHeight_ToolTip%":"输入身高最大值",
 
-    "%LblEnemyUniqueID%":"Unique ID : $1.2,1$-5,0",
-    "%TbxEnemyUniqueID_ToolTip%":"Input unique ID of the enemy",
+    "%LblEnemyUniqueID%":"唯一 ID : $1.2,1$-5,0",
+    "%TbxEnemyUniqueID_ToolTip%":"输入敌方单位唯一 ID",
 
-    "%BtnBookID%":"Select Book ID$0.8,0.75$11,3",
-    "%BtnBookID_ToolTip%":"Input Key Page ID that the enemy will use",
+    "%BtnBookID%":"选择核心书页 ID$0.8,0.75$11,3",
+    "%BtnBookID_ToolTip%":"输入敌方单位使用的核心书页 ID",
 
-    "%BtnDeckID%":"Select Deck ID$0.8,0.75$11,3",
-    "%BtnDeckID_ToolTip%":"Input Deck ID that the enemy will use",
+    "%BtnDeckID%":"选择卡组 ID$0.8,0.75$11,3",
+    "%BtnDeckID_ToolTip%":"输入敌方单位使用的卡组 ID",
 
-    "%LblEmotionReward%":"-- Add Emotion Reward --$0.8,1$15,0",
+    "%LblEmotionReward%":"-- 添加情感奖励 --$0.8,1$15,0",
 
-    "%BtnRewardLevel_0%":"LEVEL 0",
-    "%BtnRewardLevel_0_ToolTip%":"Input reward books when emotion level is 0",
-    "%BtnRewardLevel_1%":"LEVEL 1",
-    "%BtnRewardLevel_1_ToolTip%":"Input reward books when emotion level is 1",
-    "%BtnRewardLevel_2%":"LEVEL 2",
-    "%BtnRewardLevel_2_ToolTip%":"Input reward books when emotion level is 2",
-    "%BtnRewardLevel_3%":"LEVEL 3",
-    "%BtnRewardLevel_3_ToolTip%":"Input reward books when emotion level is 3",
+    "%BtnRewardLevel_0%":"等级 0",
+    "%BtnRewardLevel_0_ToolTip%":"输入情感等级 0 时的奖励书籍",
+    "%BtnRewardLevel_1%":"等级 1",
+    "%BtnRewardLevel_1_ToolTip%":"输入情感等级 1 时的奖励书籍",
+    "%BtnRewardLevel_2%":"等级 2",
+    "%BtnRewardLevel_2_ToolTip%":"输入情感等级 2 时的奖励书籍",
+    "%BtnRewardLevel_3%":"等级 3",
+    "%BtnRewardLevel_3_ToolTip%":"输入情感等级 3 时的奖励书籍",
 
-    "%LblEmotionLevel_ToolTip%":"Reward emotion level",
-    "%ImgBookCount_ToolTip%":"The count of reward book",
-    "%TbxBookCount_ToolTip%":"Input count of the reward book",
+    "%LblEmotionLevel_ToolTip%":"奖励情感等级",
+    "%ImgBookCount_ToolTip%":"奖励书籍数量",
+    "%TbxBookCount_ToolTip%":"输入奖励书籍数量",
 
-    "%BtnCopyEnemy_ToolTip%":"Copy enemy info",
-    "%BtnDelete_ToolTip%":"Delete enemy info",
+    "%BtnCopyEnemy_ToolTip%":"复制敌方单位信息",
+    "%BtnDelete_ToolTip%":"删除敌方单位信息",
 
-    "BOOK":"Book",
-    "DECK":"Deck",
+    "BOOK":"核心书页",
+    "DECK":"卡组",
     
-    "%BtnRetreat_ToolTip%":"Click it if the enemy will retreat"
+    "%BtnRetreat_ToolTip%":"若此敌人会撤退，请点击此项"
 }

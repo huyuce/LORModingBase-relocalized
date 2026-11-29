@@ -1,0 +1,38 @@
+{
+    "usings": [],
+    "type": [
+        "BASE"
+    ],
+    "inputtedParameter": [],
+    "subBlockWhiteFilter": [
+        "&GROUP_GLOBAL_PASSIVE",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],
+    "cn": [
+        "查询速度骰子数量加成",
+        "查询速度骰子数量加成。这是属性查询，子链接需要返回数值，而不是声明另一个触发时机。",
+        ""
+    ],
+    "en": [
+        "SpeedDiceNumAdder",
+        "Return extra speed dice count (adds to base)",
+        ""
+    ],
+    "kr": [
+        "속도 주사위 개수 추가",
+        "추가 속도 주사위 개수를 반환",
+        ""
+    ],
+    "jp": [
+        "SpeedDiceNumAdder",
+        "Return extra speed dice count",
+        ""
+    ]
+}

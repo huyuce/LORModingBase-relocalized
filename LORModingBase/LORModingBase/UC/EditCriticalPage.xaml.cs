@@ -46,15 +46,7 @@ namespace LORModingBase.UC
                 }
                 TbxPageUniqueID.Text = innerCriticalPageNode.GetAttributesSafe("ID");
 
-                innerCriticalPageNode.ActionIfInnertTextIsNotNullOrEmpty("Episode", (string innerText) =>
-                {
-                    string STAGE_WORD = DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.BOOK_INFO, $"EPISODE");
-                    string STAGE_DES = DM.FullyLoclalizedGameDescriptions.GetFullDescriptionForStage(innerText);
-                    BtnEpisode.ToolTip = $"{STAGE_WORD} : {STAGE_DES}";
-
-                    LblEpisode.Content = $"{STAGE_WORD} : {STAGE_DES}";
-                    BtnEpisode.Content = "          ";
-                });
+                UpdateChapterButton();
                 innerCriticalPageNode.ActionIfInnertTextIsNotNullOrEmpty("BookIcon", (string innerText) =>
                 {
                     string ICON_WORD = DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.BOOK_INFO, $"ICON");
@@ -100,19 +92,10 @@ namespace LORModingBase.UC
                     BtnCiricalBookInfo.ToolTip = $"{DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.BOOK_INFO, $"%BtnCiricalBookInfo_ToolTip%")} ({DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.BOOK_INFO, $"Inputted")})";
                 }
                 #endregion
-                #region 유니크 전용 책장 설정 부분 UI 반영시키기
-                if (innerCriticalPageNode.GetXmlDataNodesByPath("EquipEffect/OnlyCard").Count > 0)
-                {
-                    string extraInfo = "";
-                    innerCriticalPageNode.ActionXmlDataNodesByPath("EquipEffect/OnlyCard", (DM.XmlDataNode xmlDataNode) =>
-                    {
-                        extraInfo += $"{DM.FullyLoclalizedGameDescriptions.GetFullDescriptionForCard(xmlDataNode.GetInnerTextSafe())}\n";
-                    });
-                    extraInfo = extraInfo.TrimEnd('\n');
-
-                    BookUniqueCards.Background = Tools.ColorTools.GetImageBrushFromPath(this, "../Resources/IconYesUniqueCard.png");
-                    BookUniqueCards.ToolTip = $"{DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.BOOK_INFO, $"%BookUniqueCards_ToolTip%")} ({DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.BOOK_INFO, $"Inputted")})\n{extraInfo}";
-                }
+                #region 핵심책장 전용 책장 설정 부분 UI 반영시키기
+                UpdateOnlyCardButton(BookUniqueCards, "OnlyPage", "%BookUniqueCards_ToolTip%");
+                UpdateOnlyCardButton(BookPersonalCards, "Personal", "%BookPersonalCards_ToolTip%");
+                UpdateOnlyCardButton(BookPersonalEgoCards, "EgoPersonal", "%BookPersonalEgoCards_ToolTip%");
                 #endregion
 
                 #region 드랍 목록에 반영시키기
@@ -180,6 +163,7 @@ namespace LORModingBase.UC
             }
             catch (Exception ex)
             {
+                if (DM.ExternalModWorkspace.IsCurrent) throw;
                 Tools.MessageBoxTools.ShowErrorMessageBox(ex, DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.BOOK_INFO, $"EditCriticalPage_Error_1"));
             }
         }
@@ -210,8 +194,59 @@ namespace LORModingBase.UC
             LbxPassives.Items.Clear();
             innerCriticalPageNode.ActionXmlDataNodesByPath("EquipEffect/Passive", (DM.XmlDataNode passiveNode) =>
             {
-                LbxPassives.Items.Add($"{DM.LocalizedGameDescriptions.GetDescriptionForPassive(passiveNode.innerText)}:{passiveNode.innerText}");
+                string name = DM.ExternalModWorkspace.Describe("被动", passiveNode.innerText, passiveNode.GetAttributesSafe("Pid"))
+                    ?? DM.LocalizedGameDescriptions.GetDescriptionForPassive(passiveNode.innerText);
+                LbxPassives.Items.Add($"{name}:{passiveNode.innerText}");
             });
+        }
+
+        private void UpdateOnlyCardButton(Button targetButton, string cardOption, string tooltipKey)
+        {
+            List<string> selectedCards = GetOnlyCardDescriptionsByOption(cardOption);
+            string baseToolTip = DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.BOOK_INFO, tooltipKey);
+            if (selectedCards.Count > 0)
+            {
+                targetButton.Background = Tools.ColorTools.GetImageBrushFromPath(this, "../Resources/IconYesUniqueCard.png");
+                targetButton.ToolTip = $"{baseToolTip} ({DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.BOOK_INFO, $"Inputted")})\n{String.Join("\n", selectedCards)}";
+            }
+            else
+            {
+                targetButton.Background = Tools.ColorTools.GetImageBrushFromPath(this, "../Resources/IconNoUniqueCard.png");
+                targetButton.ToolTip = $"{baseToolTip} ({DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.BOOK_INFO, $"NotInputted")})";
+            }
+        }
+
+        private List<string> GetOnlyCardDescriptionsByOption(string cardOption)
+        {
+            List<string> selectedCards = new List<string>();
+            innerCriticalPageNode.GetXmlDataNodesByPath("EquipEffect/OnlyCard").ForEachSafe((DM.XmlDataNode onlyCardNode) =>
+            {
+                string cardId = onlyCardNode.GetInnerTextSafe();
+                if (!string.IsNullOrEmpty(cardId) && IsCardOption(cardId, cardOption))
+                    selectedCards.Add(DM.FullyLoclalizedGameDescriptions.GetFullDescriptionForCard(cardId));
+            });
+            return selectedCards;
+        }
+
+        private bool IsCardOption(string cardId, string optionName)
+        {
+            if (CardInfoContainsOption(DM.EditGameData_CardInfos.StaticCard, cardId, optionName))
+                return true;
+            if (DM.GameInfos.staticInfos.ContainsKey("Card") && CardInfoContainsOption(DM.GameInfos.staticInfos["Card"], cardId, optionName))
+                return true;
+            return false;
+        }
+
+        private bool CardInfoContainsOption(DM.XmlData xmlData, string cardId, string optionName)
+        {
+            return xmlData.rootDataNode.GetXmlDataNodesByPathWithXmlInfo("Card",
+                attributeToCheck: new Dictionary<string, string>() { { "ID", cardId } })
+                .Any((DM.XmlDataNode cardNode) => CardHasOption(cardNode, optionName));
+        }
+
+        private bool CardHasOption(DM.XmlDataNode cardNode, string optionName)
+        {
+            return cardNode.GetXmlDataNodesByPath("Option").Any((DM.XmlDataNode optionNode) => optionNode.innerText == optionName);
         }
         #endregion
 
@@ -226,29 +261,14 @@ namespace LORModingBase.UC
             switch (btn.Name)
             {
                 case "BtnEpisode":
-                    new SubWindows.Global_InputInfoWithSearchWindow((string selectedItem) =>
+                    new SubWindows.Global_ListSeleteWindow((string selectedChapterDes) =>
                     {
-                        innerCriticalPageNode.SetXmlInfoByPath("Episode", selectedItem);
-
-                        string STAGE_WORD = DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.BOOK_INFO, $"EPISODE");
-                        string STAGE_DES = DM.FullyLoclalizedGameDescriptions.GetFullDescriptionForStage(selectedItem);
-                        BtnEpisode.ToolTip = $"{STAGE_WORD} : {STAGE_DES}";
-
-                        LblEpisode.Content = $"{STAGE_WORD} : {STAGE_DES}";
-                        BtnEpisode.Content = "          ";
-
-                        #region Input Chapter (Critical)
-                        DM.GameInfos.staticInfos["StageInfo"].rootDataNode.ActionXmlDataNodesByAttributeWithPath("Stage", "id", selectedItem, (DM.XmlDataNode episodeNode) =>
-                        {
-                            string CHPATER_INFO = episodeNode.GetInnerTextByPath("Chapter");
-                            if (string.IsNullOrEmpty(CHPATER_INFO))
-                                CHPATER_INFO = "1";
-                            innerCriticalPageNode.SetXmlInfoByPath("Chapter", CHPATER_INFO);
-                        });
-                        #endregion
+                        innerCriticalPageNode.SetXmlInfoByPath("Chapter", NormalizeChapterId(selectedChapterDes.Split(':').Last()));
+                        UpdateChapterButton();
 
                         MainWindow.mainWindow.ChangeDebugLocation(MainWindow.DEBUG_LOCATION.STATIC_EQUIP_PAGE);
-                    }, SubWindows.InputInfoWithSearchWindow_PRESET.EPISODE).ShowDialog();
+                    }, GetCriticalPageChapterItems(),
+                    DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.BOOK_INFO, $"EPISODE")).ShowDialog();
                     break;
                 case "BtnBookIcon":
                     new SubWindows.Global_InputInfoWithSearchWindow((string selectedItem) =>
@@ -281,14 +301,15 @@ namespace LORModingBase.UC
                     break;
 
                 case "BtnAddPassive":
-                    new SubWindows.Global_InputInfoWithSearchWindow((string selectedItem) =>
+                    new SubWindows.Global_InputInfoWithSearchWindow(null, SubWindows.InputInfoWithSearchWindow_PRESET.PASSIVE,
+                        (string selectedItem, string packageId) =>
                     {
                         innerCriticalPageNode.AddXmlInfoByPath("EquipEffect/Passive", selectedItem
-                            , new Dictionary<string, string>() { { "Level", "10" } });
+                            , new Dictionary<string, string>() { { "Level", "10" }, { "Pid", packageId } });
                         InitLbxPassives();
 
                         MainWindow.mainWindow.ChangeDebugLocation(MainWindow.DEBUG_LOCATION.STATIC_EQUIP_PAGE);
-                    }, SubWindows.InputInfoWithSearchWindow_PRESET.PASSIVE).ShowDialog();
+                    }).ShowDialog();
                     break;
                 case "BtnDeletePassive":
                     if (LbxPassives.SelectedItem != null)
@@ -419,41 +440,31 @@ namespace LORModingBase.UC
                     MainWindow.mainWindow.ChangeDebugLocation(MainWindow.DEBUG_LOCATION.STATIC_DROP_BOOK);
                     break;
                 case "BookUniqueCards":
-                    List<string> selectedUniqCards = new List<string>();
-                    innerCriticalPageNode.GetXmlDataNodesByPath("EquipEffect/OnlyCard").ForEachSafe((DM.XmlDataNode onlyCardNode) =>
-                    {
-                        selectedUniqCards.Add(DM.FullyLoclalizedGameDescriptions.GetFullDescriptionForCard(onlyCardNode.GetInnerTextSafe()));
-                    });
-
-                    new SubWindows.Global_AddItemToListWindow((string addedItem) =>
-                    {
-                        innerCriticalPageNode.AddXmlInfoByPath("EquipEffect/OnlyCard", addedItem);
-                    }, (string deletedItem) => {
-
-                        innerCriticalPageNode.RemoveXmlInfosByPath("EquipEffect/OnlyCard", deletedItem, deleteOnce:true);
-                    }, selectedUniqCards, SubWindows.AddItemToListWindow_PRESET.ONLY_CARD).ShowDialog();
-
-
-                    if (innerCriticalPageNode.GetXmlDataNodesByPath("EquipEffect/OnlyCard").Count > 0)
-                    {
-                        string extraInfo = "";
-                        innerCriticalPageNode.ActionXmlDataNodesByPath("EquipEffect/OnlyCard", (DM.XmlDataNode xmlDataNode) =>
-                        {
-                            extraInfo += $"{DM.FullyLoclalizedGameDescriptions.GetFullDescriptionForCard(xmlDataNode.GetInnerTextSafe())}\n";
-                        });
-                        extraInfo = extraInfo.TrimEnd('\n');
-
-                        BookUniqueCards.Background = Tools.ColorTools.GetImageBrushFromPath(this, "../Resources/IconYesUniqueCard.png");
-                        BookUniqueCards.ToolTip = $"{DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.BOOK_INFO, $"%BookUniqueCards_ToolTip%")} ({DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.BOOK_INFO, $"Inputted")})\n{extraInfo}";
-                    }
-                    else
-                    {
-                        BookUniqueCards.Background = Tools.ColorTools.GetImageBrushFromPath(this, "../Resources/IconNoUniqueCard.png");
-                        BookUniqueCards.ToolTip = $"{DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.BOOK_INFO, $"%BookUniqueCards_ToolTip%")} ({DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.BOOK_INFO, $"NotInputted")})";
-                    }
-                    MainWindow.mainWindow.ChangeDebugLocation(MainWindow.DEBUG_LOCATION.STATIC_EQUIP_PAGE);
+                    EditOnlyCardsByOption("OnlyPage", BookUniqueCards, "%BookUniqueCards_ToolTip%", SubWindows.AddItemToListWindow_PRESET.ONLY_CARD);
+                    break;
+                case "BookPersonalCards":
+                    EditOnlyCardsByOption("Personal", BookPersonalCards, "%BookPersonalCards_ToolTip%", SubWindows.AddItemToListWindow_PRESET.PERSONAL_CARD);
+                    break;
+                case "BookPersonalEgoCards":
+                    EditOnlyCardsByOption("EgoPersonal", BookPersonalEgoCards, "%BookPersonalEgoCards_ToolTip%", SubWindows.AddItemToListWindow_PRESET.PERSONAL_EGO_CARD);
                     break;
             }
+        }
+
+        private void EditOnlyCardsByOption(string cardOption, Button targetButton, string tooltipKey, SubWindows.AddItemToListWindow_PRESET preset)
+        {
+            List<string> selectedCards = GetOnlyCardDescriptionsByOption(cardOption);
+            new SubWindows.Global_AddItemToListWindow((string addedItem) =>
+            {
+                if (!innerCriticalPageNode.CheckIfGivenPathWithXmlInfoExists("EquipEffect/OnlyCard", addedItem))
+                    innerCriticalPageNode.AddXmlInfoByPath("EquipEffect/OnlyCard", addedItem);
+            }, (string deletedItem) =>
+            {
+                innerCriticalPageNode.RemoveXmlInfosByPath("EquipEffect/OnlyCard", deletedItem, deleteOnce: true);
+            }, selectedCards, preset).ShowDialog();
+
+            UpdateOnlyCardButton(targetButton, cardOption, tooltipKey);
+            MainWindow.mainWindow.ChangeDebugLocation(MainWindow.DEBUG_LOCATION.STATIC_EQUIP_PAGE);
         }
 
         /// <summary>
@@ -580,8 +591,8 @@ namespace LORModingBase.UC
                     if( DM.EditGameData_BookInfos.LocalizedBooks.rootDataNode.CheckIfGivenPathWithXmlInfoExists("bookDescList/BookDesc",
                             attributeToCheck: new Dictionary<string, string>() { { "BookID", innerCriticalPageNode.GetAttributesSafe("ID") } }))
                     {
-                        if(DM.EditGameData_BookInfos.StaticEquipPage.rootDataNode.GetXmlDataNodesByPathWithXmlInfo("Book/TextId", 
-                            innerCriticalPageNode.GetInnerTextByPath("TextId")).Count == 1)
+                        if(DM.EditGameData_BookInfos.StaticEquipPage.rootDataNode.GetXmlDataNodesByPathWithXmlInfo("Book",
+                            attributeToCheck: new Dictionary<string, string>() { { "ID", innerCriticalPageNode.GetAttributesSafe("ID") } }).Count == 1)
                             DM.EditGameData_BookInfos.LocalizedBooks.rootDataNode.RemoveXmlInfosByPath("bookDescList/BookDesc",
                                 attributeToCheck: new Dictionary<string, string>() { { "BookID", innerCriticalPageNode.GetAttributesSafe("ID") } });
                     }
@@ -717,6 +728,7 @@ namespace LORModingBase.UC
         /// </summary>
         private void ReflectTextChangeInTextBox(object sender, TextChangedEventArgs e)
         {
+            if (DM.Config.IsLoadingWorkspace) return;
             if (innerCriticalPageNode == null)
                 return;
 
@@ -749,13 +761,13 @@ namespace LORModingBase.UC
                     });
                     #endregion
                     innerCriticalPageNode.attribute["ID"] = tbx.Text;
-                    innerCriticalPageNode.SetXmlInfoByPath("TextId", tbx.Text);
                     MainWindow.mainWindow.ChangeDebugLocation(MainWindow.DEBUG_LOCATION.STATIC_EQUIP_PAGE);
                     break;
                 case "TbxPageName_Name":
                     innerCriticalPageNode.SetXmlInfoByPath("Name", tbx.Text);
-                    if (DM.EditGameData_BookInfos.LocalizedBooks.rootDataNode.CheckIfGivenPathWithXmlInfoExists("bookDescList/BookDesc",
-                            attributeToCheck: new Dictionary<string, string>() { { "BookID", innerCriticalPageNode.GetAttributesSafe("ID") } }))
+                    bool hasBookDesc = DM.EditGameData_BookInfos.LocalizedBooks.rootDataNode.CheckIfGivenPathWithXmlInfoExists("bookDescList/BookDesc",
+                            attributeToCheck: new Dictionary<string, string>() { { "BookID", innerCriticalPageNode.GetAttributesSafe("ID") } });
+                    if (hasBookDesc)
                     {
                         List<DM.XmlDataNode> foundXmlDataNode = DM.EditGameData_BookInfos.LocalizedBooks.rootDataNode.GetXmlDataNodesByPathWithXmlInfo("bookDescList/BookDesc",
                             attributeToCheck: new Dictionary<string, string>() { { "BookID", innerCriticalPageNode.GetAttributesSafe("ID") } });
@@ -765,7 +777,7 @@ namespace LORModingBase.UC
                             foundXmlDataNode[0].SetXmlInfoByPath("BookName", tbx.Text);
                         }
                     }
-                    else
+                    else if (MainWindow.mainWindow.IsCriticalPageLocalizeTextMode())
                     {
                         List<DM.XmlDataNode> foundXmlDataNode = DM.EditGameData_BookInfos.LocalizedBooks.rootDataNode.GetXmlDataNodesByPath("bookDescList");
 
@@ -786,7 +798,9 @@ namespace LORModingBase.UC
                         }
                         MainWindow.mainWindow.UpdateDebugInfo();
                     }
-                    MainWindow.mainWindow.ChangeDebugLocation(MainWindow.DEBUG_LOCATION.LOCALIZED_BOOKS);
+                    MainWindow.mainWindow.ChangeDebugLocation(MainWindow.mainWindow.IsCriticalPageLocalizeTextMode() || hasBookDesc
+                        ? MainWindow.DEBUG_LOCATION.LOCALIZED_BOOKS
+                        : MainWindow.DEBUG_LOCATION.STATIC_EQUIP_PAGE);
                     break;
                 default:
                     List<string> SPLIT_NAME = tbx.Name.Split('_').ToList();
@@ -796,6 +810,55 @@ namespace LORModingBase.UC
                         innerCriticalPageNode.SetXmlInfoByPath(String.Join("/", SPLIT_NAME.Skip(1)), tbx.Text);
                     MainWindow.mainWindow.ChangeDebugLocation(MainWindow.DEBUG_LOCATION.STATIC_EQUIP_PAGE);
                     break;
+            }
+        }
+
+        private void UpdateChapterButton()
+        {
+            string CHAPTER_WORD = DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.BOOK_INFO, $"EPISODE");
+            string CHAPTER_ID = NormalizeChapterId(innerCriticalPageNode.GetInnerTextByPath("Chapter"));
+            string CHAPTER_DES = GetCriticalPageChapterName(CHAPTER_ID);
+            BtnEpisode.ToolTip = $"{CHAPTER_WORD} : {CHAPTER_DES}";
+            LblEpisode.Content = $"{CHAPTER_WORD} : {CHAPTER_DES}";
+            BtnEpisode.Content = "          ";
+        }
+
+        private string NormalizeChapterId(string chapterId)
+        {
+            int parsedChapter = 1;
+            if (!int.TryParse((chapterId ?? "").Trim(), out parsedChapter) || parsedChapter < 1 || parsedChapter > 7)
+                parsedChapter = 1;
+            return parsedChapter.ToString();
+        }
+
+        private List<string> GetCriticalPageChapterItems()
+        {
+            List<string> chapterItems = new List<string>();
+            for (int chapter = 1; chapter <= 7; chapter++)
+                chapterItems.Add($"{GetCriticalPageChapterName(chapter.ToString())} :{chapter}");
+            return chapterItems;
+        }
+
+        private string GetCriticalPageChapterName(string chapterId)
+        {
+            switch (NormalizeChapterId(chapterId))
+            {
+                case "1":
+                    return "传闻";
+                case "2":
+                    return "都市怪谈";
+                case "3":
+                    return "都市传说";
+                case "4":
+                    return "都市恶疾";
+                case "5":
+                    return "都市梦魇";
+                case "6":
+                    return "都市之星";
+                case "7":
+                    return "杂质";
+                default:
+                    return "传闻";
             }
         }
     }

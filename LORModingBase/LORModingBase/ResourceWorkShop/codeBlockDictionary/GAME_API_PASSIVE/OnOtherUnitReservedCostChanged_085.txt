@@ -1,0 +1,5 @@
+public override void OnOtherUnitReservedCostChanged(global::BattleUnitModel unit, int cur)
+{
+    base.OnOtherUnitReservedCostChanged(unit, cur);
+    {{children}}
+}

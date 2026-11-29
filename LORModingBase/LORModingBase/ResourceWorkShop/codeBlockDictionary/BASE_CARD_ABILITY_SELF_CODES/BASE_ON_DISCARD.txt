@@ -1,0 +1,4 @@
+public override void OnDiscard(BattleUnitModel unit, BattleDiceCardModel self)
+{
+    {{children}}
+}

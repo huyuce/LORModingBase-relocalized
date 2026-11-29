@@ -1,0 +1,18 @@
+{
+    "cn":[
+        "[示例]友方混乱时速度骰子增加",
+        "当任意友方单位陷入混乱状态时，自身速度骰子临时增加指定数量。修改动作块参数设置增加量。"
+    ],
+    "en":[
+        "[Example]Speed Dice on Ally Break",
+        "When any ally enters break state, gain temporary speed dice. Edit action block parameters."
+    ],
+    "kr":[
+        "[예제]아군 혼란시 속도 주사위 증가",
+        "아군이 혼란 상태가 되면 자신의 속도 주사위가 일시적으로 증가합니다."
+    ],
+    "jp":[
+        "[Example]Speed Dice on Ally Break",
+        "When any ally enters break state, gain temporary speed dice. Edit action block parameters."
+    ]
+}

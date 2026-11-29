@@ -1,0 +1,21 @@
+{
+    "usings": [],
+    "type": [
+        "ACTION"
+    ],
+    "inputtedParameter": [
+        "次数",
+        "1"
+    ],
+    "subBlockWhiteFilter": [],
+    "parameterTypes": [
+        "identifier",
+        "int"
+    ],
+    "requiredContext": [],
+    "cn": [
+        "增减计数器",
+        "先声明同名计数器。正数增加，负数减少；不会自动清零。",
+        "计数器名称,增减量"
+    ]
+}

@@ -1,0 +1,5 @@
+public override void OnRollDice(global::BattleDiceBehavior behavior)
+{
+    base.OnRollDice(behavior);
+    {{children}}
+}

@@ -1,0 +1,8 @@
+public override bool isTargetable
+{
+    get
+    {
+        {{children}}
+        return base.isTargetable;
+    }
+}

@@ -1,22 +1,7 @@
 {
-    "kr":[
-        "버프에 이미지를 등록하는 DLL",
-        "버프에 이미지를 등록하는 DLL입니다",
-        "네임 스페이스명@NAME_SPACE,하모니 ID@MAMONY_ID,모드 이름@MODE_NAME,버프 이름@BUFF_NAME,파일 이름(확장자 포함)@IMAGE_FILE_NAME"
-    ],
-    "en":[
-        "This DLL will apply an image to buff",
-        "This DLL will apply an image to buff",
-        "NameSpace name@NAME_SPACE,Hamony ID@MAMONY_ID,Mode name@MODE_NAME,Buff name@BUFF_NAME,File name(Include ext)@IMAGE_FILE_NAME"
-    ],
-    "jp":[
-        "Give a bonus ability to dice",
-        "Give a bonus ability to dice",
-        "NameSpace name@NAME_SPACE,Hamony ID@MAMONY_ID,Mode name@MODE_NAME,Buff name@BUFF_NAME,File name(Include ext)@IMAGE_FILE_NAME"
-    ],
     "cn":[
-        "Give a bonus ability to dice",
-        "Give a bonus ability to dice",
-        "NameSpace name@NAME_SPACE,Hamony ID@MAMONY_ID,Mode name@MODE_NAME,Buff name@BUFF_NAME,File name(Include ext)@IMAGE_FILE_NAME"
+        "注册自定义Buff（含图标+描述）",
+        "生成 DLL 后将 PNG 放入 Assemblies/ArtWork/Buff；在 Localize/语言/EffectTexts 添加 XML 或 TXT 描述，ID 写在 BattleEffectText 的 ID 属性上。",
+        "命名空间@NAME_SPACE,Harmony ID@MAMONY_ID,Mod名称@MODE_NAME,Buff关键词ID@BUFF_ID,图标文件名(不含扩展名)@IMAGE_FILE_NAME,增益减益类型@BUFF_POSITIVE_TYPE"
     ]
 }

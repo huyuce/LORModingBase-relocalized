@@ -1,0 +1,623 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using HarmonyLib;
+using UI;
+using UnityEngine;
+using UnityEngine.Networking;
+using Workshop;
+
+namespace {{0}}
+{
+    public class ModEntry : ModInitializer
+    {
+        public override void OnInitializeMod()
+        {
+            ExternalResourceRegistry.Initialize("{{2}}");
+            new Harmony("{{1}}").PatchAll(Assembly.GetExecutingAssembly());
+            ExternalResourceRegistry.RegisterStoryIcons();
+            ExternalResourceRegistry.RegisterCombatPageArtworks();
+            ExternalResourceRegistryAudioLoader.Create();
+        }
+    }
+
+    public static class ExternalResourceRegistry
+    {
+        public static readonly Dictionary<string, Sprite> Sprites = new Dictionary<string, Sprite>(StringComparer.OrdinalIgnoreCase);
+        public static readonly Dictionary<string, AudioClip> AudioClips = new Dictionary<string, AudioClip>(StringComparer.OrdinalIgnoreCase);
+
+        private static readonly string[] ImageResourceDirectories = new[]
+        {
+            "ArtWork",
+            "Artwork",
+            "Assemblies/ArtWork",
+            "Assemblies/Artwork",
+            "Assemblies/ManagerArtWork",
+            "Resource/BufIcons",
+            "Resource/CombatPageArtwork",
+            "Resource/InvitationMap",
+            "Resource/StoryIcons",
+            "Resource/StoryBgSprite",
+            "Resource/StoryStanding"
+        };
+
+        private static readonly string[] ImageFileExtensions = new[] { ".png", ".jpg", ".jpeg" };
+
+        public static string ModRoot { get; private set; }
+        public static string ModId { get; private set; }
+
+        private static bool _initialized;
+
+        public static void Initialize(string modId)
+        {
+            if (_initialized)
+                return;
+
+            _initialized = true;
+            ModRoot = ResolveModRoot();
+            ModId = string.IsNullOrEmpty(modId) ? new DirectoryInfo(ModRoot).Name : modId;
+
+            LoadSpritesFromKnownFolders();
+        }
+
+        public static bool TryGetSprite(string name, out Sprite sprite)
+        {
+            if (!_initialized)
+                Initialize("{{2}}");
+
+            sprite = null;
+            foreach (string key in BuildSpriteLookupKeys(name))
+            {
+                if (Sprites.TryGetValue(key, out sprite))
+                    return true;
+            }
+            return false;
+        }
+
+        public static bool TryGetAudioClip(string name, out AudioClip clip)
+        {
+            if (!_initialized)
+                Initialize("{{2}}");
+            clip = null;
+            if (string.IsNullOrEmpty(name))
+                return false;
+            return AudioClips.TryGetValue(name, out clip);
+        }
+
+        public static void RegisterStoryIcons()
+        {
+            if (!_initialized)
+                Initialize("{{2}}");
+
+            UISpriteDataManager manager = UISpriteDataManager.instance;
+            if (manager == null)
+                return;
+
+            FieldInfo listField = AccessTools.Field(typeof(UISpriteDataManager), "StoryIcons");
+            FieldInfo dicField = AccessTools.Field(typeof(UISpriteDataManager), "StoryIconDic");
+            if (listField == null || dicField == null)
+                return;
+
+            List<UIIconManager.IconSet> iconList = listField.GetValue(manager) as List<UIIconManager.IconSet>;
+            Dictionary<string, UIIconManager.IconSet> iconDic = dicField.GetValue(manager) as Dictionary<string, UIIconManager.IconSet>;
+            if (iconList == null || iconDic == null)
+                return;
+
+            foreach (UIIconManager.IconSet iconSet in BuildStoryIconSets())
+            {
+                UIIconManager.IconSet existing = iconList.Find(x => x.type == iconSet.type);
+                UIIconManager.IconSet iconSetToRegister = iconSet;
+                if (existing == null)
+                    iconList.Add(iconSet);
+                else
+                {
+                    existing.icon = iconSet.icon;
+                    existing.iconGlow = iconSet.iconGlow;
+                    existing.color = iconSet.color;
+                    existing.colorGlow = iconSet.colorGlow;
+                    iconSetToRegister = existing;
+                }
+
+                iconDic[iconSetToRegister.type] = iconSetToRegister;
+            }
+        }
+
+        public static bool TryBuildStoryIconSet(string story, out UIIconManager.IconSet iconSet)
+        {
+            if (!_initialized)
+                Initialize("{{2}}");
+
+            iconSet = null;
+            if (string.IsNullOrEmpty(story))
+                return false;
+
+            string baseKey = RemoveKnownImageExtension(GetResourceFileName(story));
+            Sprite icon;
+            if (!TryGetSprite(story + "_Default", out icon)
+                && !TryGetSprite(baseKey + "_Default", out icon)
+                && !TryGetSprite(story, out icon)
+                && !TryGetSprite(baseKey, out icon))
+                return false;
+
+            Sprite glow;
+            if (!TryGetSprite(story + "_Glow", out glow) && !TryGetSprite(baseKey + "_Glow", out glow))
+                glow = icon;
+
+            iconSet = new UIIconManager.IconSet
+            {
+                type = story,
+                icon = icon,
+                iconGlow = glow,
+                color = Color.white,
+                colorGlow = Color.white
+            };
+            return true;
+        }
+
+        public static void RegisterCombatPageArtworks()
+        {
+            if (!_initialized)
+                Initialize("{{2}}");
+
+            FieldInfo artworkDataField = AccessTools.Field(typeof(CustomizingCardArtworkLoader), "_artworkData");
+            if (artworkDataField == null)
+                return;
+
+            Dictionary<string, List<ArtworkCustomizeData>> artworkData =
+                artworkDataField.GetValue(Singleton<CustomizingCardArtworkLoader>.Instance) as Dictionary<string, List<ArtworkCustomizeData>>;
+            if (artworkData == null)
+                return;
+
+            if (!artworkData.ContainsKey(ModId))
+                artworkData[ModId] = new List<ArtworkCustomizeData>();
+
+            foreach (string file in GetImageFilePaths())
+            {
+                foreach (string name in BuildArtworkNames(file))
+                    UpsertCombatPageArtwork(artworkData[ModId], name, file);
+            }
+        }
+
+        public static List<string> GetImageFilePaths()
+        {
+            if (!_initialized)
+                Initialize("{{2}}");
+
+            List<string> files = new List<string>();
+            foreach (string relativePath in ImageResourceDirectories)
+            {
+                string dir = Path.Combine(ModRoot, relativePath.Replace('/', Path.DirectorySeparatorChar));
+                files.AddRange(EnumerateFiles(dir, ImageFileExtensions));
+            }
+            return files.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        }
+
+        public static List<string> GetAudioFilePaths()
+        {
+            if (!_initialized)
+                Initialize("{{2}}");
+
+            List<string> files = new List<string>();
+            foreach (string relativePath in new[]
+            {
+                "Sounds",
+                "Sound",
+                "BGM",
+                "Assemblies/Sounds",
+                "Assemblies/Sound",
+                "Assemblies/BGM",
+                "Resource/MotionSound",
+                "Resource/StoryBgm",
+                "Resource/InvitationMap"
+            })
+            {
+                string dir = Path.Combine(ModRoot, relativePath.Replace('/', Path.DirectorySeparatorChar));
+                files.AddRange(EnumerateFiles(dir, ".wav", ".ogg", ".mp3"));
+            }
+            return files.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        }
+
+        public static bool TryPatchBufIconCache(object instance)
+        {
+            if (!_initialized)
+                Initialize("{{2}}");
+            if (instance == null)
+                return false;
+
+            string iconKey = GetKeywordIconId(instance);
+            if (string.IsNullOrEmpty(iconKey))
+                return false;
+
+            Sprite icon;
+            if (!TryGetSprite(iconKey, out icon) || icon == null)
+                return false;
+
+            FieldInfo iconField = FindField(instance.GetType(), "_bufIcon");
+            FieldInfo initField = FindField(instance.GetType(), "_iconInit");
+            if (iconField == null || initField == null)
+                return false;
+
+            iconField.SetValue(instance, icon);
+            initField.SetValue(instance, true);
+            return true;
+        }
+
+        private static IEnumerable<UIIconManager.IconSet> BuildStoryIconSets()
+        {
+            Dictionary<string, UIIconManager.IconSet> iconSets = new Dictionary<string, UIIconManager.IconSet>(StringComparer.OrdinalIgnoreCase);
+
+            foreach (KeyValuePair<string, Sprite> pair in Sprites)
+            {
+                string key = pair.Key;
+                if (IsRelativePathKey(key) || IsImageFileNameKey(key))
+                    continue;
+                if (key.EndsWith("_Glow", StringComparison.OrdinalIgnoreCase))
+                    continue;
+                if (!key.EndsWith("_Default", StringComparison.OrdinalIgnoreCase) && Sprites.ContainsKey(key + "_Default"))
+                    continue;
+
+                string type = key.EndsWith("_Default", StringComparison.OrdinalIgnoreCase)
+                    ? key.Substring(0, key.Length - "_Default".Length)
+                    : key;
+
+                Sprite icon = pair.Value;
+                Sprite glow = icon;
+                Sprite defaultSprite;
+                Sprite glowSprite;
+                if (Sprites.TryGetValue(type + "_Default", out defaultSprite))
+                    icon = defaultSprite;
+                if (Sprites.TryGetValue(type + "_Glow", out glowSprite))
+                    glow = glowSprite;
+
+                iconSets[type] = new UIIconManager.IconSet
+                {
+                    type = type,
+                    icon = icon,
+                    iconGlow = glow,
+                    color = Color.white,
+                    colorGlow = Color.white
+                };
+            }
+
+            return iconSets.Values;
+        }
+
+        private static void LoadSpritesFromKnownFolders()
+        {
+            foreach (string relativePath in ImageResourceDirectories)
+                LoadSprites(Path.Combine(ModRoot, relativePath.Replace('/', Path.DirectorySeparatorChar)));
+        }
+
+        private static void LoadSprites(string dir)
+        {
+            foreach (string file in EnumerateFiles(dir, ImageFileExtensions))
+            {
+                try
+                {
+                    Texture2D texture = new Texture2D(2, 2);
+                    if (!texture.LoadImage(File.ReadAllBytes(file)))
+                        continue;
+
+                    string key = Path.GetFileNameWithoutExtension(file);
+                    Sprite sprite = Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), Vector2.one * 0.5f);
+                    sprite.name = key;
+                    RegisterSpriteAliases(file, sprite);
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogWarning("[ExternalResourceRegistry] Failed to load sprite: " + file + "\n" + ex.Message);
+                }
+            }
+        }
+
+        private static IEnumerable<string> BuildSpriteLookupKeys(string name)
+        {
+            List<string> keys = new List<string>();
+            AddLookupKey(keys, name);
+
+            string normalized = NormalizeResourceKey(name);
+            AddLookupKey(keys, normalized);
+            AddLookupKey(keys, GetResourceFileName(normalized));
+
+            string noExtension = RemoveKnownImageExtension(normalized);
+            AddLookupKey(keys, noExtension);
+            AddLookupKey(keys, GetResourceFileName(noExtension));
+
+            return keys;
+        }
+
+        private static void RegisterSpriteAliases(string file, Sprite sprite)
+        {
+            RegisterSpriteAlias(Path.GetFileNameWithoutExtension(file), sprite);
+            RegisterSpriteAlias(Path.GetFileName(file), sprite);
+
+            string relativePath = GetRelativeModPath(file);
+            RegisterSpriteAlias(relativePath, sprite);
+            RegisterSpriteAlias(RemoveKnownImageExtension(relativePath), sprite);
+        }
+
+        private static void RegisterSpriteAlias(string key, Sprite sprite)
+        {
+            if (string.IsNullOrEmpty(key) || sprite == null)
+                return;
+
+            string normalized = NormalizeResourceKey(key);
+            Sprites[key] = sprite;
+            Sprites[normalized] = sprite;
+            Sprites[normalized.Replace('/', '\\')] = sprite;
+        }
+
+        private static IEnumerable<string> BuildArtworkNames(string file)
+        {
+            List<string> names = new List<string>();
+            AddLookupKey(names, Path.GetFileName(file));
+            AddLookupKey(names, Path.GetFileNameWithoutExtension(file));
+
+            string relativePath = GetRelativeModPath(file);
+            AddLookupKey(names, relativePath);
+            AddLookupKey(names, RemoveKnownImageExtension(relativePath));
+            return names;
+        }
+
+        private static void UpsertCombatPageArtwork(List<ArtworkCustomizeData> artworks, string name, string file)
+        {
+            if (string.IsNullOrEmpty(name))
+                return;
+
+            ArtworkCustomizeData existing = artworks.Find(x => x.name == name);
+            if (existing == null)
+                artworks.Add(new ArtworkCustomizeData { name = name, spritePath = file });
+            else
+                existing.spritePath = file;
+        }
+
+        private static void AddLookupKey(List<string> keys, string key)
+        {
+            if (string.IsNullOrEmpty(key))
+                return;
+            if (keys.Exists(x => string.Equals(x, key, StringComparison.OrdinalIgnoreCase)))
+                return;
+            keys.Add(key);
+        }
+
+        private static string GetKeywordIconId(object instance)
+        {
+            try
+            {
+                PropertyInfo property = FindProperty(instance.GetType(), "keywordIconId");
+                return property == null ? "" : property.GetValue(instance, null) as string;
+            }
+            catch
+            {
+                return "";
+            }
+        }
+
+        private static FieldInfo FindField(Type type, string name)
+        {
+            while (type != null)
+            {
+                FieldInfo field = type.GetField(name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                if (field != null)
+                    return field;
+                type = type.BaseType;
+            }
+            return null;
+        }
+
+        private static PropertyInfo FindProperty(Type type, string name)
+        {
+            while (type != null)
+            {
+                PropertyInfo property = type.GetProperty(name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                if (property != null)
+                    return property;
+                type = type.BaseType;
+            }
+            return null;
+        }
+
+        private static string GetRelativeModPath(string file)
+        {
+            try
+            {
+                string root = Path.GetFullPath(ModRoot).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+                string full = Path.GetFullPath(file);
+                if (full.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)
+                    || full.StartsWith(root + Path.AltDirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+                    return NormalizeResourceKey(full.Substring(root.Length + 1));
+            }
+            catch
+            {
+            }
+
+            return NormalizeResourceKey(Path.GetFileName(file));
+        }
+
+        private static string NormalizeResourceKey(string key)
+        {
+            if (string.IsNullOrEmpty(key))
+                return "";
+            return key.Replace('\\', '/').TrimStart('/');
+        }
+
+        private static string GetResourceFileName(string key)
+        {
+            string normalized = NormalizeResourceKey(key);
+            if (string.IsNullOrEmpty(normalized))
+                return "";
+
+            string[] parts = normalized.Split(new[] { '/', '\\' }, StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length == 0)
+                return normalized;
+            return parts[parts.Length - 1];
+        }
+
+        private static string RemoveKnownImageExtension(string key)
+        {
+            if (string.IsNullOrEmpty(key))
+                return "";
+
+            string ext = Path.GetExtension(key);
+            if (ImageFileExtensions.Contains(ext.ToLowerInvariant()))
+                return key.Substring(0, key.Length - ext.Length);
+            return key;
+        }
+
+        private static bool IsRelativePathKey(string key)
+        {
+            return !string.IsNullOrEmpty(key) && (key.Contains("/") || key.Contains("\\"));
+        }
+
+        private static bool IsImageFileNameKey(string key)
+        {
+            if (string.IsNullOrEmpty(key))
+                return false;
+
+            string ext = Path.GetExtension(key);
+            return ImageFileExtensions.Contains(ext.ToLowerInvariant());
+        }
+
+        private static IEnumerable<string> EnumerateFiles(string dir, params string[] extensions)
+        {
+            if (string.IsNullOrEmpty(dir) || !Directory.Exists(dir))
+                return new string[0];
+
+            return Directory.GetFiles(dir, "*.*", SearchOption.AllDirectories)
+                .Where(file => extensions.Contains(Path.GetExtension(file).ToLowerInvariant()))
+                .ToList();
+        }
+
+        private static string ResolveModRoot()
+        {
+            string assemblyDir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+            if (string.Equals(new DirectoryInfo(assemblyDir).Name, "Assemblies", StringComparison.OrdinalIgnoreCase))
+                return Directory.GetParent(assemblyDir).FullName;
+            return assemblyDir;
+        }
+    }
+
+    public class ExternalResourceRegistryAudioLoader : MonoBehaviour
+    {
+        public static void Create()
+        {
+            if (GameObject.Find("__ExternalResourceRegistryAudioLoader") != null)
+                return;
+
+            GameObject host = new GameObject("__ExternalResourceRegistryAudioLoader");
+            UnityEngine.Object.DontDestroyOnLoad(host);
+            host.hideFlags = HideFlags.HideAndDontSave;
+            host.AddComponent<ExternalResourceRegistryAudioLoader>();
+        }
+
+        private IEnumerator Start()
+        {
+            foreach (string file in ExternalResourceRegistry.GetAudioFilePaths())
+                yield return LoadAudioClip(file);
+        }
+
+        private IEnumerator LoadAudioClip(string file)
+        {
+            AudioType audioType = GetAudioType(file);
+            using (UnityWebRequest request = UnityWebRequestMultimedia.GetAudioClip("file:///" + file.Replace("\\", "/"), audioType))
+            {
+                yield return request.SendWebRequest();
+                if (request.isNetworkError || request.isHttpError)
+                {
+                    Debug.LogWarning("[ExternalResourceRegistry] Failed to load audio: " + file + "\n" + request.error);
+                    yield break;
+                }
+
+                AudioClip clip = DownloadHandlerAudioClip.GetContent(request);
+                if (clip == null)
+                    yield break;
+
+                string name = Path.GetFileNameWithoutExtension(file);
+                clip.name = name;
+                ExternalResourceRegistry.AudioClips[name] = clip;
+                ExternalResourceRegistry.AudioClips[Path.GetFileName(file)] = clip;
+            }
+        }
+
+        private AudioType GetAudioType(string file)
+        {
+            string ext = Path.GetExtension(file).ToLowerInvariant();
+            if (ext == ".wav")
+                return AudioType.WAV;
+            if (ext == ".ogg")
+                return AudioType.OGGVORBIS;
+            if (ext == ".mp3")
+                return AudioType.MPEG;
+            return AudioType.UNKNOWN;
+        }
+    }
+
+    [HarmonyPatch(typeof(UISpriteDataManager), "Init")]
+    public static class UISpriteDataManager_Init_Patch
+    {
+        public static void Postfix()
+        {
+            ExternalResourceRegistry.RegisterStoryIcons();
+        }
+    }
+
+    [HarmonyPatch(typeof(UISpriteDataManager), "SetStoryIconDictionary")]
+    public static class UISpriteDataManager_SetStoryIconDictionary_Patch
+    {
+        public static void Postfix()
+        {
+            ExternalResourceRegistry.RegisterStoryIcons();
+        }
+    }
+
+    [HarmonyPatch(typeof(UISpriteDataManager), "GetStoryIcon")]
+    public static class UISpriteDataManager_GetStoryIcon_Patch
+    {
+        public static bool Prefix(string story, ref UIIconManager.IconSet __result)
+        {
+            UIIconManager.IconSet iconSet;
+            if (ExternalResourceRegistry.TryBuildStoryIconSet(story, out iconSet))
+            {
+                __result = iconSet;
+                return false;
+            }
+
+            return true;
+        }
+    }
+
+    [HarmonyPatch(typeof(BattleUnitBuf), "GetBufIcon")]
+    public static class ExternalResourceRegistry_BattleUnitBuf_GetBufIcon_Patch
+    {
+        public static void Prefix(BattleUnitBuf __instance)
+        {
+            ExternalResourceRegistry.TryPatchBufIconCache(__instance);
+        }
+    }
+
+    [HarmonyPatch(typeof(BattleDiceCardBuf), "GetBufIcon")]
+    public static class ExternalResourceRegistry_BattleDiceCardBuf_GetBufIcon_Patch
+    {
+        public static void Prefix(BattleDiceCardBuf __instance)
+        {
+            ExternalResourceRegistry.TryPatchBufIconCache(__instance);
+        }
+    }
+
+    [HarmonyPatch(typeof(CardResourceManager), "GetArtworkSpriteByName")]
+    public static class ExternalResourceRegistry_CardResourceManager_GetArtworkSpriteByName_Patch
+    {
+        public static void Postfix(string artworkName, ref Sprite __result)
+        {
+            if (__result != null)
+                return;
+
+            Sprite sprite;
+            if (ExternalResourceRegistry.TryGetSprite(artworkName, out sprite))
+                __result = sprite;
+        }
+    }
+}

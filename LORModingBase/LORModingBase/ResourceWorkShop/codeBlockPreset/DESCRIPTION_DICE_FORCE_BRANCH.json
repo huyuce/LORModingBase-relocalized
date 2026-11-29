@@ -1,0 +1,18 @@
+{
+    "cn":[
+        "[示例]骰子强制极值+分支效果",
+        "骰子只会掷出1或最大值。出现最大值时触发额外效果，出现最小值时触发不同效果。修改子块参数自定义行为。"
+    ],
+    "en":[
+        "[Example]Forced Dice Extreme + Branch",
+        "Dice only rolls min or max. Triggers different effects on max vs min. Edit sub-block parameters."
+    ],
+    "kr":[
+        "[예제]주사위 강제 극값+분기",
+        "주사위가 최소값 또는 최대값만 나옵니다. 최대값/최소값에 따라 다른 효과가 발동됩니다."
+    ],
+    "jp":[
+        "[Example]Forced Dice Extreme + Branch",
+        "Dice only rolls min or max. Triggers different effects on max vs min. Edit sub-block parameters."
+    ]
+}

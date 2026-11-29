@@ -18,9 +18,9 @@
         "Recover or lose n percent of max life (max m)",
         "Recover/Lose$Recover-RecoverHP$Lose-LoseHp,n,m"
     ],
-    "cn":[
-        "Recover or lose n percent of max life (max m)",
-        "Recover or lose n percent of max life (max m)",
-        "Recover/Lose$Recover-RecoverHP$Lose-LoseHp,n,m"
+    "cn": [
+        "按比例恢复或削减体力（带上限）",
+        "按比例恢复或削减体力（带上限）。执行一次动作，没有子链接；数量或数值直接填数字。需要直观选择自身、队友或敌人时，优先连接“作用对象”再使用通用目标效果。",
+        "恢复/削减$恢复体力-RecoverHP$失去体力-LoseHp,比例/阈值,单次上限"
     ]
 }

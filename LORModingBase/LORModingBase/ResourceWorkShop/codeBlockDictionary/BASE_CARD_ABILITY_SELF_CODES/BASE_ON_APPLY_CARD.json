@@ -1,0 +1,15 @@
+{"usings":[],"type":["BASE"],"inputtedParameter":[],"subBlockWhiteFilter": [
+        "&GROUP_GLOBAL_ABILITY",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],"cn": [
+        "本书页被选用时",
+        "本书页被选用时。把对象、条件或动作连接到此块下；同级时机互不嵌套。 选牌或改选可能重复触发，使用后才生效的能力请用“使用本书页时”。",
+        ""
+    ],"en":["OnApplyCard Base Block","Trigger when card is applied",""],"kr":["카드 적용시 트리거","카드가 유닛에 적용될 때 발동",""],"jp":["OnApplyCard Base Block","Trigger when card applied",""]}

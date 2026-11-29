@@ -2,9 +2,18 @@
     "usings":[],
     "type":["IF"],
     "inputtedParameter":["Slash"],
-    "subBlockWhiteFilter":[
+    "subBlockWhiteFilter": [
         "&GROUP_GLOBAL_PASSIVE",
-        "&GROUP_GLOBAL_PASSIVE_BEHAVIOR"],
+        "&GROUP_GLOBAL_PASSIVE_BEHAVIOR",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],
     "kr":[
         "주사위의 세부 종류와 비교하는 조건 블록 입니다",
         "주사위의 세부 종류와 비교하는 조건 블록 입니다",
@@ -20,9 +29,9 @@
         "Compare with dice type",
         "Type$&ENUM_BEHAVIOUR_DETAIL_TYPE"
     ],
-    "cn":[
-        "Compare with dice type",
-        "Compare with dice type",
-        "Type$&ENUM_BEHAVIOUR_DETAIL_TYPE"
+    "cn": [
+        "本次骰子细分类别满足条件",
+        "本次骰子细分类别满足条件时才执行子链接。同级条件分别判断；需要同时满足多个条件时，将条件逐层连接。 需要时机提供本次骰子参数。",
+        "类别$&ENUM_BEHAVIOUR_DETAIL_TYPE"
     ]
 }

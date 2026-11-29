@@ -1,0 +1,8 @@
+public override bool IsImmuneDestory
+{
+    get
+    {
+        {{children}}
+        return base.IsImmuneDestory;
+    }
+}

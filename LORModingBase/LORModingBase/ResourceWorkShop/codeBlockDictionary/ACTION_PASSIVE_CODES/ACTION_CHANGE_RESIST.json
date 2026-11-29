@@ -1,0 +1,5 @@
+{"usings":[],"type":["ACTION"],"inputtedParameter":["resistType","resistValue"],"subBlockWhiteFilter":[],"cn": [
+        "自定义抗性代码（高级）",
+        "修改自身指定类型的抗性值",
+        "抗性类型,抗性值"
+    ],"en":["Change Resist","Change specific resist type value","Type-resistType$Value-resistValue,Type/Value"],"kr":["저항 변경","지정된 유형의 저항값 변경","유형-resistType$값-resistValue,유형/값"],"jp":["Change Resist","Change resist type value","Type-resistType$Value-resistValue,Type/Value"]}

@@ -1,0 +1,15 @@
+{"usings":[],"type":["BASE"],"inputtedParameter":[],"subBlockWhiteFilter": [
+        "&GROUP_GLOBAL_ABILITY",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],"cn": [
+        "状态：幕结束最终处理",
+        "状态：幕结束最终处理。把对象、条件或动作连接到此块下；同级时机互不嵌套。",
+        ""
+    ],"en":["OnRoundEndTheLast (Buff)","Buff triggers at the very end of round",""],"kr":["라운드 종료 최종(Buf) 트리거","버프의 최종 라운드 종료시 발동",""],"jp":["OnRoundEndTheLast (Buff)","Buff triggers at very end of round",""]}

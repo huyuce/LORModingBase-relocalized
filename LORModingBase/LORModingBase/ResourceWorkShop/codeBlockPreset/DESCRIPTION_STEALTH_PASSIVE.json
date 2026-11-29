@@ -1,0 +1,6 @@
+{
+    "cn":["[示例]隐身被动","单位无法被敌方选中（不可选中/隐身效果）。可添加IF条件实现有限隐身。"],
+    "en":["[Example]Stealth Passive","Unit cannot be targeted by enemies. Add IF conditions for limited stealth."],
+    "kr":["[예제]은신 패시브","적이 유닛을 대상으로 선택할 수 없습니다. 조건부 은신 가능."],
+    "jp":["[Example]Stealth Passive","Unit cannot be targeted by enemies."]
+}

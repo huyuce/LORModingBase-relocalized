@@ -1,118 +1,567 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
+using UnityEngine.Networking;
 
 namespace {{0}}
 {
-	public class Harmony_Patch
-	{
-		public static GameObject prevGameObj_{{3}}_{{7}} = null;
+    public class ModEntry : ModInitializer
+    {
+        public override void OnInitializeMod()
+        {
+            base.OnInitializeMod();
+            CustomInvitationMapPreset.Initialize();
+        }
+    }
 
-		public Harmony_Patch()
-		{
-			try
-			{
-				Harmony harmony = new Harmony("{{1}}");
-				MethodInfo method = typeof(Harmony_Patch).GetMethod("StageController_InitializeMap");
-				harmony.Patch(typeof(StageController).GetMethod("InitializeMap", AccessTools.all), null, new HarmonyMethod(method), null, null);
-				method = typeof(Harmony_Patch).GetMethod("BattleSceneRoot_ChangeToSephirahMap");
-				harmony.Patch(typeof(BattleSceneRoot).GetMethod("ChangeToSephirahMap", AccessTools.all), null, new HarmonyMethod(method), null, null);
-				method = typeof(Harmony_Patch).GetMethod("CryingChildMapManager_CreateDialog");
-				harmony.Patch(typeof(CryingChildMapManager).GetMethod("CreateDialog", AccessTools.all), new HarmonyMethod(method), null, null, null);
-			}
-			catch (Exception ex)
-			{
-				using (StreamWriter streamWriter = File.AppendText(Application.dataPath + "/BaseMods/errorLog_Mod.txt"))
-				{
-					streamWriter.WriteLine(ex + ex.StackTrace);
-				}
-			}
-		}
+    public static class CustomInvitationMapPreset
+    {
+        public const string HarmonyId = "{{1}}";
+        public const string MapName = "{{2}}";
+        public const string TargetStageId = "{{3}}";
+        public const string BackgroundRelativePath = "{{4}}";
+        public const string FloorRelativePath = "{{5}}";
+        public const string BgmRelativePath = "{{6}}";
+        public const int TargetWave = {{7}};
 
-		public static void StageController_InitializeMap()
-		{
-			Harmony_Patch.MoveToCustomMap();
-		}
+        private static bool _initialized;
+        private static string _modRootPath = "";
+        private static string _packageId = "";
+        private static GeneratedStageMapInfo _mapInfo;
 
-		public static void BattleSceneRoot_ChangeToSephirahMap()
-		{
-			Harmony_Patch.MoveToCustomMap();
-		}
+        public static string BgmFileName
+        {
+            get
+            {
+                return Path.GetFileName(BgmRelativePath.Replace('/', Path.DirectorySeparatorChar));
+            }
+        }
 
-		public static void MoveToCustomMap()
-		{
-			try
-			{
-				StageModel stageModel = (StageModel)Singleton<StageController>.Instance.GetType().GetField("_stageModel", BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic).GetValue(Singleton<StageController>.Instance);
-				int currentWave = (int)StageController.Instance.GetType().GetField("_currentWave", BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic).GetValue(StageController.Instance);
-				if (stageModel.ClassInfo.id == {{3}} && currentWave == {{7}})
-				{
-					SingletonBehavior<BattleSceneRoot>.Instance.mapList.ForEach(delegate (MapManager x)
-					{
-						x.gameObject.SetActive(false);
-					});
-					if(prevGameObj_{{3}}_{{7}} == null)
+        public static void Initialize()
+        {
+            if (_initialized)
+                return;
+
+            try
+            {
+                _modRootPath = GetModRootPath();
+                System.Xml.XmlDocument manifest = new System.Xml.XmlDocument();
+                string manifestPath = Path.Combine(_modRootPath, "StageModInfo.xml");
+                if (File.Exists(manifestPath))
+                {
+                    manifest.Load(manifestPath);
+                    System.Xml.XmlNode id = manifest.SelectSingleNode("/NormalInvitation/Workshop/ID");
+                    if (id != null) _packageId = id.InnerText.Trim();
+                }
+                if (string.IsNullOrEmpty(_packageId) || _packageId == "-1")
+                    _packageId = new DirectoryInfo(_modRootPath).Name;
+                _mapInfo = new GeneratedStageMapInfo(
+                    _modRootPath,
+                    MapName,
+                    BackgroundRelativePath,
+                    FloorRelativePath,
+                    BgmRelativePath);
+
+                Harmony harmony = new Harmony(HarmonyId);
+                harmony.Patch(
+                    AccessTools.Method(typeof(StageController), "InitializeMap"),
+                    postfix: new HarmonyMethod(typeof(CustomInvitationMapPreset), "StageController_InitializeMap_Post"));
+                harmony.Patch(
+                    AccessTools.Method(typeof(StageController), "StartBattle"),
+                    postfix: new HarmonyMethod(typeof(CustomInvitationMapPreset), "StageController_StartBattle_Post"));
+                harmony.Patch(
+                    AccessTools.Method(typeof(StageController), "CheckMapChange"),
+                    postfix: new HarmonyMethod(typeof(CustomInvitationMapPreset), "StageController_CheckMapChange_Post"));
+
+                _initialized = true;
+            }
+            catch (Exception ex)
+            {
+                LogError(ex);
+            }
+        }
+
+        public static void StageController_InitializeMap_Post()
+        {
+            try
+            {
+                if (IsTargetStageAndWave())
+                    EnsureMapRegistered();
+            }
+            catch (Exception ex)
+            {
+                LogError(ex);
+            }
+        }
+
+        public static void StageController_StartBattle_Post()
+        {
+            try
+            {
+                ApplyMapForCurrentStage(false);
+            }
+            catch (Exception ex)
+            {
+                LogError(ex);
+            }
+        }
+
+        public static void StageController_CheckMapChange_Post()
+        {
+            try
+            {
+                ApplyMapForCurrentStage(true);
+            }
+            catch (Exception ex)
+            {
+                LogError(ex);
+            }
+        }
+
+        public static void ApplyEnemyTheme(MapManager mapManager)
+        {
+            if (mapManager == null || mapManager.mapBgm == null)
+                return;
+
+            SingletonBehavior<BattleSoundManager>.Instance.SetEnemyTheme(mapManager.mapBgm);
+            BoostEnemyEmotion();
+            SingletonBehavior<BattleSoundManager>.Instance.CheckTheme();
+        }
+
+        private static void ApplyMapForCurrentStage(bool playEffect)
+        {
+            if (!IsTargetStageAndWave())
+                return;
+
+            BattleSceneRoot sceneRoot = SingletonBehavior<BattleSceneRoot>.Instance;
+            if (sceneRoot == null)
+                return;
+
+            if (sceneRoot.currentMapObject != null && sceneRoot.currentMapObject.isEgo)
+                return;
+
+            EnsureMapNameOnStageInfo();
+            EnsureMapRegistered();
+            Singleton<StageController>.Instance.GetStageModel().SetCurrentMapInfo(GetMapIndex());
+            sceneRoot.ChangeToSpecialMap(MapName, playEffect, true);
+
+            if (sceneRoot.currentMapObject != null && sceneRoot.currentMapObject.name.Contains(MapName))
+                ApplyEnemyTheme(sceneRoot.currentMapObject);
+        }
+
+        private static bool IsTargetStageAndWave()
+        {
+            StageController stageController = Singleton<StageController>.Instance;
+            if (stageController == null || stageController.GetStageModel() == null)
+                return false;
+
+            StageClassInfo classInfo = stageController.GetStageModel().ClassInfo;
+            if (classInfo == null)
+                return false;
+
+            return classInfo.id.packageId == _packageId && classInfo._id.ToString() == TargetStageId
+                && stageController.CurrentWave == TargetWave;
+        }
+
+        private static void EnsureMapNameOnStageInfo()
+        {
+            StageClassInfo classInfo = Singleton<StageController>.Instance.GetStageModel().ClassInfo;
+            if (classInfo.mapInfo == null)
+                classInfo.mapInfo = new List<string>();
+
+            if (!classInfo.mapInfo.Contains(MapName))
+                classInfo.mapInfo.Insert(0, MapName);
+        }
+
+        private static int GetMapIndex()
+        {
+            StageClassInfo classInfo = Singleton<StageController>.Instance.GetStageModel().ClassInfo;
+            if (classInfo.mapInfo == null)
+                return 0;
+
+            int index = classInfo.mapInfo.IndexOf(MapName);
+            return index < 0 ? 0 : index;
+        }
+
+        private static void EnsureMapRegistered()
+        {
+            BattleSceneRoot sceneRoot = SingletonBehavior<BattleSceneRoot>.Instance;
+            if (sceneRoot == null || HasRegisteredMap(sceneRoot))
+                return;
+
+            MapManager mapManager = _mapInfo.CreateMapManager();
+            mapManager.name = "InvitationMap_" + MapName;
+            sceneRoot.InitInvitationMap(mapManager);
+        }
+
+        private static bool HasRegisteredMap(BattleSceneRoot sceneRoot)
+        {
+            FieldInfo field = AccessTools.Field(typeof(BattleSceneRoot), "_addedMapList");
+            List<MapManager> addedMapList = field == null ? null : field.GetValue(sceneRoot) as List<MapManager>;
+            if (addedMapList == null)
+                return false;
+
+            foreach (MapManager mapManager in addedMapList)
+            {
+                if (mapManager != null && mapManager.name.Contains(MapName))
+                    return true;
+            }
+
+            return false;
+        }
+
+        private static void BoostEnemyEmotion()
+        {
+            StageController stageController = Singleton<StageController>.Instance;
+            if (stageController == null)
+                return;
+
+            StageLibraryFloorModel floor = stageController.GetCurrentStageFloorModel();
+            StageWaveModel wave = stageController.GetCurrentWaveModel();
+            if (floor == null || wave == null || floor.team == null || wave.team == null)
+                return;
+
+            wave.team.emotionTotalBonus = floor.team.emotionTotalCoinNumber + 1;
+        }
+
+        private static string GetModRootPath()
+        {
+            string assemblyPath = Uri.UnescapeDataString(new UriBuilder(Assembly.GetExecutingAssembly().CodeBase).Path);
+            DirectoryInfo directory = new DirectoryInfo(Path.GetDirectoryName(assemblyPath));
+            if (directory.Name.Equals("Assemblies", StringComparison.OrdinalIgnoreCase) && directory.Parent != null)
+                return directory.Parent.FullName;
+
+            return directory.FullName;
+        }
+
+        private static void LogError(Exception ex)
+        {
+            try
+            {
+                File.AppendAllText(
+                    Path.Combine(GetModRootPath(), "InvitationMap-error.log"),
+                    ex + "\n" + ex.StackTrace + "\n");
+            }
+            catch
+            {
+            }
+        }
+    }
+
+    public class GeneratedInvitationMapManager : CreatureMapManager
+    {
+        public void Start()
+        {
+            if (!this.isEgo)
+                base.SendMessage("SetMapBgm", CustomInvitationMapPreset.BgmFileName);
+        }
+
+        public override void EnableMap(bool b)
+        {
+            this.isEnabled = b;
+            base.gameObject.SetActive(b);
+        }
+
+        public override void OnRoundStart()
+        {
+            if (!this.isEgo)
+                CustomInvitationMapPreset.ApplyEnemyTheme(this);
+        }
+    }
+
+    public class GeneratedMapBgmPlayer : MonoBehaviour
+    {
+        private MapManager _mapManager;
+        private string _lastTheme = "";
+        private string _currentTheme = "";
+        private readonly Dictionary<string, AudioClip> _loadedBgm = new Dictionary<string, AudioClip>();
+        private List<string> _pendingBgmPaths;
+        public readonly AudioClip[] mapBgm = new AudioClip[3];
+
+        public void OnEnable()
+        {
+            StartPendingAudioLoad();
+        }
+
+        public void RegisterMap(MapManager mapManager)
+        {
+            _mapManager = mapManager;
+            _mapManager.mapBgm = mapBgm;
+        }
+
+        public void SetMapBgm(string name)
+        {
+            _currentTheme = name;
+            CheckCurrentMapBgm();
+        }
+
+        public void LoadAudioFiles(List<string> bgmPaths)
+        {
+            if (bgmPaths == null || bgmPaths.Count <= 0)
+                return;
+
+            _pendingBgmPaths = new List<string>(bgmPaths);
+            StartPendingAudioLoad();
+        }
+
+        private void StartPendingAudioLoad()
+        {
+            if (!base.isActiveAndEnabled || _pendingBgmPaths == null)
+                return;
+
+            List<string> paths = _pendingBgmPaths;
+            _pendingBgmPaths = null;
+            base.StartCoroutine(LoadAudioFilesRoutine(paths));
+        }
+
+        private IEnumerator LoadAudioFilesRoutine(List<string> bgmPaths)
+        {
+            foreach (string path in bgmPaths)
+            {
+                if (!File.Exists(path))
+                    continue;
+
+                AudioType audioType = GetAudioType(path);
+                if (audioType == AudioType.UNKNOWN)
+                    continue;
+
+                using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(new Uri(Path.GetFullPath(path)).AbsoluteUri, audioType))
+                {
+                    yield return www.SendWebRequest();
+                    if (!www.isNetworkError && !www.isHttpError && www.downloadHandler.isDone)
                     {
-						prevGameObj_{{3}}_{{7}} = Util.LoadPrefab("InvitationMaps/InvitationMap_CryingChild", SingletonBehavior<BattleSceneRoot>.Instance.transform);
-						prevGameObj_{{3}}_{{7}}.name = "CUSTOM_ID_{{3}}";
-						MapManager component = prevGameObj_{{3}}_{{7}}.GetComponent<MapManager>();
-						WWW www = new WWW(string.Format("file://{0}", Application.dataPath + "/BaseMods/{{2}}/Sounds/{{6}}"));
-						while (!www.isDone)
-						{
-						}
-						AudioClip audioClip = www.GetAudioClip();
-						component.mapBgm = new AudioClip[]
-						{
-						audioClip
-						};
-						foreach (Component component2 in component.gameObject.GetComponentsInChildren<Component>())
-						{
-							if (component2 is SpriteRenderer && component2.name == "BG")
-							{
-								Texture2D texture2D = new Texture2D(2, 2);
-								texture2D.LoadImage(File.ReadAllBytes(Application.dataPath + "/BaseMods/{{2}}/ArtWork/{{4}}"));
-								(component2 as SpriteRenderer).sprite = Sprite.Create(texture2D, new Rect(0f, 0f, (float)texture2D.width, (float)texture2D.height), new Vector2(0.5f, 0.5f));
-							}
-							else if (component2 is SpriteRenderer && component2.name == "Floor")
-							{
-								Texture2D texture2D = new Texture2D(2, 2);
-								texture2D.LoadImage(File.ReadAllBytes(Application.dataPath + "/BaseMods/{{2}}/ArtWork/{{5}}"));
-								(component2 as SpriteRenderer).sprite = Sprite.Create(texture2D, new Rect(0f, 0f, (float)texture2D.width, (float)texture2D.height), new Vector2(0.5f, 0.5f));
-							}
-							else if (component2.name != "CUSTOM_ID_{{3}}" && !component2.name.Contains("BackgroundRoot") && !component2.name.Contains("Frame") && component2.name != "Camera" && component2.name != "BG" && component2.name != "Floor")
-							{
-								component2.gameObject.SetActive(false);
-							}
-						}
-						SingletonBehavior<BattleSceneRoot>.Instance.InitInvitationMap(component);
-						SingletonBehavior<BattleSceneRoot>.Instance.currentMapObject = component;
-						SingletonBehavior<BattleSceneRoot>.Instance.currentMapObject.ActiveMap(true);
-						SingletonBehavior<BattleSceneRoot>.Instance.currentMapObject.InitializeMap();
-					}
-					else
-                    {
-						MapManager component = prevGameObj_{{3}}_{{7}}.GetComponent<MapManager>();
-						SingletonBehavior<BattleSceneRoot>.Instance.InitInvitationMap(component);
-						SingletonBehavior<BattleSceneRoot>.Instance.currentMapObject = component;
-						SingletonBehavior<BattleSceneRoot>.Instance.currentMapObject.ActiveMap(true);
-						SingletonBehavior<BattleSceneRoot>.Instance.currentMapObject.InitializeMap();
-					}
-				}
-			}
-			catch (Exception ex)
-			{
-				using (StreamWriter streamWriter = File.AppendText(Application.dataPath + "/BaseMods/errorLog_Mod.txt"))
-				{
-					streamWriter.WriteLine(ex + ex.StackTrace);
-				}
-			}
-		}
+                        AudioClip audioClip = DownloadHandlerAudioClip.GetContent(www);
+                        audioClip.name = Path.GetFileName(path);
+                        _loadedBgm[audioClip.name] = audioClip;
+                        CheckCurrentMapBgm();
+                    }
+                }
+            }
+        }
 
-		public static bool CryingChildMapManager_CreateDialog(CryingChildMapManager __instance)
-		{
-			return !(__instance.name == "CUSTOM_ID_{{3}}");
-		}
-	}
+        private AudioType GetAudioType(string path)
+        {
+            string extension = Path.GetExtension(path).ToLower();
+            if (extension == ".wav")
+                return AudioType.WAV;
+            if (extension == ".ogg")
+                return AudioType.OGGVORBIS;
+            if (extension == ".mp3")
+                return AudioType.MPEG;
+
+            return AudioType.UNKNOWN;
+        }
+
+        private void CheckCurrentMapBgm()
+        {
+            if (_currentTheme == _lastTheme)
+                return;
+
+            AudioClip audioClip;
+            if (!_loadedBgm.TryGetValue(_currentTheme, out audioClip))
+                return;
+
+            mapBgm[0] = audioClip;
+            mapBgm[1] = audioClip;
+            mapBgm[2] = audioClip;
+            _lastTheme = _currentTheme;
+
+            if (_mapManager != null && _mapManager.isActiveAndEnabled)
+                CustomInvitationMapPreset.ApplyEnemyTheme(_mapManager);
+        }
+    }
+
+    public class GeneratedStageMapInfo
+    {
+        private readonly string _modRootPath;
+        private readonly string _mapName;
+        private readonly string _backgroundPath;
+        private readonly string _floorPath;
+        private readonly List<string> _bgmPaths = new List<string>();
+        private readonly string[] _imageExtensions = new string[] { ".png", ".jpg", ".jpeg" };
+        private readonly string[] _audioExtensions = new string[] { ".wav", ".ogg", ".mp3" };
+
+        public GeneratedStageMapInfo(string modRootPath, string mapName, string backgroundRelativePath, string floorRelativePath, string bgmRelativePath)
+        {
+            _modRootPath = modRootPath;
+            _mapName = mapName;
+
+            string mapDirectory = Path.Combine(_modRootPath, "Resource", "InvitationMap", _mapName);
+            _backgroundPath = FindResourceByName(mapDirectory, "Background", _imageExtensions);
+            _floorPath = FindResourceByName(mapDirectory, "Floor", _imageExtensions);
+
+            if (string.IsNullOrEmpty(_backgroundPath))
+                _backgroundPath = ResolveWorkspacePath(backgroundRelativePath);
+            if (string.IsNullOrEmpty(_floorPath))
+                _floorPath = ResolveWorkspacePath(floorRelativePath);
+
+            if (Directory.Exists(mapDirectory))
+            {
+                foreach (string file in Directory.GetFiles(mapDirectory, "*", SearchOption.TopDirectoryOnly))
+                {
+                    if (Array.IndexOf(_audioExtensions, Path.GetExtension(file).ToLower()) >= 0)
+                        _bgmPaths.Add(file);
+                }
+            }
+
+            string bgmPath = ResolveWorkspacePath(bgmRelativePath);
+            if (File.Exists(bgmPath) && !_bgmPaths.Contains(bgmPath))
+                _bgmPaths.Add(bgmPath);
+        }
+
+        public MapManager CreateMapManager()
+        {
+            GameObject gameObject = Util.LoadPrefab("LibraryMaps/KETHER_Map");
+            gameObject.transform.SetParent(SingletonBehavior<BattleSceneRoot>.Instance.transform);
+
+            MapManager sourceMapManager = gameObject.GetComponent<MapManager>();
+            MapManager mapManager = gameObject.AddComponent<GeneratedInvitationMapManager>();
+            GeneratedMapBgmPlayer bgmPlayer = gameObject.AddComponent<GeneratedMapBgmPlayer>();
+            bgmPlayer.RegisterMap(mapManager);
+
+            CopyMapFields(sourceMapManager, mapManager);
+            sourceMapManager.enabled = false;
+            UnityEngine.Object.Destroy(sourceMapManager);
+
+            mapManager.EnableMap(false);
+            PrepareDefaultMapLayout(mapManager);
+            ReplaceMapSprites(mapManager);
+            bgmPlayer.LoadAudioFiles(_bgmPaths);
+
+            return mapManager;
+        }
+
+        private void CopyMapFields(MapManager source, MapManager target)
+        {
+            target.borderFrame = source.borderFrame;
+            target.backgroundRoot = source.backgroundRoot;
+            target.scratchPrefabs = source.scratchPrefabs;
+            target.wallCratersPrefabs = source.wallCratersPrefabs;
+            target.mapSize = source.mapSize;
+            target.sephirahColor = source.sephirahColor;
+
+            SetPrivateField(target, "_roots", GetPrivateField<GameObject[]>(source, "_roots"));
+            SetPrivateField(target, "_obstacleRoot", GetPrivateField<Transform>(source, "_obstacleRoot"));
+            SetPrivateField(target, "_obstacles", GetPrivateField<BattleMapObstacleCollider[]>(source, "_obstacles"));
+        }
+
+        private void PrepareDefaultMapLayout(MapManager mapManager)
+        {
+            mapManager.mapSize = MapSize.L;
+
+            Transform obstacleRoot = GetPrivateField<Transform>(mapManager, "_obstacleRoot");
+            if (obstacleRoot != null)
+                obstacleRoot.gameObject.SetActive(false);
+
+            GameObject[] roots = GetPrivateField<GameObject[]>(mapManager, "_roots");
+            if (roots == null || roots.Length < 3)
+                return;
+
+            roots[0].transform.localScale = new Vector3(6.5f, 6.8f, 1f);
+
+            Transform backgroundRoot = roots[1].transform;
+            if (backgroundRoot.childCount > 0)
+            {
+                Transform backgroundParent = backgroundRoot.GetChild(0);
+                if (backgroundParent.childCount > 0)
+                    backgroundParent.GetChild(0).name = "[Transform]BG";
+                for (int i = 1; i < backgroundParent.childCount; i++)
+                    backgroundParent.GetChild(i).gameObject.SetActive(false);
+            }
+
+            Transform floorRoot = roots[2].transform;
+            if (floorRoot.childCount > 0)
+                floorRoot.GetChild(0).name = "[Transform]Floor";
+            if (floorRoot.childCount > 1)
+                floorRoot.GetChild(1).gameObject.SetActive(false);
+            for (int i = 2; i < floorRoot.childCount; i++)
+                floorRoot.GetChild(i).gameObject.SetActive(false);
+
+            for (int i = 3; i < mapManager.transform.childCount; i++)
+                mapManager.transform.GetChild(i).gameObject.SetActive(false);
+        }
+
+        private void ReplaceMapSprites(MapManager mapManager)
+        {
+            foreach (Transform transform in mapManager.GetComponentsInChildren<Transform>(true))
+            {
+                if (transform.name == "[Transform]BG")
+                    SetMapRenderer(_backgroundPath, transform);
+                else if (transform.name == "[Transform]Floor")
+                    SetMapRenderer(_floorPath, transform);
+            }
+        }
+
+        private void SetMapRenderer(string path, Transform transform)
+        {
+            if (transform == null || string.IsNullOrEmpty(path) || !File.Exists(path))
+            {
+                if (transform != null)
+                    transform.gameObject.SetActive(false);
+                return;
+            }
+
+            SpriteRenderer spriteRenderer = transform.GetComponent<SpriteRenderer>();
+            if (spriteRenderer == null)
+                return;
+
+            Texture2D texture = new Texture2D(2, 2);
+            texture.LoadImage(File.ReadAllBytes(path));
+            Rect rect = new Rect(0f, 0f, texture.width, texture.height);
+
+            Vector2 pivot = new Vector2(0.5f, 0.5f);
+            float pixelsPerUnit = 100f;
+            if (spriteRenderer.sprite != null && spriteRenderer.sprite.texture != null)
+            {
+                pivot = new Vector2(
+                    spriteRenderer.sprite.pivot.x / spriteRenderer.sprite.texture.width,
+                    spriteRenderer.sprite.pivot.y / spriteRenderer.sprite.texture.height);
+                pixelsPerUnit = spriteRenderer.sprite.pixelsPerUnit;
+            }
+
+            spriteRenderer.sprite = Sprite.Create(texture, rect, pivot, pixelsPerUnit, 0U, SpriteMeshType.FullRect);
+        }
+
+        private string FindResourceByName(string directory, string fileNameWithoutExtension, string[] extensions)
+        {
+            if (!Directory.Exists(directory))
+                return "";
+
+            foreach (string extension in extensions)
+            {
+                string path = Path.Combine(directory, fileNameWithoutExtension + extension);
+                if (File.Exists(path))
+                    return path;
+            }
+
+            return "";
+        }
+
+        private string ResolveWorkspacePath(string relativePath)
+        {
+            if (string.IsNullOrEmpty(relativePath))
+                return "";
+
+            string normalizedPath = relativePath.Replace('/', Path.DirectorySeparatorChar).TrimStart(Path.DirectorySeparatorChar);
+            string combinedPath = Path.Combine(_modRootPath, normalizedPath);
+            return File.Exists(combinedPath) ? combinedPath : "";
+        }
+
+        private T GetPrivateField<T>(object target, string fieldName)
+        {
+            FieldInfo field = AccessTools.Field(typeof(MapManager), fieldName);
+            return field == null ? default(T) : (T)field.GetValue(target);
+        }
+
+        private void SetPrivateField(object target, string fieldName, object value)
+        {
+            FieldInfo field = AccessTools.Field(typeof(MapManager), fieldName);
+            if (field != null)
+                field.SetValue(target, value);
+        }
+    }
 }

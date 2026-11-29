@@ -1,0 +1,1 @@
+SingletonBehavior<BattleSoundManager>.Instance.SetEnemyTheme(this.mapBgm);

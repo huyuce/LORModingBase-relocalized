@@ -1,0 +1,5 @@
+public override int GetMultiplierOnGiveKeywordBufByCard(global::BattleUnitBuf cardBuf, global::BattleUnitModel target)
+{
+    {{children}}
+    return base.GetMultiplierOnGiveKeywordBufByCard(cardBuf, target);
+}

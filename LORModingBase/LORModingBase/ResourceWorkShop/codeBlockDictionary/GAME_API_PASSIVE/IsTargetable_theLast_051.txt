@@ -1,0 +1,5 @@
+public override bool IsTargetable_theLast()
+{
+    {{children}}
+    return base.IsTargetable_theLast();
+}

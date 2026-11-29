@@ -1,0 +1,5 @@
+public override int GetCostLast(global::BattleUnitModel unit, global::BattleDiceCardModel self, int oldCost)
+{
+    {{children}}
+    return base.GetCostLast(unit, self, oldCost);
+}

@@ -1,0 +1,5 @@
+public override void OnDieOtherUnit(global::BattleUnitModel unit)
+{
+    base.OnDieOtherUnit(unit);
+    {{children}}
+}

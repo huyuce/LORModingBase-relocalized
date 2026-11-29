@@ -1,0 +1,4 @@
+public override void OnWinParrying_inHand(BattleUnitModel unit, BattleDiceCardModel self, BattleDiceBehavior behavior)
+{
+    {{children}}
+}

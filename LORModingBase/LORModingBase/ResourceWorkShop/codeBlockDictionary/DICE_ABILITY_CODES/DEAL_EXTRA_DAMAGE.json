@@ -1,0 +1,31 @@
+{
+    "usings":[],
+    "type":["DICE_ABILITY"],
+    "inputtedParameter": [
+        "1"
+    ],
+    "subBlockWhiteFilter":[],
+    "kr":[
+        "[명중시]추가 피해",
+        "[명중시]대상에게 추가 피해를 줍니다",
+        "피해량-damage,피해량"
+    ],
+    "en":[
+        "[On Hit]Extra Damage",
+        "[On Hit]Deal extra damage to target",
+        "Damage-damage,Damage"
+    ],
+    "jp":[
+        "[命中時]追加ダメージ",
+        "[命中時]対象に追加ダメージを与えます",
+        "ダメージ-damage,ダメージ"
+    ],
+    "parameterTypes": [
+        "nonnegative"
+    ],
+    "cn": [
+        "[命中时]追加伤害",
+        "[命中时]对目标追加指定数值的伤害 这是完整时机块，直接连接到对应基础块；同一个时机通常只连接一个，多个效果请用细分时机与动作组合。",
+        "额外伤害"
+    ]
+}

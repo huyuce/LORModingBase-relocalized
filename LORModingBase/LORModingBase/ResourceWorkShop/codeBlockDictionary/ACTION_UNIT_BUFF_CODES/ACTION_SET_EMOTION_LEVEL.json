@@ -18,9 +18,9 @@
         "Set emotion level",
         "Emotion level"
     ],
-    "cn":[
-        "Set emotion level",
-        "Set emotion level",
-        "Emotion level"
+    "cn": [
+        "设置情感等级",
+        "设置情感等级。执行一次动作，没有子链接；数量或数值直接填数字。需要直观选择自身、队友或敌人时，优先连接“作用对象”再使用通用目标效果。",
+        "情感等级"
     ]
 }

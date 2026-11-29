@@ -1,0 +1,1 @@
+{{effectTarget}}.RecoverHP({{0}});

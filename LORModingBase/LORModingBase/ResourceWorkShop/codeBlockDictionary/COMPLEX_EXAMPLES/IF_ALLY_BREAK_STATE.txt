@@ -1,0 +1,13 @@
+bool <<0>> = false;
+foreach (BattleUnitModel <<1>> in BattleObjectManager.instance.GetAliveList(base.owner.faction))
+{
+    if (<<1>> != base.owner && <<1>>.IsBreakLifeZero())
+    {
+        <<0>> = true;
+        break;
+    }
+}
+if (<<0>>)
+{
+    {{0}}
+}

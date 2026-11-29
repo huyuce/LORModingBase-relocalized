@@ -1,0 +1,5 @@
+public override global::System.Collections.Generic.List<global::BattleUnitModel> GetFixedTarget()
+{
+    {{children}}
+    return base.GetFixedTarget();
+}

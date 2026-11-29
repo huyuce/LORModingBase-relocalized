@@ -27,7 +27,7 @@ namespace LORModingBase.DM
             LocalizedPassiveDesc = new XmlData(DM.GameInfos.localizeInfos["PassiveDesc"]);
 
             MainWindow.EDITOR_SELECTION_MENU.Add(DM.Config.GetStaticPathToSave(StaticPassiveList, "", returnOnlyRelativePath: true));
-            MainWindow.EDITOR_SELECTION_MENU.Add(DM.Config.GetLocalizePathToSave(LocalizedPassiveDesc, "", returnOnlyRelativePath: true));
+            MainWindow.EDITOR_SELECTION_MENU.Add(DM.Config.GetPassiveDescTextPathToSave("", returnOnlyRelativePath: true));
         }
 
         /// <summary>

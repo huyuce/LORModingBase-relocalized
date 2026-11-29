@@ -1,0 +1,8 @@
+public override bool isNegativeHalfExceptBurn
+{
+    get
+    {
+        {{children}}
+        return base.isNegativeHalfExceptBurn;
+    }
+}

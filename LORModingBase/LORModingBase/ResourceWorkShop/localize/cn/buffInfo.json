@@ -1,14 +1,14 @@
 {
-    "%LblBuffID%":"Buff ID :$0.95,1$5,0",
-    "%TbxBuffID_ToolTip%":"Input unique ID of buff",
+    "%LblBuffID%":"Buff ID（状态）:$0.95,1$5,0",
+    "%TbxBuffID_ToolTip%":"输入 Buff 的唯一 ID",
 
-    "%LblBuffName%":"Buff Name :$1,0.8$2,3",
-    "%TbxBuffName_ToolTip%":"Input name of buff",
+    "%LblBuffName%":"Buff 名称 :$1,0.8$2,3",
+    "%TbxBuffName_ToolTip%":"输入 Buff 名称",
 
-    "%LblBuffDes%":"-- Buff Description --$0.8,1$15,0",
-    "%TbxBuffDes_ToolTip%":"Input description of buff",
+    "%LblBuffDes%":"-- Buff 描述 --$0.8,1$15,0",
+    "%TbxBuffDes_ToolTip%":"输入 Buff 描述",
 
-    "%BtnMakeDLL_ToolTip%":"Make DLL for this buff",
-    "%BtnCopyBuff_ToolTip%":"Copy the buff",
-    "%BtnDelete_ToolTip%":"Delete the buff"
+    "%BtnMakeDLL_ToolTip%":"为此 Buff 生成 DLL",
+    "%BtnCopyBuff_ToolTip%":"复制此 Buff",
+    "%BtnDelete_ToolTip%":"删除此 Buff"
 }

@@ -1,0 +1,4 @@
+if (StageController.Instance.RoundTurn {{0}} {{1}})
+{
+    {{children}}
+}

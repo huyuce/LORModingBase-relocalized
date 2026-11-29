@@ -1,0 +1,5 @@
+public override void OnRoundEndTheLast()
+{
+    base.OnRoundEndTheLast();
+    {{children}}
+}

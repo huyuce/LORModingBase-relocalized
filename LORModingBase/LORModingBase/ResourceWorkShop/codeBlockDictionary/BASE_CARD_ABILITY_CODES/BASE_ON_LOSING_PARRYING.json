@@ -2,7 +2,17 @@
     "usings":[],
     "type":["BASE"],
     "inputtedParameter":[],
-    "subBlockWhiteFilter":["&GROUP_GLOBAL_ABILITY"],
+    "subBlockWhiteFilter": [
+        "&GROUP_GLOBAL_ABILITY",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],
     "kr":[
         "합 패배시 트리거 기반 블록",
         "합 패배시 액션를 발생시키기 위한 기반 블록입니다",
@@ -18,9 +28,9 @@
         "Base block for invoking action when losing parrying",
         ""
     ],
-    "cn":[
-        "Losing parrying Base Block",
-        "Base block for invoking action when losing parrying",
+    "cn": [
+        "拼点失败时",
+        "拼点失败时。把对象、条件或动作连接到此块下；同级时机互不嵌套。",
         ""
     ]
 }

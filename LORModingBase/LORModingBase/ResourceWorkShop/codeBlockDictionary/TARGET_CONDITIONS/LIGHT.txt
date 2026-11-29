@@ -1,0 +1,4 @@
+if ({{effectTarget}}.cardSlotDetail.PlayPoint {{0}} {{1}})
+{
+    {{children}}
+}

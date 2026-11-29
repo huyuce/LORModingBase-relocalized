@@ -1,0 +1,4 @@
+public override void OnRoundStart()
+{
+    base.owner.bufListDetail.AddKeywordBufThisRoundByEtc(KeywordBuf.{{0}}, {{1}}, base.owner);
+}

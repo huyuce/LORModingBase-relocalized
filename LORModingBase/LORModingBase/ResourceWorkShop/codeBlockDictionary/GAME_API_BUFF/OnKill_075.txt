@@ -1,0 +1,5 @@
+public override void OnKill(global::BattleUnitModel target)
+{
+    base.OnKill(target);
+    {{children}}
+}

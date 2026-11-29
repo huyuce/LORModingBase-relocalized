@@ -1,0 +1,5 @@
+public override bool IsTargetableAllUnit()
+{
+    {{children}}
+    return base.IsTargetableAllUnit();
+}

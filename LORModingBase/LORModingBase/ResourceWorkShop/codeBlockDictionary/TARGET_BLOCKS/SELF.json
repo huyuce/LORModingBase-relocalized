@@ -1,0 +1,27 @@
+{
+    "usings": [],
+    "type": [
+        "IF"
+    ],
+    "inputtedParameter": [],
+    "subBlockWhiteFilter": [
+        "TARGET_BLOCKS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS"
+    ],
+    "parameterTypes": [],
+    "requiredContext": [],
+    "targetVariable": [
+        "<<0>>"
+    ],
+    "cn": [
+        "作用对象：自身",
+        "把子链接作用于此能力的持有者。可在被动、状态、书页及骰子脚本中使用。",
+        ""
+    ]
+}

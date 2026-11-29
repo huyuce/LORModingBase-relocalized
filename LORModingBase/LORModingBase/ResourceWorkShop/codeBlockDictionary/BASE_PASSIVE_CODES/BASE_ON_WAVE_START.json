@@ -2,7 +2,17 @@
     "usings":[],
     "type":["BASE"],
     "inputtedParameter":[],
-    "subBlockWhiteFilter":["&GROUP_GLOBAL_PASSIVE"],
+    "subBlockWhiteFilter": [
+        "&GROUP_GLOBAL_PASSIVE",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],
     "kr":[
         "막 시작시 기반 블록",
         "막이 시작할 경우 액션를 발생시키기 위한 기반 블록입니다",
@@ -18,9 +28,9 @@
         "Base block for invoking action when a wave is started",
         ""
     ],
-    "cn":[
-        "Wave Start Base Block",
-        "Base block for invoking action when a wave is started",
+    "cn": [
+        "每波开始时",
+        "每波开始时。把对象、条件或动作连接到此块下；同级时机互不嵌套。",
         ""
     ]
 }

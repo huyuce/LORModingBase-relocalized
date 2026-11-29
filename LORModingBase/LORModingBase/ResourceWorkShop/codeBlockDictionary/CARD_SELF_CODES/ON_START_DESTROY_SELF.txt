@@ -1,0 +1,5 @@
+public override void OnStartBattle()
+{
+    {{0}}
+    this.card.DestroyPlayingCard();
+}

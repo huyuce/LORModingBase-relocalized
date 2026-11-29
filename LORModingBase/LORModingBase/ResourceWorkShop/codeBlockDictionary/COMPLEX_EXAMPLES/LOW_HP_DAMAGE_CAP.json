@@ -1,0 +1,8 @@
+{
+    "usings": [],
+    "type": ["BASE"],
+    "inputtedParameter": ["900001", "50", "30"],
+    "subBlockWhiteFilter": [],
+    "cn": ["低血量伤害上限被动", "体力不高于阈值时，将结算伤害限制在上限以内；保留其他伤害倍率和固定减伤。", "被动ID#CUSTOM_PASSIVE,体力百分比,伤害上限"],
+    "en": ["Low HP damage cap passive", "Cap damage below an HP threshold while accounting for other damage factors and flat reduction.", "Passive ID#CUSTOM_PASSIVE,HP percentage,Damage cap"]
+}

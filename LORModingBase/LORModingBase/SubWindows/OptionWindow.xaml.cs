@@ -17,6 +17,7 @@ namespace LORModingBase.SubWindows
         public OptionWindow(Action initResourceFunc)
         {
             InitializeComponent();
+            this.Owner = Application.Current.MainWindow;
             this.initResourceFunc = initResourceFunc;
             Tools.WindowControls.LocalizeWindowControls(this, DM.LANGUAGE_FILE_NAME.OPTION);
 
@@ -27,6 +28,7 @@ namespace LORModingBase.SubWindows
         {
             TbxLORPath.Text = DM.Config.config.LORFolderPath;
             TbxLORPath.ToolTip = $"{DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.OPTION, $"%TbxLORPath_ToolTip%")}{DM.Config.config.LORFolderPath}";
+            TbxLORPath.ToolTip += "\n创意工坊目录（自动识别）：" + (string.IsNullOrEmpty(DM.Config.WorkshopModDirectory) ? "未找到" : DM.Config.WorkshopModDirectory);
             TbxDLLCompilerPath.Text = DM.Config.config.DLLCompilerPath;
             TbxDLLCompilerPath.ToolTip = $"{DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.OPTION, $"%TbxDLLCompilerPath_ToolTip%")}{DM.Config.config.DLLCompilerPath}"; ;
 

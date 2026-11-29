@@ -1,0 +1,8 @@
+public override bool IsControllable
+{
+    get
+    {
+        {{children}}
+        return base.IsControllable;
+    }
+}

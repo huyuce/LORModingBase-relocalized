@@ -1,13 +1,12 @@
 [
-    "데미지-dmg",
-    "흐트러짐 데미지-breakDmg",
-    "강화-power",
-    "-face",
-    "최솟값-min",
-    "최대값-max",
-    "데미지 비율-dmgRate",
-    "흐트러짐 비율-breakRate",
-    "-guardBreakAdder",
-    "-guardBreakMultiplier",
-    "강화 무시-ignorePower"
+    "体力伤害加值-dmg",
+    "混乱伤害加值-breakDmg",
+    "威力-power",
+    "点数修正-face",
+    "最小值-min",
+    "最大值-max",
+    "体力伤害百分比-dmgRate",
+    "混乱伤害百分比-breakRate",
+    "招架混乱伤害加值-guardBreakAdder",
+    "招架混乱伤害倍率-guardBreakMultiplier"
 ]

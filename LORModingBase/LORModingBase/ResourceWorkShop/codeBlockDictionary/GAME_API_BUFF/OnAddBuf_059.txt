@@ -1,0 +1,5 @@
+public override void OnAddBuf(int addedStack)
+{
+    base.OnAddBuf(addedStack);
+    {{children}}
+}

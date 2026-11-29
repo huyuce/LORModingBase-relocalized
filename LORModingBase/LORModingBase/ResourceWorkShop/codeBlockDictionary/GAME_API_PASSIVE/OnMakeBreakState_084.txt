@@ -1,0 +1,5 @@
+public override void OnMakeBreakState(global::BattleUnitModel target)
+{
+    base.OnMakeBreakState(target);
+    {{children}}
+}

@@ -1,0 +1,29 @@
+{
+    "usings": [],
+    "type": [
+        "IF"
+    ],
+    "inputtedParameter": [],
+    "subBlockWhiteFilter": [
+        "TARGET_BLOCKS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS"
+    ],
+    "parameterTypes": [],
+    "requiredContext": [
+        "attacker"
+    ],
+    "targetVariable": [
+        "<<0>>"
+    ],
+    "cn": [
+        "作用对象：本次伤害的攻击者",
+        "使用BeforeTakeDamage或AfterTakeDamage事件的attacker参数；环境伤害可能没有攻击者。",
+        ""
+    ]
+}

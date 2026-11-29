@@ -1,0 +1,4 @@
+if (_codexCounter_{{0}} {{1}} {{2}})
+{
+    {{children}}
+}

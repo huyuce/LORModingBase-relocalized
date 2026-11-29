@@ -1,0 +1,19 @@
+{
+    "usings": [],
+    "type": [
+        "BASE"
+    ],
+    "inputtedParameter": [
+        "80"
+    ],
+    "subBlockWhiteFilter": [],
+    "parameterTypes": [
+        "nonnegative"
+    ],
+    "requiredContext": [],
+    "cn": [
+        "被动：承受体力伤害倍率",
+        "100保持原值，80承受原伤害的80%。它是倍率查询，不是追加一次伤害。",
+        "承受倍率（%）"
+    ]
+}

@@ -1,0 +1,33 @@
+[
+    [
+        "BASE_PASSIVE_CODES/BASE_KEY_CARD_PASSIVE",
+        "ROOT",
+        ""
+    ],
+    [
+        "BASE_PASSIVE_CODES/BASE_BOOL_SWITCH",
+        "SWITCH",
+        "ROOT",
+        "Audit",
+        "1"
+    ],
+    [
+        "BASE_PASSIVE_CODES/BASE_ON_ROUND_START",
+        "ROUND_START",
+        "ROOT"
+    ],
+    [
+        "IF_PASSIVE_CODES/IF_BOOL_IS_TRUE",
+        "CHECK",
+        "ROUND_START",
+        "Audit"
+    ],
+    [
+        "ACTION_PASSIVE_CODES/ACTION_TAKE_BUFF",
+        "APPLY",
+        "CHECK",
+        "AddKeywordBufThisRoundByEtc",
+        "Strength",
+        "1"
+    ]
+]

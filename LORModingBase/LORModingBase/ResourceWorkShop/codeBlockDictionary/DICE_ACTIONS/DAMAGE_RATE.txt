@@ -1,0 +1,1 @@
+behavior.ApplyDiceStatBonus(new DiceStatBonus { dmgRate = {{0}}, breakRate = {{1}} });

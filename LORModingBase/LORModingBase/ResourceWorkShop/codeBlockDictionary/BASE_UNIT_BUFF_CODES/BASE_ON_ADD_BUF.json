@@ -1,0 +1,5 @@
+{"usings":[],"type":["BASE"],"inputtedParameter":[],"subBlockWhiteFilter":["TARGET_BLOCKS","TARGET_ACTIONS","TARGET_CONDITIONS","FLOW_BLOCKS","DICE_ACTIONS","STATE_BLOCKS/IF_COUNTER","STATE_BLOCKS/SET_COUNTER","STATE_BLOCKS/CHANGE_COUNTER","&GROUP_GLOBAL_BUFF"],"cn": [
+        "状态被添加时",
+        "状态被添加时。把对象、条件或动作连接到此块下；同级时机互不嵌套。",
+        ""
+    ],"en":["OnAddBuf Base Block","Trigger when buff stacks are added",""],"kr":["버프 추가시 트리거","버프 스택이 추가될 때 발동",""],"jp":["OnAddBuf Base Block","Trigger when buff stacks added",""]}

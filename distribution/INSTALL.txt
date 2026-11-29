@@ -1,0 +1,53 @@
+LOR Moding Base 首次运行与依赖说明
+
+1. 将发行 ZIP 完整解压到一个文件夹，不要直接从压缩包里打开 EXE。
+2. 双击 Start.cmd。启动脚本检测 .NET Framework 4.7.2 或更新的 4.x 版本。
+   标准发行包内置微软 .NET Framework 4.8 离线安装程序；缺失运行时会启动安装。
+   已安装 4.8 / 4.8.1 的 Windows 无需重复安装；若安装程序要求重启，重启后再次运行。
+   安装 .NET 可能需要 Windows 管理员权限，程序日常使用不需要管理员权限。
+3. 程序已附带 Roslyn C# 编译器及其依赖，无需安装 Visual Studio、Python 或 NuGet。
+4. 首次运行向导中选择已安装的 Library Of Ruina 游戏目录。
+   程序会自动识别同库或同盘的 steamapps\workshop\content\1256670，作为打开模组的默认位置。
+5. 通过 Steam 订阅 BaseMod for Workshop：
+   https://steamcommunity.com/sharedfiles/filedetails/?id=2603522001
+   在 Steam 的模组模式启动游戏，勾选 BaseMod，至少进入一次游戏主菜单。
+   BaseMod 由 Steam 下载，游戏与 BaseMod 的 DLL 不包含在本发行包中。
+6. 返回编辑器，点击“重新检测”。游戏数据、编译器、Harmony 引用全部通过后继续。
+
+文件位置
+- 配置：%LOCALAPPDATA%\LORModingBase\config.json
+- 独立导出工程：%LOCALAPPDATA%\LORModingBase\exportedModes
+- 直接导出工程：游戏目录\LibraryOfRuina_Data\Mods\工程名
+  此目录中的工作空间使用普通编辑模式；创意工坊中的模组使用原可视化界面只读浏览，
+  确认“启用修改”警告后再开放可安全写回的字段。未知字段与外部 DLL 保留，详见 EXTERNAL-MODS.txt。
+- 生成 DLL：工作空间\Assemblies\名称.dll
+- 本地化文本：工作空间\Localize\cn、Localize\en等语言目录。
+  新工作空间包含BasemodConfig.xml，明确启用BaseMod文本加载。
+- 旧版发行目录中的 config.json 会在新配置不存在时导入。
+  旧 exportedModes 中的工程请复制到上述独立导出目录；原文件不会被删除。
+- 保存已有文件会保留上一版的同名 .bak；编译失败保留上次成功的 DLL。
+  本地化文本的 .bak 改存于工程 Source\EditorBackups，避免 BaseMod 将旧文本读回。
+
+安装排查
+- 提示缺少 compiler 或 resources：重新完整解压，不要只复制 EXE。
+- 找不到 BaseMod 数据：确认使用了模组模式并勾选 BaseMod，进入主菜单后重新检测。
+- 改换游戏语言后缺少文本：程序会使用现有的 cn/en/kr/jp 数据作为回退。
+  编辑器的cn/en按钮用于编辑独立文本；运行时由游戏设置中的语言选择。
+  多语言核心书页可用一键模板“游戏语言切换支持”，防止旧语言缓存残留。
+- Steam 位于其他磁盘：向导中手动选择游戏根目录，无需复制 Harmony 到 Managed。
+- 游戏 Mods 目录不可写时，在设置中关闭直接导出，使用用户目录的独立工作空间。
+- 日志窗口直接读取原生 Player.log；曾使用旧版“日志重定向”替换 UnityEngine.dll 的用户，
+  可通过 Steam 验证游戏文件完整性恢复原始文件，再启用 BaseMod 进入主菜单。
+- 将独立导出的工程复制到游戏 Mods 目录后，在模组列表中勾选它再测试。
+- 推荐 Windows 10/11。未在 Windows 7/8 和干净虚拟机中完成整机验收。
+
+开发者从源码构建
+- Visual Studio 2022 / MSBuild，包含 .NET 桌面开发与 .NET Framework 4.7.2 开发包。
+- NuGet 还原 Newtonsoft.Json 13.0.4、Fody 6.9.3、Costura.Fody 6.0.0、
+  Microsoft.Net.Compilers.Toolset 4.8.0；均已写入 packages.config。
+- scripts\Build-Release.ps1 执行还原、Release 构建并生成发行 ZIP。
+- tests\Regression.Tests.ps1 对临时副本运行回归，原始游戏和样例文件不会被写入。
+
+微软运行时来源：
+https://support.microsoft.com/en-us/servicing/dotnetframework/2019/10/microsoft-net-framework-4-8-offline-installer-for-windows
+编译器来源与第三方许可见 THIRD-PARTY-NOTICES.txt、compiler\ThirdPartyNotices.rtf。

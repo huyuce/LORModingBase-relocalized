@@ -1,0 +1,4 @@
+public override void OnLoseParrying()
+{
+    base.owner.bufListDetail.AddKeywordBufThisRoundByCard(KeywordBuf.{{0}}, {{1}}, base.owner);
+}

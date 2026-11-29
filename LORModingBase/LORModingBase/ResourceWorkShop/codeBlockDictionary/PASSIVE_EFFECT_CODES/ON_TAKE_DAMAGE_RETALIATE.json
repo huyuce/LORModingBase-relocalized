@@ -1,0 +1,17 @@
+{
+    "usings":[],"type":["PASSIVE"],"inputtedParameter": [
+        "1",
+        "Strength",
+        "1"
+    ],"subBlockWhiteFilter":[],
+    "parameterTypes": [
+        "nonnegative",
+        "",
+        "nonnegative"
+    ],
+    "cn": [
+        "[受到攻击时]反击",
+        "受到攻击时对攻击者造成伤害并施加Buff 这是完整时机块，直接连接到对应基础块；同一个时机通常只连接一个，多个效果请用细分时机与动作组合。",
+        "额外伤害,状态$&ENUM_KEY_WORD_BUF,层数"
+    ]
+}

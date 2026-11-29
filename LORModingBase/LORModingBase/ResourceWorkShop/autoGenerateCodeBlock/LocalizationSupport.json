@@ -1,0 +1,4 @@
+{
+  "cn": ["游戏语言切换支持", "在游戏切换语言后更新本模组核心书页文本，清理旧语言重复缓存。", "命名空间@NAME_SPACE,包 ID@PACKAGE_ID"],
+  "en": ["Game language support", "Keep this mod's key-page text current when the game language changes.", "Namespace@NAME_SPACE,Package ID@PACKAGE_ID"]
+}

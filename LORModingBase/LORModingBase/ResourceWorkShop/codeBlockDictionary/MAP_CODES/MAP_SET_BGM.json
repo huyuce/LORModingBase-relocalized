@@ -1,0 +1,21 @@
+{
+    "usings":["Sound"],
+    "type":["MAP"],
+    "inputtedParameter":["bgmFileName"],
+    "subBlockWhiteFilter":[],
+    "kr":[
+        "BGM 설정",
+        "맵의 배경음악을 설정합니다",
+        "BGM 파일명-bgmFileName,BGM 파일명"
+    ],
+    "en":[
+        "Set Map BGM",
+        "Set background music for the map",
+        "BGM File Name-bgmFileName,BGM File Name"
+    ],
+    "cn": [
+        "设置地图BGM",
+        "设置自定义地图的背景音乐",
+        "BGM文件名,BGM文件名"
+    ]
+}

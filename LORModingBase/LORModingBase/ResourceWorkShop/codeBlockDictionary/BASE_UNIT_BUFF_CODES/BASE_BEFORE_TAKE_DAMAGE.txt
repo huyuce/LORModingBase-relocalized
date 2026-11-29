@@ -1,0 +1,4 @@
+public override void BeforeTakeDamage(BattleUnitModel attacker, int dmg)
+{
+    {{children}}
+}

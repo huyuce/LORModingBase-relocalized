@@ -1,0 +1,26 @@
+{
+    "usings": [],
+    "type": [
+        "IF"
+    ],
+    "inputtedParameter": [
+        "MAX"
+    ],
+    "subBlockWhiteFilter": [
+        "COMPLEX_EXAMPLES",
+        "ACTION_CARD_CODES",
+        "TARGET_BLOCKS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS"
+    ],
+    "cn": [
+        "[骰子]结果分支",
+        "根据骰子是否出现最大值/最小值来分支执行不同效果",
+        "条件类型"
+    ]
+}

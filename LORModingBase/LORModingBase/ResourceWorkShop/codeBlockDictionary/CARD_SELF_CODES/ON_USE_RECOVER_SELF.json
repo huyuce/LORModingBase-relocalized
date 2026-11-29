@@ -1,0 +1,28 @@
+{
+    "usings":[],
+    "type":["CARD_SELF"],
+    "inputtedParameter": [
+        "1",
+        "1"
+    ],
+    "subBlockWhiteFilter":[],
+    "kr":[
+        "[사용시]체력/흐트러짐 회복",
+        "[사용시]자신의 체력과 흐트러짐을 회복합니다",
+        "체력 회복-hpRecover$흐트러짐 회복-breakRecover,체력/흐트러짐"
+    ],
+    "en":[
+        "[On Use]Recover HP/Break",
+        "[On Use]Recover self HP and break",
+        "HP-hpRecover$Break-breakRecover,HP/Break"
+    ],
+    "parameterTypes": [
+        "nonnegative",
+        "nonnegative"
+    ],
+    "cn": [
+        "[使用时]恢复体力/混乱",
+        "[使用时]恢复自身的体力和混乱抗性 这是完整时机块，直接连接到对应基础块；同一个时机通常只连接一个，多个效果请用细分时机与动作组合。",
+        "恢复体力,恢复混乱抗性"
+    ]
+}

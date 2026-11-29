@@ -1,0 +1,28 @@
+{
+    "usings": [],
+    "type": [
+        "WHILE"
+    ],
+    "inputtedParameter": [
+        "2"
+    ],
+    "subBlockWhiteFilter": [
+        "TARGET_BLOCKS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS"
+    ],
+    "parameterTypes": [
+        "nonnegative"
+    ],
+    "requiredContext": [],
+    "cn": [
+        "重复执行若干次",
+        "重复执行所有子链接；0次不执行。次数过大会卡顿或造成大量叠层。",
+        "重复次数"
+    ]
+}

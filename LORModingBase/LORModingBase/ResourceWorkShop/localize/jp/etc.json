@@ -1,10 +1,10 @@
 {
     "%ExtraToolsWindowName%":"Extra functions tools will support",
 
-    "%LblLogRedirect1%":"※ Log redirect for more efficient debugging",
-    "%LblLogRedirect2%":"Inner game log data will be printed to the BaseMode folder for efficient debugging",
-    "%BtnExecuteDebugRedirect%":"[Execute]",
-    "%BtnExecuteDebugRedirect_ToolTip%":"Execute this function",
+    "%LblLogRedirect1%":"Native game logs",
+    "%LblLogRedirect2%":"Open the folder containing the game's original Player.log.",
+    "%BtnExecuteDebugRedirect%":"[Open logs]",
+    "%BtnExecuteDebugRedirect_ToolTip%":"Open the native game log folder",
 
     "BtnExecuteDebugRedirect_Click_Info_1":"Has been successfully applied. Logging message will be printed in '\\Library Of Ruina\\LibraryOfRuina_Data\\BaseMods'",
     "BtnExecuteDebugRedirect_Click_Info_2":"Tool execution success",
@@ -13,9 +13,9 @@
     "BtnExecuteDebugRedirect_Click_Error_2":"An error has occurred while executing the tool",
     "BtnExecuteDebugRedirect_Click_Error_3":"Tool execution error",
 
-    "%LblLogManagement1%":"※ Execute logging file management system",
-    "%LblLogManagement2%":"If you start the game in this program, the Program will manage game logging files",
-    "%CbxIsLogPlusMod_ToolTip%":"If you check it, program will manage the logging file",
+    "%LblLogManagement1%":"Show logs when launching the game",
+    "%LblLogManagement2%":"Read recent information and errors from Player.log.",
+    "%CbxIsLogPlusMod_ToolTip%":"Show the game log window on launch",
 
     "%BtnOk%":"[OK]",
     "%BtnOk_ToolTip%":"Close the window",

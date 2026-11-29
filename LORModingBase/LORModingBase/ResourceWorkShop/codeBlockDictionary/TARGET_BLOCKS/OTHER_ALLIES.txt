@@ -1,0 +1,4 @@
+foreach (BattleUnitModel <<0>> in BattleObjectManager.instance.GetAliveList({{unit}}.faction).Where(x => x != {{unit}}))
+{
+    {{children}}
+}

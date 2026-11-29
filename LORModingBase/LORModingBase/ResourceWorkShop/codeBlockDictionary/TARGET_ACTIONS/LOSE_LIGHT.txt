@@ -1,0 +1,1 @@
+{{effectTarget}}.cardSlotDetail.LosePlayPoint({{0}});

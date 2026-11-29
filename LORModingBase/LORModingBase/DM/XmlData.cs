@@ -22,6 +22,12 @@ namespace LORModingBase.DM
         /// </summary>
         public XmlDataNode rootDataNode = new XmlDataNode();
 
+        private Dictionary<string, XmlDataNode> sourceRoots = new Dictionary<string, XmlDataNode>(StringComparer.OrdinalIgnoreCase);
+        [NonSerialized]
+        private XmlSourcePatch sourcePatch;
+
+        public void CaptureVisualBaseline() { sourcePatch?.CaptureBaseline(rootDataNode); }
+
 
 
         /// <summary>
@@ -35,11 +41,7 @@ namespace LORModingBase.DM
                 (xmlPath.EndsWith(".txt", StringComparison.OrdinalIgnoreCase) ||
                  xmlPath.EndsWith(".xml", StringComparison.OrdinalIgnoreCase)))
             {
-                this.currentXmlFilePaths.Add(xmlPath);
-
-                XmlDocument XML_DOC = new XmlDocument();
-                XML_DOC.Load(xmlPath);
-                rootDataNode = LoadNodeData(XML_DOC.DocumentElement);
+                LoadFromXmlFilePaths(new List<string> { xmlPath });
             }
             // 如果是目录，则从目录中加载多个文件
             else if (Directory.Exists(xmlPath))
@@ -80,51 +82,37 @@ namespace LORModingBase.DM
                     p.EndsWith(".txt", StringComparison.OrdinalIgnoreCase))
                 .ToList();
 
-            this.currentXmlFilePaths = xmlFilePaths;
-
-            if (xmlFilePaths.Count == 0)
-                return;
-
-            XmlDocument XML_DOC = new XmlDocument();
-
-            // 🔹 找到第一个能正确加载的文件作为 root
-            XmlDataNode root = null;
-            foreach (var firstFile in xmlFilePaths)
+            foreach (string xmlPath in xmlFilePaths.Select(Path.GetFullPath).Distinct(StringComparer.OrdinalIgnoreCase))
             {
                 try
                 {
-                    XML_DOC.Load(firstFile);
-                    root = LoadNodeData(XML_DOC.DocumentElement);
-                    break;
+                    XmlDocument document = new XmlDocument { PreserveWhitespace = true, XmlResolver = null };
+                    using (var reader = XmlReader.Create(xmlPath, new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null })) document.Load(reader);
+                    if (!string.IsNullOrEmpty(Config.GetWorkspaceRelativePath(xmlPath)) && sourcePatch == null) sourcePatch = new XmlSourcePatch();
+                    XmlDataNode root = LoadNodeData(document.DocumentElement);
+                    if (currentXmlFilePaths.Count > 0 && root.name != rootDataNode.name)
+                        throw new InvalidDataException("XML 根节点与同组文件不一致。");
+
+                    foreach (XmlDataNode node in root.subNodes)
+                        node.sourceFilePath = xmlPath;
+                    sourceRoots.Add(xmlPath, root);
+                    sourcePatch?.AddDocument(xmlPath, document);
+                    currentXmlFilePaths.Add(xmlPath);
+                    if (currentXmlFilePaths.Count == 1)
+                    {
+                        rootDataNode = new XmlDataNode(root.name, root.innerText, new Dictionary<string, string>(root.attribute));
+                        rootDataNode.textSegments = root.textSegments;
+                    }
+                    rootDataNode.subNodes.AddRange(root.subNodes);
                 }
                 catch (Exception ex)
                 {
-                    System.Diagnostics.Debug.WriteLine(
-                        $"[XmlData] 跳过无法解析的文件（作为根）：{firstFile} - {ex.Message}");
+                    if (!string.IsNullOrEmpty(Config.GetWorkspaceRelativePath(xmlPath)))
+                        Config.WorkspaceLoaded = false;
+                    throw new InvalidDataException("无法读取 XML，未保存任何更改：" + xmlPath + "\n" + ex.Message, ex);
                 }
             }
-
-            if (root == null)
-                return; // 一个都读不进去，就直接返回
-
-            rootDataNode = root;
-
-            // 🔹 其它文件追加 subNodes，读取失败就跳过，不让整个过程炸掉
-            xmlFilePaths.Skip(1).ForEachSafe((string xmlPath) =>
-            {
-                try
-                {
-                    XmlDocument XML_DOC_SUB = new XmlDocument();
-                    XML_DOC_SUB.Load(xmlPath);
-                    rootDataNode.subNodes.AddRange(
-                        LoadNodeData(XML_DOC_SUB.DocumentElement).subNodes);
-                }
-                catch (Exception ex)
-                {
-                    System.Diagnostics.Debug.WriteLine(
-                        $"[XmlData] 跳过无法解析的文件：{xmlPath} - {ex.Message}");
-                }
-            });
+            sourcePatch?.CaptureBaseline(rootDataNode);
         }
 
 
@@ -134,8 +122,9 @@ namespace LORModingBase.DM
         /// <param name="xmlFilePath">xml file path to load</param>
         public XmlData(XmlData xmlDataBase)
         {
-            this.currentXmlFilePaths = xmlDataBase.currentXmlFilePaths;
+            this.currentXmlFilePaths = new List<string>(xmlDataBase.currentXmlFilePaths);
             rootDataNode.name = xmlDataBase.rootDataNode.name;
+            rootDataNode.attribute = new Dictionary<string, string>(xmlDataBase.rootDataNode.attribute);
         }
 
 
@@ -146,7 +135,10 @@ namespace LORModingBase.DM
         private XmlDataNode LoadNodeData(XmlNode nodeToLoad)
         {
             XmlDataNode loadedXmlDataNode = new XmlDataNode();
-            loadedXmlDataNode.name = nodeToLoad.Name;
+            loadedXmlDataNode.name = nodeToLoad.NamespaceURI == nodeToLoad.OwnerDocument.DocumentElement.NamespaceURI
+                ? nodeToLoad.LocalName : nodeToLoad.Name;
+            sourcePatch?.AddElement(loadedXmlDataNode, (XmlElement)nodeToLoad);
+            loadedXmlDataNode.textSegments = new List<string> { "" };
 
             if(nodeToLoad.Attributes != null)
                 foreach (XmlAttribute attribute in nodeToLoad.Attributes)
@@ -155,10 +147,17 @@ namespace LORModingBase.DM
             if(nodeToLoad.ChildNodes != null)
                 foreach(XmlNode childNode in nodeToLoad.ChildNodes)
                 {
-                    if(childNode.Name == "#text")
-                        loadedXmlDataNode.innerText = nodeToLoad.InnerText;
-                    else if(!childNode.Name.Contains("#"))
+                    if (childNode.NodeType == XmlNodeType.Text || childNode.NodeType == XmlNodeType.CDATA
+                        || childNode.NodeType == XmlNodeType.SignificantWhitespace)
+                    {
+                        loadedXmlDataNode.innerText += childNode.Value;
+                        loadedXmlDataNode.textSegments[loadedXmlDataNode.textSegments.Count - 1] += childNode.Value;
+                    }
+                    else if (childNode.NodeType == XmlNodeType.Element)
+                    {
                         loadedXmlDataNode.subNodes.Add(LoadNodeData(childNode));
+                        loadedXmlDataNode.textSegments.Add("");
+                    }
                 }
 
             return loadedXmlDataNode;
@@ -171,31 +170,71 @@ namespace LORModingBase.DM
         /// <param name="dataFilePath">path to save data</param>
         public void SaveNodeData(string dataFilePath)
         {
-            XmlWriterSettings xmlWriterSettings = new XmlWriterSettings();
-            xmlWriterSettings.Indent = true;
-
-            List<string> dataFileSplit = dataFilePath.Split('\\').ToList();
-            dataFileSplit.RemoveAt(dataFileSplit.Count - 1);
-            string DIC_PATH = String.Join("\\", dataFileSplit);
-            if (!Directory.Exists(DIC_PATH))
-                Directory.CreateDirectory(DIC_PATH);
-
-            using (XmlWriter writer = XmlWriter.Create(dataFilePath, xmlWriterSettings))
+            if (ExternalModWorkspace.IsCurrent && currentXmlFilePaths.Any(path => !string.IsNullOrEmpty(Config.GetWorkspaceRelativePath(path))))
             {
-                writer.WriteStartDocument();
-                writer.WriteStartElement(rootDataNode.name);
-                writer.WriteAttributeString("xmlns", "xsd", null, "http://www.w3.org/2001/XMLSchema");
-                writer.WriteAttributeString("xmlns", "xsi", null, "http://www.w3.org/2001/XMLSchema-instance");
-
-                rootDataNode.subNodes.ForEachSafe((XmlDataNode xmlDataNode) =>
-                {
-                    MakeEachNodeData(writer, xmlDataNode);
-                });
-
-                writer.WriteEndElement();
-                writer.WriteEndDocument();
-                writer.Close();
+                WorkspaceAccess.AssertWritable(currentXmlFilePaths[0]);
+                sourcePatch.Save(rootDataNode);
+                return;
             }
+            if (ExternalModWorkspace.IsCurrent && !HasContent(rootDataNode)) return;
+            if (WorkspaceAccess.IsExternal) return;
+            dataFilePath = Path.GetFullPath(dataFilePath);
+            Dictionary<string, XmlDataNode> documents = new Dictionary<string, XmlDataNode>(StringComparer.OrdinalIgnoreCase);
+            if (sourceRoots.Count > 1 && sourceRoots.ContainsKey(dataFilePath))
+            {
+                foreach (KeyValuePair<string, XmlDataNode> source in sourceRoots)
+                {
+                    XmlDataNode root = new XmlDataNode(source.Value.name, source.Value.innerText, source.Value.attribute);
+                    root.subNodes = rootDataNode.subNodes.Where(node =>
+                        string.Equals(node.sourceFilePath, source.Key, StringComparison.OrdinalIgnoreCase)
+                        || (source.Key.Equals(dataFilePath, StringComparison.OrdinalIgnoreCase)
+                            && !sourceRoots.ContainsKey(node.sourceFilePath ?? ""))).ToList();
+                    documents.Add(source.Key, root);
+                }
+            }
+            else
+                documents.Add(dataFilePath, rootDataNode);
+
+            Dictionary<string, byte[]> serialized = new Dictionary<string, byte[]>();
+            foreach (KeyValuePair<string, XmlDataNode> document in documents)
+            {
+                using (MemoryStream stream = new MemoryStream())
+                {
+                    using (XmlWriter writer = XmlWriter.Create(stream, new XmlWriterSettings { Indent = true }))
+                    {
+                        writer.WriteStartDocument();
+                        MakeEachNodeData(writer, document.Value);
+                        writer.WriteEndDocument();
+                    }
+                    serialized.Add(document.Key, stream.ToArray());
+                }
+            }
+            List<KeyValuePair<string, bool>> published = new List<KeyValuePair<string, bool>>();
+            try
+            {
+                foreach (KeyValuePair<string, byte[]> document in serialized)
+                {
+                    bool existed = File.Exists(document.Key);
+                    if (Tools.AtomicFile.WriteAllBytes(document.Key, document.Value))
+                        published.Add(new KeyValuePair<string, bool>(document.Key, existed));
+                }
+            }
+            catch
+            {
+                foreach (KeyValuePair<string, bool> document in published.AsEnumerable().Reverse())
+                {
+                    if (document.Value)
+                        File.Replace(Tools.AtomicFile.GetBackupPath(document.Key), document.Key, null, true);
+                    else
+                        File.Delete(document.Key);
+                }
+                throw;
+            }
+        }
+
+        private static bool HasContent(XmlDataNode node)
+        {
+            return node.subNodes.Any(child => child.attribute.Count > 0 || !string.IsNullOrEmpty(child.innerText) || HasContent(child));
         }
 
         /// <summary>
@@ -208,7 +247,27 @@ namespace LORModingBase.DM
             writer.WriteStartElement(xmlDataNodeToUse.name);
 
             foreach (KeyValuePair<string, string> attributeKeyPair in xmlDataNodeToUse.attribute)
-                writer.WriteAttributeString(attributeKeyPair.Key, attributeKeyPair.Value);
+            {
+                string[] parts = attributeKeyPair.Key.Split(':');
+                if (parts.Length == 2)
+                    writer.WriteAttributeString(parts[0], parts[1], null, attributeKeyPair.Value);
+                else
+                    writer.WriteAttributeString(attributeKeyPair.Key, attributeKeyPair.Value);
+            }
+
+            List<string> segments = xmlDataNodeToUse.textSegments;
+            if (segments != null && segments.Count == xmlDataNodeToUse.subNodes.Count + 1
+                && string.Concat(segments) == xmlDataNodeToUse.innerText)
+            {
+                for (int index = 0; index < segments.Count; index++)
+                {
+                    writer.WriteString(segments[index]);
+                    if (index < xmlDataNodeToUse.subNodes.Count)
+                        MakeEachNodeData(writer, xmlDataNodeToUse.subNodes[index]);
+                }
+                writer.WriteEndElement();
+                return;
+            }
 
             if (!string.IsNullOrEmpty(xmlDataNodeToUse.innerText))
                 writer.WriteString(xmlDataNodeToUse.innerText);
@@ -245,6 +304,9 @@ namespace LORModingBase.DM
         /// Sub node list
         /// </summary>
         public List<XmlDataNode> subNodes = new List<XmlDataNode>();
+
+        internal string sourceFilePath;
+        internal List<string> textSegments;
 
 
         #region XmlDataNode constructor
@@ -419,6 +481,9 @@ namespace LORModingBase.DM
             else
                 foundXmlDataNodes.AddRange(subNodes.FindAll((XmlDataNode xmlDataNode) =>
                 {
+                    if (xmlDataNode.name != NAME_LIST[0])
+                        return false;
+
                     if (!string.IsNullOrEmpty(innerTextToCheck) && attributeToCheck == null)
                         return xmlDataNode.innerText == innerTextToCheck;
                     else if ((!string.IsNullOrEmpty(innerTextToCheck) && attributeToCheck != null)
@@ -449,7 +514,7 @@ namespace LORModingBase.DM
                         return attritubteCheck;
                     }
                     else
-                        return xmlDataNode.name == path;
+                        return true;
                 }));
 
             return foundXmlDataNodes;
@@ -634,16 +699,16 @@ namespace LORModingBase.DM
                 {
                     foundXmlDataNode.innerText = valueToSet;
                     attributePairsToSet.ForEachKeyValuePairSafe((string atName, string atValue) => {
-                        attribute[atName] = atValue;
+                        foundXmlDataNode.attribute[atName] = atValue;
                     });
-                    MainWindow.mainWindow.UpdateDebugInfo();
+                    MainWindow.mainWindow?.UpdateDebugInfo();
                     return foundXmlDataNode;
                 }
                 else
                 {
                     XmlDataNode createdXmlDataNode = new XmlDataNode(NAME_LIST[0], valueToSet, attributePairsToSet);
                     subNodes.Add(createdXmlDataNode);
-                    MainWindow.mainWindow.UpdateDebugInfo();
+                    MainWindow.mainWindow?.UpdateDebugInfo();
                     return createdXmlDataNode;
                 }
             }
@@ -693,7 +758,7 @@ namespace LORModingBase.DM
             {
                 XmlDataNode createdXmlDataNode = new XmlDataNode(NAME_LIST[0], valueToSet, attributePairsToSet);
                 subNodes.Add(createdXmlDataNode);
-                MainWindow.mainWindow.UpdateDebugInfo();
+                MainWindow.mainWindow?.UpdateDebugInfo();
                 return createdXmlDataNode;
             }
         }
@@ -778,7 +843,7 @@ namespace LORModingBase.DM
                     {
                         subNodes.Remove(xmlDataToRemove);
                     });
-                MainWindow.mainWindow.UpdateDebugInfo();
+                MainWindow.mainWindow?.UpdateDebugInfo();
             }
         }
         #endregion

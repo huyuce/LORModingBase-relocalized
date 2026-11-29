@@ -22,6 +22,7 @@ namespace LORModingBase.UC
     {
         DM.XmlDataNode innerEnemyNode = null;
         Action initStack = null;
+        bool isInitializing = false;
 
         #region Init controls
         public EditEnemyUnit(DM.XmlDataNode innerEnemyNode, Action initStack)
@@ -31,15 +32,13 @@ namespace LORModingBase.UC
             this.innerEnemyNode = innerEnemyNode;
             this.initStack = initStack;
 
+            isInitializing = true;
             TbxEnemyUniqueID.Text = innerEnemyNode.GetAttributesSafe("ID");
             TbxNameID.Text = innerEnemyNode.GetInnerTextByPath("NameID");
+            TbxEnemyName.Text = GetEnemyNameForCurrentTextMode();
             TbxMinHeight.Text = innerEnemyNode.GetInnerTextByPath("MinHeight");
             TbxMaxHeight.Text = innerEnemyNode.GetInnerTextByPath("MaxHeight");
-
-            List<DM.XmlDataNode> foundLocalizeCharNames = DM.GameInfos.localizeInfos["CharactersName"].rootDataNode.GetXmlDataNodesByPathWithXmlInfo("Name",
-                    attributeToCheck: new Dictionary<string, string>() { { "ID", innerEnemyNode.GetInnerTextByPath("NameID") } });
-            if (foundLocalizeCharNames.Count > 0)
-                TbxEnemyName.Text = foundLocalizeCharNames[0].innerText;
+            isInitializing = false;
 
 
             innerEnemyNode.ActionIfInnertTextIsNotNullOrEmpty("BookId", (string innerText) =>
@@ -64,6 +63,38 @@ namespace LORModingBase.UC
             InitRetreatButton();
             InitRewards();
             MainWindow.mainWindow.ChangeDebugLocation(MainWindow.DEBUG_LOCATION.STATIC_ENEMY_INFO);
+        }
+
+        private string GetEnemyNameForCurrentTextMode()
+        {
+            string dataName = innerEnemyNode.GetInnerTextByPath("Name");
+            string localizedName = GetLocalizedEnemyName();
+
+            if (MainWindow.mainWindow.IsEnemyLocalizeTextMode())
+                return string.IsNullOrEmpty(localizedName) ? dataName : localizedName;
+            return string.IsNullOrEmpty(dataName) ? localizedName : dataName;
+        }
+
+        private string GetLocalizedEnemyName()
+        {
+            string nameID = innerEnemyNode.GetInnerTextByPath("NameID");
+            if (string.IsNullOrEmpty(nameID))
+                return "";
+
+            if (DM.EditGameData_EnemyInfo.LocalizedCharactersName != null
+                && DM.EditGameData_EnemyInfo.LocalizedCharactersName.rootDataNode != null)
+            {
+                List<DM.XmlDataNode> foundLocalizeCharNames = DM.EditGameData_EnemyInfo.LocalizedCharactersName.rootDataNode.GetXmlDataNodesByPathWithXmlInfo("Name",
+                    attributeToCheck: new Dictionary<string, string>() { { "ID", nameID } });
+                if (foundLocalizeCharNames.Count > 0)
+                    return foundLocalizeCharNames[0].innerText;
+            }
+
+            List<DM.XmlDataNode> foundGameCharNames = DM.GameInfos.localizeInfos["CharactersName"].rootDataNode.GetXmlDataNodesByPathWithXmlInfo("Name",
+                attributeToCheck: new Dictionary<string, string>() { { "ID", nameID } });
+            if (foundGameCharNames.Count > 0)
+                return foundGameCharNames[0].innerText;
+            return "";
         }
 
         private void InitRetreatButton()
@@ -99,7 +130,8 @@ namespace LORModingBase.UC
         /// </summary>
         private void ReflectTextChangeInTextBox(object sender, TextChangedEventArgs e)
         {
-            if (innerEnemyNode == null)
+            if (DM.Config.IsLoadingWorkspace) return;
+            if (innerEnemyNode == null || isInitializing)
                 return;
 
             TextBox tbx = sender as TextBox;
@@ -109,30 +141,43 @@ namespace LORModingBase.UC
                     #region Add new name ID if not exist
                     string PREV_NAME_ID = innerEnemyNode.GetInnerTextByPath("NameID");
                     innerEnemyNode.SetXmlInfoByPath("NameID", tbx.Text);
-                    List<DM.XmlDataNode> foundLocalizeCharNamesNameID = DM.EditGameData_EnemyInfo.LocalizedCharactersName.rootDataNode.GetXmlDataNodesByPathWithXmlInfo("Name",
-                        attributeToCheck: new Dictionary<string, string>() { { "ID", innerEnemyNode.GetInnerTextByPath("NameID") } });
-                    if (foundLocalizeCharNamesNameID.Count <= 0 && !string.IsNullOrEmpty(tbx.Text))
-                        DM.EditGameData_EnemyInfo.LocalizedCharactersName.rootDataNode.subNodes.Add(DM.EditGameData_EnemyInfo.MakeNewCharactersNameBase(tbx.Text, TbxEnemyName.Text));
+                    if (MainWindow.mainWindow.IsEnemyLocalizeTextMode())
+                    {
+                        List<DM.XmlDataNode> foundLocalizeCharNamesNameID = DM.EditGameData_EnemyInfo.LocalizedCharactersName.rootDataNode.GetXmlDataNodesByPathWithXmlInfo("Name",
+                            attributeToCheck: new Dictionary<string, string>() { { "ID", innerEnemyNode.GetInnerTextByPath("NameID") } });
+                        if (foundLocalizeCharNamesNameID.Count <= 0 && !string.IsNullOrEmpty(tbx.Text))
+                            DM.EditGameData_EnemyInfo.LocalizedCharactersName.rootDataNode.subNodes.Add(DM.EditGameData_EnemyInfo.MakeNewCharactersNameBase(tbx.Text, TbxEnemyName.Text));
+                    }
                     #endregion
                     #region Remove prev name ID if not exist
-                    if(!DM.EditGameData_EnemyInfo.StaticEnemyUnitInfo.rootDataNode.CheckIfGivenPathWithXmlInfoExists("Enemy/NameID", PREV_NAME_ID))
+                    if(MainWindow.mainWindow.IsEnemyLocalizeTextMode()
+                        && !DM.EditGameData_EnemyInfo.StaticEnemyUnitInfo.rootDataNode.CheckIfGivenPathWithXmlInfoExists("Enemy/NameID", PREV_NAME_ID))
                         DM.EditGameData_EnemyInfo.LocalizedCharactersName.rootDataNode.RemoveXmlInfosByPath("Name",
                             attributeToCheck: new Dictionary<string, string>() { { "ID" , PREV_NAME_ID } });
                     #endregion
 
 
                     MainWindow.mainWindow.UpdateDebugInfo();
-                    MainWindow.mainWindow.ChangeDebugLocation(MainWindow.DEBUG_LOCATION.LOCALIZED_CHAR_NAME);
+                    MainWindow.mainWindow.ChangeDebugLocation(MainWindow.mainWindow.IsEnemyLocalizeTextMode()
+                        ? MainWindow.DEBUG_LOCATION.LOCALIZED_CHAR_NAME
+                        : MainWindow.DEBUG_LOCATION.STATIC_ENEMY_INFO);
                     break;
                 case "TbxEnemyName":
-                    List<DM.XmlDataNode> foundLocalizeCharNames = DM.EditGameData_EnemyInfo.LocalizedCharactersName.rootDataNode.GetXmlDataNodesByPathWithXmlInfo("Name",
-                        attributeToCheck: new Dictionary<string, string>() { { "ID", innerEnemyNode.GetInnerTextByPath("NameID") } });
-                    if(foundLocalizeCharNames.Count > 0)
-                        foundLocalizeCharNames[0].innerText = tbx.Text;
-                    else if (!string.IsNullOrEmpty(innerEnemyNode.GetInnerTextByPath("NameID")))
-                        DM.EditGameData_EnemyInfo.LocalizedCharactersName.rootDataNode.subNodes.Add(DM.EditGameData_EnemyInfo.MakeNewCharactersNameBase(TbxNameID.Text, tbx.Text));
+                    if (MainWindow.mainWindow.IsEnemyLocalizeTextMode())
+                    {
+                        List<DM.XmlDataNode> foundLocalizeCharNames = DM.EditGameData_EnemyInfo.LocalizedCharactersName.rootDataNode.GetXmlDataNodesByPathWithXmlInfo("Name",
+                            attributeToCheck: new Dictionary<string, string>() { { "ID", innerEnemyNode.GetInnerTextByPath("NameID") } });
+                        if(foundLocalizeCharNames.Count > 0)
+                            foundLocalizeCharNames[0].innerText = tbx.Text;
+                        else if (!string.IsNullOrEmpty(innerEnemyNode.GetInnerTextByPath("NameID")))
+                            DM.EditGameData_EnemyInfo.LocalizedCharactersName.rootDataNode.subNodes.Add(DM.EditGameData_EnemyInfo.MakeNewCharactersNameBase(TbxNameID.Text, tbx.Text));
+                    }
+                    else
+                        innerEnemyNode.SetXmlInfoByPathAndEmptyWillRemove("Name", tbx.Text);
                     MainWindow.mainWindow.UpdateDebugInfo();
-                    MainWindow.mainWindow.ChangeDebugLocation(MainWindow.DEBUG_LOCATION.LOCALIZED_CHAR_NAME);
+                    MainWindow.mainWindow.ChangeDebugLocation(MainWindow.mainWindow.IsEnemyLocalizeTextMode()
+                        ? MainWindow.DEBUG_LOCATION.LOCALIZED_CHAR_NAME
+                        : MainWindow.DEBUG_LOCATION.STATIC_ENEMY_INFO);
                     break;
                 case "TbxMinHeight":
                     innerEnemyNode.SetXmlInfoByPath("MinHeight", tbx.Text);
@@ -156,29 +201,33 @@ namespace LORModingBase.UC
             switch (btn.Name)
             {
                 case "BtnBookID":
-                    new SubWindows.Global_InputInfoWithSearchWindow((string selectedItem) =>
+                    new SubWindows.Global_InputInfoWithSearchWindow(null, SubWindows.InputInfoWithSearchWindow_PRESET.CRITICAL_BOOKS,
+                        (string selectedItem, string packageId) =>
                     {
-                        innerEnemyNode.SetXmlInfoByPath("BookId", selectedItem);
+                        innerEnemyNode.SetXmlInfoByPath("BookId", selectedItem,
+                            new Dictionary<string, string> { { "Pid", packageId } });
                         string BOOK_WORD = DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.ENEMY_INFO, $"BOOK");
 
                         BtnBookID.ToolTip = $"{BOOK_WORD} : {DM.FullyLoclalizedGameDescriptions.GetFullDescriptionForKeyBook(selectedItem)}";
 
                         LblBookID.Content = $"{BOOK_WORD} : {DM.FullyLoclalizedGameDescriptions.GetFullDescriptionForKeyBook(selectedItem)}";
                         BtnBookID.Content = "          ";
-                    }, SubWindows.InputInfoWithSearchWindow_PRESET.CRITICAL_BOOKS).ShowDialog();
+                    }).ShowDialog();
                     MainWindow.mainWindow.ChangeDebugLocation(MainWindow.DEBUG_LOCATION.STATIC_ENEMY_INFO);
                     break;
                 case "BtnDeckID":
-                    new SubWindows.Global_InputInfoWithSearchWindow((string selectedItem) =>
+                    new SubWindows.Global_InputInfoWithSearchWindow(null, SubWindows.InputInfoWithSearchWindow_PRESET.DECKS,
+                        (string selectedItem, string packageId) =>
                     {
-                        innerEnemyNode.SetXmlInfoByPath("DeckId", selectedItem);
+                        innerEnemyNode.SetXmlInfoByPath("DeckId", selectedItem,
+                            new Dictionary<string, string> { { "Pid", packageId } });
                         string DECK_WORD = DM.LocalizeCore.GetLanguageData(DM.LANGUAGE_FILE_NAME.ENEMY_INFO, $"DECK");
 
                         BtnDeckID.ToolTip = $"{DECK_WORD} : {DM.LocalizedGameDescriptions.GetDecriptionForDeck(selectedItem)}";
 
                         LblDeckID.Content = $"{DECK_WORD} : {DM.LocalizedGameDescriptions.GetDecriptionForDeck(selectedItem)}";
                         BtnDeckID.Content = "          ";
-                    }, SubWindows.InputInfoWithSearchWindow_PRESET.DECKS).ShowDialog();
+                    }).ShowDialog();
                     MainWindow.mainWindow.ChangeDebugLocation(MainWindow.DEBUG_LOCATION.STATIC_DECKS);
                     break;
 
@@ -264,9 +313,9 @@ namespace LORModingBase.UC
                     break;
                 case "BtnDelete":
                     if (DM.EditGameData_EnemyInfo.LocalizedCharactersName.rootDataNode.CheckIfGivenPathWithXmlInfoExists("Name",
-                       attributeToCheck: new Dictionary<string, string>() { { "ID", innerEnemyNode.GetAttributesSafe("ID") } }))
+                       attributeToCheck: new Dictionary<string, string>() { { "ID", innerEnemyNode.GetInnerTextByPath("NameID") } }))
                         DM.EditGameData_EnemyInfo.LocalizedCharactersName.rootDataNode.RemoveXmlInfosByPath("Name",
-                        attributeToCheck: new Dictionary<string, string>() { { "ID", innerEnemyNode.GetAttributesSafe("id") } });
+                        attributeToCheck: new Dictionary<string, string>() { { "ID", innerEnemyNode.GetInnerTextByPath("NameID") } });
                     DM.EditGameData_EnemyInfo.StaticEnemyUnitInfo.rootDataNode.subNodes.Remove(innerEnemyNode);
                     initStack();
                     MainWindow.mainWindow.UpdateDebugInfo();

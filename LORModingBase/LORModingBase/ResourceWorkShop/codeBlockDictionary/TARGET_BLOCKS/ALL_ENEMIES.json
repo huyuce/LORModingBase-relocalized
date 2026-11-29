@@ -1,0 +1,27 @@
+{
+    "usings": [],
+    "type": [
+        "WHILE"
+    ],
+    "inputtedParameter": [],
+    "subBlockWhiteFilter": [
+        "TARGET_BLOCKS",
+        "TARGET_ACTIONS",
+        "TARGET_CONDITIONS",
+        "FLOW_BLOCKS",
+        "STATE_BLOCKS/IF_COUNTER",
+        "STATE_BLOCKS/SET_COUNTER",
+        "STATE_BLOCKS/CHANGE_COUNTER",
+        "DICE_ACTIONS"
+    ],
+    "parameterTypes": [],
+    "requiredContext": [],
+    "targetVariable": [
+        "<<0>>"
+    ],
+    "cn": [
+        "作用对象：全体存活敌方",
+        "依次对与持有者敌对的存活单位执行子链接。",
+        ""
+    ]
+}

@@ -1,0 +1,5 @@
+public override int GetPriorityAdder(global::BattleDiceCardModel card, int speed)
+{
+    {{children}}
+    return base.GetPriorityAdder(card, speed);
+}

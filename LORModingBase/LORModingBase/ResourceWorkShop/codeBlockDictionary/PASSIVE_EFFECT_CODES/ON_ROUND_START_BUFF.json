@@ -1,0 +1,28 @@
+{
+    "usings":["BaseMod"],
+    "type":["PASSIVE"],
+    "inputtedParameter": [
+        "Strength",
+        "1"
+    ],
+    "subBlockWhiteFilter":[],
+    "kr":[
+        "[라운드 시작]버프 부여",
+        "[라운드 시작]자신에게 버프를 부여합니다",
+        "버프 종류-buffType$스택-stack,버프 종류/스택"
+    ],
+    "en":[
+        "[Round Start]Add Buff",
+        "[Round Start]Add buff to self at round start",
+        "Buff Type-buffType$Stack-stack,Buff Type/Stack"
+    ],
+    "parameterTypes": [
+        "",
+        "nonnegative"
+    ],
+    "cn": [
+        "[回合开始]施加Buff",
+        "[回合开始]每回合开始时为自身施加Buff 这是完整时机块，直接连接到对应基础块；同一个时机通常只连接一个，多个效果请用细分时机与动作组合。",
+        "状态$&ENUM_KEY_WORD_BUF,层数"
+    ]
+}

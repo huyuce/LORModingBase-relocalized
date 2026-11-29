@@ -1,0 +1,5 @@
+public override global::BattleUnitModel ChangeAttackTarget(global::BattleDiceCardModel card, int currentSlot)
+{
+    {{children}}
+    return base.ChangeAttackTarget(card, currentSlot);
+}
